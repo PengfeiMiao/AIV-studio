@@ -91,7 +91,7 @@ pwsh .\scripts\sync-from-local.ps1 -Apply   # 复制到仓库
 pwsh .\scripts\check-sync.ps1               # 提交前检查
 ```
 
-模型权重不进仓库，只改 `manifests/models.json`；细节见 [08 后续调整同步](docs/08-sync.md)。
+模型权重不进仓库，只改 `manifests/models.json`；本地同步说明见 `D:\AI\08-sync.md`（不随仓库发布）。
 
 ## 目录
 
@@ -139,7 +139,6 @@ AIV-studio/
 - [05 Loop-Toonflow](docs/05-loop-toonflow.md)
 - [06 常见问题](docs/06-troubleshooting.md)
 - [07 复现清单](docs/07-checklist.md)
-- [08 后续调整同步](docs/08-sync.md)
 
 ## License
 
