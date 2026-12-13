@@ -91,7 +91,7 @@ pwsh .\scripts\sync-from-local.ps1 -Apply   # 复制到仓库
 pwsh .\scripts\check-sync.ps1               # 提交前检查
 ```
 
-模型权重不进仓库，只改 `manifests/models.json`；本地同步说明见 `D:\AI\08-sync.md`（不随仓库发布）。
+模型权重不进仓库，只改 `manifests/models.json`；本地同步说明见 `D:\AI\docs\aiv-studio-sync.md`（不随仓库发布）。
 
 ## 目录
 
