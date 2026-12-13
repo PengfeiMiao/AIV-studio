@@ -1,0 +1,598 @@
+{
+  "notes": [
+    "dest 相对于 ComfyUI 根目录；脚本会自动创建父目录。",
+    "source.type=hf 时用 huggingface_hub；可用 HF_ENDPOINT=https://hf-mirror.com 走镜像。",
+    "source.type=snapshot 用于整个目录（如 CosyVoice 权重）。",
+    "source.type=url 直接下载到 dest。",
+    "required=true 是跑通文生图/图生图/图生视频/LTX 音频的最小集合；optional 按需下载。"
+  ],
+  "models": [
+    {
+      "id": "flux-dev-fp8",
+      "file": "flux1-dev-fp8.safetensors",
+      "dest": "models/checkpoints/flux1-dev-fp8.safetensors",
+      "mb": 16448,
+      "required": true,
+      "role": "FLUX.1 dev 文生图/图生图主模型（fp8）",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/flux1-dev",
+        "file": "flux1-dev-fp8.safetensors"
+      },
+      "capabilities": [
+        "text2image",
+        "image2image"
+      ]
+    },
+    {
+      "id": "flux-fill-fp8",
+      "file": "flux1-fill-dev-fp8.safetensors",
+      "dest": "models/diffusion_models/flux1-fill-dev-fp8.safetensors",
+      "mb": 11356,
+      "required": true,
+      "role": "FLUX Fill 扩图/局部重绘（fp8）",
+      "source": {
+        "type": "hf",
+        "repo": "boricuapab/flux1-fill-dev-fp8",
+        "file": "flux1-fill-dev-fp8.safetensors"
+      },
+      "fallback": "如果没有该仓，可用 black-forest-labs/FLUX.1-Fill-dev 的 flux1-fill-dev.safetensors（22.7GB），或 1038lab/FLUX.1-Fill-dev_fp8；把 Toonflow fillModel 指到实际文件名",
+      "capabilities": [
+        "image2image"
+      ]
+    },
+    {
+      "id": "flux-kontext-fp8",
+      "file": "flux1-dev-kontext_fp8_scaled.safetensors",
+      "dest": "models/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors",
+      "mb": 11353,
+      "required": false,
+      "role": "Kontext 指令编辑/三视图/参考图编辑",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/flux1-kontext-dev_ComfyUI",
+        "file": "split_files/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors"
+      },
+      "capabilities": [
+        "image2image"
+      ]
+    },
+    {
+      "id": "flux-t5xxl",
+      "file": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+      "dest": "models/text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors",
+      "mb": 4918,
+      "required": true,
+      "role": "FLUX 文本编码器",
+      "source": {
+        "type": "hf",
+        "repo": "comfyanonymous/flux_text_encoders",
+        "file": "t5xxl_fp8_e4m3fn_scaled.safetensors"
+      },
+      "capabilities": [
+        "text2image",
+        "image2image"
+      ]
+    },
+    {
+      "id": "flux-clip-l",
+      "file": "clip_l.safetensors",
+      "dest": "models/text_encoders/clip_l.safetensors",
+      "mb": 235,
+      "required": true,
+      "role": "FLUX CLIP-L 文本编码器",
+      "source": {
+        "type": "hf",
+        "repo": "comfyanonymous/flux_text_encoders",
+        "file": "clip_l.safetensors"
+      },
+      "capabilities": [
+        "text2image",
+        "image2image"
+      ]
+    },
+    {
+      "id": "flux-ae",
+      "file": "ae.safetensors",
+      "dest": "models/vae/ae.safetensors",
+      "mb": 320,
+      "required": true,
+      "role": "FLUX VAE",
+      "source": {
+        "type": "hf",
+        "repo": "black-forest-labs/FLUX.1-dev",
+        "file": "ae.safetensors"
+      },
+      "capabilities": [
+        "text2image",
+        "image2image"
+      ]
+    },
+    {
+      "id": "wan22-i2v-high",
+      "file": "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+      "dest": "models/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+      "mb": 13633,
+      "required": true,
+      "role": "Wan2.2 图生视频/首尾帧 高噪阶段",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+        "file": "split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "wan22-i2v-low",
+      "file": "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+      "dest": "models/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+      "mb": 13633,
+      "required": true,
+      "role": "Wan2.2 图生视频/首尾帧 低噪阶段",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+        "file": "split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "wan22-s2v-gguf",
+      "file": "Wan2.2-S2V-14B-Q4_K_M.gguf",
+      "dest": "models/unet/Wan2.2-S2V-14B-Q4_K_M.gguf",
+      "mb": 13220,
+      "required": false,
+      "role": "Wan2.2 声驱口型 S2V（GGUF，16GB 显存推荐 Q4）",
+      "source": {
+        "type": "hf",
+        "repo": "QuantStack/Wan2.2-S2V-14B-GGUF",
+        "file": "Wan2.2-S2V-14B-Q4_K_M.gguf"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "wan-umt5",
+      "file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "dest": "models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "mb": 6424,
+      "required": true,
+      "role": "Wan 文本编码器",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+        "file": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "wan-vae",
+      "file": "wan_2.1_vae.safetensors",
+      "dest": "models/vae/wan_2.1_vae.safetensors",
+      "mb": 242,
+      "required": true,
+      "role": "Wan 视频 VAE",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+        "file": "split_files/vae/wan_2.1_vae.safetensors"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "wan-lightx2v-high",
+      "file": "Wan22_HIGH_lightx2v_4step_rank64.safetensors",
+      "dest": "models/loras/Wan22_HIGH_lightx2v_4step_rank64.safetensors",
+      "mb": 602,
+      "required": true,
+      "role": "Wan2.2 高噪 4 步蒸馏 LoRA",
+      "source": {
+        "type": "hf",
+        "repo": "Kijai/WanVideo_comfy",
+        "file": "Wan22_HIGH_lightx2v_4step_rank64.safetensors"
+      },
+      "fallback": "若文件名不同，在 Kijai/WanVideo_comfy 或 lightx2v/Wan2.2-Distill-LoRAs 搜 lightx2v 4step high",
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "wan-lightx2v-low",
+      "file": "Wan22_LOW_lightx2v_4step_rank64.safetensors",
+      "dest": "models/loras/Wan22_LOW_lightx2v_4step_rank64.safetensors",
+      "mb": 602,
+      "required": true,
+      "role": "Wan2.2 低噪 4 步蒸馏 LoRA",
+      "source": {
+        "type": "hf",
+        "repo": "Kijai/WanVideo_comfy",
+        "file": "Wan22_LOW_lightx2v_4step_rank64.safetensors"
+      },
+      "fallback": "同 high，按实际文件名调整",
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "wan-clip-vision",
+      "file": "clip_vision_h.safetensors",
+      "dest": "models/clip_vision/clip_vision_h.safetensors",
+      "mb": 1206,
+      "required": false,
+      "role": "Wan S2V / 部分参考工作流的 CLIP Vision",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+        "file": "split_files/clip_vision/clip_vision_h.safetensors"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "ltx-dev-gguf",
+      "file": "ltx-2.3-22b-dev-Q3_K_M.gguf",
+      "dest": "models/unet/ltx-2.3-22b-dev-Q3_K_M.gguf",
+      "mb": 10271,
+      "required": true,
+      "role": "LTX-2.3 22B 主模型（Q3_K_M，16GB 显存）",
+      "source": {
+        "type": "hf",
+        "repo": "unsloth/LTX-2.3-GGUF",
+        "file": "ltx-2.3-22b-dev-Q3_K_M.gguf"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "ltx-gemma",
+      "file": "gemma_3_12B_it_fp4_mixed.safetensors",
+      "dest": "models/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "mb": 9010,
+      "required": true,
+      "role": "LTX 文本编码器（Gemma 3 12B fp4 mixed）",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/ltx-2",
+        "file": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "ltx-connectors",
+      "file": "ltx-2.3-22b-dev_embeddings_connectors.safetensors",
+      "dest": "models/text_encoders/ltx-2.3-22b-dev_embeddings_connectors.safetensors",
+      "mb": 2205,
+      "required": true,
+      "role": "LTX 文本编码器 connectors",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/ltx-2",
+        "file": "split_files/text_encoders/ltx-2.3-22b-dev_embeddings_connectors.safetensors"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "ltx-video-vae",
+      "file": "ltx-2-3-22b-VAE.safetensors",
+      "dest": "models/vae/ltx-2-3-22b-VAE.safetensors",
+      "mb": 1385,
+      "required": true,
+      "role": "LTX 视频 VAE",
+      "source": {
+        "type": "hf",
+        "repo": "vantagewithai/LTX-2.3-Split",
+        "file": "vae/ltx-2-3-22b-VAE.safetensors"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "ltx-audio-vae",
+      "file": "ltx-2-3-22b-audio_vae.safetensors",
+      "dest": "models/vae/ltx-2-3-22b-audio_vae.safetensors",
+      "mb": 348,
+      "required": true,
+      "role": "LTX 音频 VAE（音画同出 / T2A）",
+      "source": {
+        "type": "hf",
+        "repo": "vantagewithai/LTX-2.3-Split",
+        "file": "audio_vae/ltx-2-3-22b-audio_vae.safetensors"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "ltx-distilled-lora",
+      "file": "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+      "dest": "models/loras/ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+      "mb": 631,
+      "required": true,
+      "role": "LTX 9 步蒸馏 LoRA（cond-safe 小体积版）",
+      "source": {
+        "type": "hf",
+        "repo": "TenStrip/LTX2.3_Distilled_Lora_1.1_Experiments",
+        "file": "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "ltx-iclora-ingredients",
+      "file": "ltx-2.3-22b-ic-lora-ingredients-0.9.safetensors",
+      "dest": "models/loras/ltx-2.3-22b-ic-lora-ingredients-0.9.safetensors",
+      "mb": 1248,
+      "required": false,
+      "role": "LTX 参考表模式（IC-LoRA Ingredients）",
+      "source": {
+        "type": "hf",
+        "repo": "Lightricks/LTX-2.3-22b-IC-LoRA-Ingredients",
+        "file": "ltx-2.3-22b-ic-lora-ingredients-0.9.safetensors"
+      },
+      "fallback": "HF 可能 gated；ModelScope 同名仓库可下",
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "ltx-iclora-union",
+      "file": "ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors",
+      "dest": "models/loras/ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors",
+      "mb": 624,
+      "required": false,
+      "role": "LTX IC-LoRA 姿态/参考视频控制",
+      "source": {
+        "type": "hf",
+        "repo": "Lightricks/LTX-2.3-22b-IC-LoRA-Union-Control",
+        "file": "ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors"
+      },
+      "fallback": "HF 可能 gated；ModelScope 同名仓库可下",
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "qwen-edit-gguf",
+      "file": "qwen-image-edit-2511-Q4_K_M.gguf",
+      "dest": "models/diffusion_models/qwen-image-edit-2511-Q4_K_M.gguf",
+      "mb": 12248,
+      "required": false,
+      "role": "QWEN 图像编辑（GGUF Q4）",
+      "source": {
+        "type": "hf",
+        "repo": "unsloth/Qwen-Image-Edit-2511-GGUF",
+        "file": "qwen-image-edit-2511-Q4_K_M.gguf"
+      },
+      "capabilities": [
+        "image2image"
+      ]
+    },
+    {
+      "id": "qwen-edit-text",
+      "file": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "dest": "models/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "mb": 8950,
+      "required": false,
+      "role": "QWEN Edit 文本编码器",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/Qwen-Image_ComfyUI",
+        "file": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors"
+      },
+      "capabilities": [
+        "image2image"
+      ]
+    },
+    {
+      "id": "qwen-edit-vae",
+      "file": "qwen_image_vae.safetensors",
+      "dest": "models/vae/qwen_image_vae.safetensors",
+      "mb": 242,
+      "required": false,
+      "role": "QWEN Edit VAE",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/Qwen-Image_ComfyUI",
+        "file": "split_files/vae/qwen_image_vae.safetensors"
+      },
+      "capabilities": [
+        "image2image"
+      ]
+    },
+    {
+      "id": "qwen-edit-lightning",
+      "file": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "dest": "models/loras/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "mb": 810,
+      "required": false,
+      "role": "QWEN Edit 4 步加速 LoRA",
+      "source": {
+        "type": "hf",
+        "repo": "lightx2v/Qwen-Image-Edit-2511-Lightning",
+        "file": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+      },
+      "capabilities": [
+        "image2image"
+      ]
+    },
+    {
+      "id": "flux2-klein",
+      "file": "flux-2-klein-4b.safetensors",
+      "dest": "models/diffusion_models/flux-2-klein-4b.safetensors",
+      "mb": 7392,
+      "required": false,
+      "role": "FLUX.2 Klein 4B 人物替换",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/Flux-2-Klein-4B",
+        "file": "flux-2-klein-4b.safetensors"
+      },
+      "capabilities": [
+        "image2image"
+      ]
+    },
+    {
+      "id": "flux2-text",
+      "file": "qwen_3_4b_fp4_flux2.safetensors",
+      "dest": "models/text_encoders/qwen_3_4b_fp4_flux2.safetensors",
+      "mb": 3670,
+      "required": false,
+      "role": "FLUX.2 Klein 文本编码器",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/Flux-2-Klein-4B",
+        "file": "qwen_3_4b_fp4_flux2.safetensors"
+      },
+      "capabilities": [
+        "image2image"
+      ]
+    },
+    {
+      "id": "flux2-vae",
+      "file": "flux2-vae.safetensors",
+      "dest": "models/vae/flux2-vae.safetensors",
+      "mb": 321,
+      "required": false,
+      "role": "FLUX.2 Klein VAE",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/Flux-2-Klein-4B",
+        "file": "flux2-vae.safetensors"
+      },
+      "capabilities": [
+        "image2image"
+      ]
+    },
+    {
+      "id": "face-yolo",
+      "file": "face_yolov8m.pt",
+      "dest": "models/ultralytics/bbox/face_yolov8m.pt",
+      "mb": 50,
+      "required": false,
+      "role": "FaceBoxMask 人脸检测",
+      "source": {
+        "type": "url",
+        "url": "https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt"
+      },
+      "capabilities": [
+        "image2image"
+      ]
+    },
+    {
+      "id": "sam-vit-b",
+      "file": "sam_vit_b_01ec64.pth",
+      "dest": "models/sams/sam_vit_b_01ec64.pth",
+      "mb": 358,
+      "required": false,
+      "role": "FaceBoxMask SAM 分割",
+      "source": {
+        "type": "url",
+        "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth"
+      },
+      "capabilities": [
+        "image2image"
+      ]
+    },
+    {
+      "id": "cosyvoice3",
+      "file": "Fun-CosyVoice3-0.5B",
+      "dest": "models/TTS/CosyVoice/Fun-CosyVoice3-0.5B",
+      "mb": 5176,
+      "required": false,
+      "role": "CosyVoice3 本地 TTS（TTS-Audio-Suite）",
+      "source": {
+        "type": "snapshot",
+        "repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+        "allow": [
+          "*.pt",
+          "*.onnx",
+          "*.safetensors",
+          "*.json",
+          "*.yaml",
+          "*.txt"
+        ]
+      },
+      "capabilities": []
+    },
+    {
+      "id": "rife49",
+      "file": "rife49.pth",
+      "dest": "models/frame_interpolation/rife49.pth",
+      "mb": 0,
+      "required": false,
+      "role": "RIFE 补帧；ComfyUI-Frame-Interpolation 首次使用会自动下载",
+      "source": {
+        "type": "auto",
+        "note": "安装 ComfyUI-Frame-Interpolation 后首次运行自动下载"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "zh-en-nllb",
+      "file": "nllb-200-distilled-600M",
+      "dest": "models/text_translation/nllb-200-distilled-600M",
+      "mb": 2347,
+      "required": true,
+      "capabilities": [
+        "text2image",
+        "image2image"
+      ],
+      "role": "中文->英文提示词翻译（首选）",
+      "source": {
+        "type": "snapshot",
+        "repo": "facebook/nllb-200-distilled-600M",
+        "allow": [
+          "*.json",
+          "*.bin",
+          "*.safetensors",
+          "*.model",
+          "*.txt",
+          "*.spm"
+        ]
+      }
+    },
+    {
+      "id": "zh-en-opus",
+      "file": "opus-mt-zh-en",
+      "dest": "models/text_translation/opus-mt-zh-en",
+      "mb": 298,
+      "required": false,
+      "capabilities": [
+        "text2image",
+        "image2image"
+      ],
+      "role": "中文->英文提示词翻译（备用）",
+      "source": {
+        "type": "snapshot",
+        "repo": "Helsinki-NLP/opus-mt-zh-en",
+        "allow": [
+          "*.json",
+          "*.bin",
+          "*.safetensors",
+          "*.model",
+          "*.txt",
+          "*.spm"
+        ]
+      }
+    }
+  ]
+}

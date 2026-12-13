@@ -1,0 +1,319 @@
+{
+ "1": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "ltx-2.3-22b-dev-Q3_K_M.gguf"
+  }
+ },
+ "2": {
+  "class_type": "LTX2LoraLoaderAdvanced",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "lora_name": "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+   "strength_model": 0.75,
+   "video": 1,
+   "video_to_audio": 0,
+   "audio": 0,
+   "audio_to_video": 0,
+   "other": 1
+  }
+ },
+ "3": {
+  "class_type": "LTX2LoraLoaderAdvanced",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "lora_name": "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+   "strength_model": 1,
+   "video": 0,
+   "video_to_audio": 1,
+   "audio": 1,
+   "audio_to_video": 1,
+   "other": 1
+  }
+ },
+ "4": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ltx-2-3-22b-VAE.safetensors"
+  }
+ },
+ "5": {
+  "class_type": "LTXVAudioVAELoader",
+  "inputs": {
+   "ckpt_name": "ltx-2-3-22b-audio_vae.safetensors"
+  }
+ },
+ "6": {
+  "class_type": "DualCLIPLoader",
+  "inputs": {
+   "clip_name1": "gemma_3_12B_it_fp4_mixed.safetensors",
+   "clip_name2": "ltx-2.3-22b-dev_embeddings_connectors.safetensors",
+   "type": "ltxv",
+   "device": "default"
+  }
+ },
+ "7": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "6",
+    0
+   ],
+   "text": "A person speaks directly to the camera with natural lip movement, speaking the Chinese dialogue clearly, detailed skin, cinematic lighting, static camera"
+  }
+ },
+ "8": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "6",
+    0
+   ],
+   "text": "low quality, blurry, distorted, deformed, cartoon"
+  }
+ },
+ "9": {
+  "class_type": "LTXVConditioning",
+  "inputs": {
+   "positive": [
+    "7",
+    0
+   ],
+   "negative": [
+    "8",
+    0
+   ],
+   "frame_rate": 24
+  }
+ },
+ "10": {
+  "class_type": "LoadAudio",
+  "inputs": {
+   "audio": "tts_zh_test.wav"
+  }
+ },
+ "11": {
+  "class_type": "TrimAudioDuration",
+  "inputs": {
+   "audio": [
+    "10",
+    0
+   ],
+   "start_index": 0,
+   "duration": 5
+  }
+ },
+ "12": {
+  "class_type": "LTXVAudioVAEEncode",
+  "inputs": {
+   "audio": [
+    "11",
+    0
+   ],
+   "audio_vae": [
+    "5",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "SolidMask",
+  "inputs": {
+   "value": 0,
+   "width": 1024,
+   "height": 1024
+  }
+ },
+ "14": {
+  "class_type": "SetLatentNoiseMask",
+  "inputs": {
+   "samples": [
+    "12",
+    0
+   ],
+   "mask": [
+    "13",
+    0
+   ]
+  }
+ },
+ "15": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "liptest_base.png"
+  }
+ },
+ "16": {
+  "class_type": "ResizeImageMaskNode",
+  "inputs": {
+   "input": [
+    "15",
+    0
+   ],
+   "resize_type": "scale dimensions",
+   "resize_type.width": 704,
+   "resize_type.height": 704,
+   "resize_type.crop": "center",
+   "scale_method": "lanczos"
+  }
+ },
+ "17": {
+  "class_type": "EmptyLTXVLatentVideo",
+  "inputs": {
+   "width": 704,
+   "height": 704,
+   "length": 121,
+   "batch_size": 1
+  }
+ },
+ "18": {
+  "class_type": "LTXVImgToVideoInplaceKJ",
+  "inputs": {
+   "vae": [
+    "4",
+    0
+   ],
+   "latent": [
+    "17",
+    0
+   ],
+   "num_images.image_1": [
+    "16",
+    0
+   ],
+   "num_images": "1",
+   "num_images.strength_1": 0.7,
+   "num_images.index_1": 0
+  }
+ },
+ "19": {
+  "class_type": "LTXVConcatAVLatent",
+  "inputs": {
+   "video_latent": [
+    "18",
+    0
+   ],
+   "audio_latent": [
+    "14",
+    0
+   ]
+  }
+ },
+ "20": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 12345
+  }
+ },
+ "21": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler_ancestral"
+  }
+ },
+ "22": {
+  "class_type": "ManualSigmas",
+  "inputs": {
+   "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+  }
+ },
+ "23": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "9",
+    0
+   ],
+   "negative": [
+    "9",
+    1
+   ],
+   "cfg": 1
+  }
+ },
+ "24": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "20",
+    0
+   ],
+   "guider": [
+    "23",
+    0
+   ],
+   "sampler": [
+    "21",
+    0
+   ],
+   "sigmas": [
+    "22",
+    0
+   ],
+   "latent_image": [
+    "19",
+    0
+   ]
+  }
+ },
+ "25": {
+  "class_type": "LTXVSeparateAVLatent",
+  "inputs": {
+   "av_latent": [
+    "24",
+    0
+   ]
+  }
+ },
+ "26": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "25",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ]
+  }
+ },
+ "27": {
+  "class_type": "VHS_VideoCombine",
+  "inputs": {
+   "images": [
+    "26",
+    0
+   ],
+   "audio": [
+    "11",
+    0
+   ],
+   "frame_rate": 24,
+   "loop_count": 0,
+   "filename_prefix": "ltx_a2v/web",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 17,
+   "save_metadata": true,
+   "trim_to_audio": false,
+   "pingpong": false,
+   "save_output": true,
+   "videopreview": {
+    "hidden": false,
+    "paused": false,
+    "params": {}
+   }
+  }
+ }
+}

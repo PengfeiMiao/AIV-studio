@@ -1,0 +1,116 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "flux_stage_00006_.png"
+  }
+ },
+ "2": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "flux1-dev-fp8.safetensors"
+  }
+ },
+ "3": {
+  "class_type": "PromptTranslatorZH",
+  "inputs": {
+   "text": "把背景换成黄昏时分的雪山之巅，雪豹披上更厚实的冬季毛皮，整体色调更暖，保持姿态与构图不变"
+  }
+ },
+ "4": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": [
+    "3",
+    0
+   ],
+   "clip": [
+    "2",
+    1
+   ]
+  }
+ },
+ "5": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "",
+   "clip": [
+    "2",
+    1
+   ]
+  }
+ },
+ "6": {
+  "class_type": "FluxGuidance",
+  "inputs": {
+   "guidance": 3.5,
+   "conditioning": [
+    "4",
+    0
+   ]
+  }
+ },
+ "7": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "1",
+    0
+   ],
+   "vae": [
+    "2",
+    2
+   ]
+  }
+ },
+ "8": {
+  "class_type": "KSampler",
+  "inputs": {
+   "seed": 42,
+   "steps": 20,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 0.45,
+   "model": [
+    "2",
+    0
+   ],
+   "positive": [
+    "6",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "7",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "8",
+    0
+   ],
+   "vae": [
+    "2",
+    2
+   ]
+  }
+ },
+ "10": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "filename_prefix": "flux_i2i",
+   "images": [
+    "9",
+    0
+   ]
+  }
+ }
+}

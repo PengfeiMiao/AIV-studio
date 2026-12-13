@@ -1,0 +1,153 @@
+{
+  "testedComfyUI": "0.45.0 (commit 4d64a8b, 2026-11-10)",
+  "nodes": [
+    {
+      "name": "ComfyUI-Manager",
+      "repo": "https://github.com/ltdrdata/ComfyUI-Manager.git",
+      "commit": "c501d0d",
+      "required": true,
+      "why": "安装/更新节点、缺依赖提示"
+    },
+    {
+      "name": "ComfyUI-GGUF",
+      "repo": "https://github.com/city96/ComfyUI-GGUF.git",
+      "commit": "6ea2651",
+      "required": true,
+      "why": "UnetLoaderGGUF / CLIPLoaderGGUF，跑 LTX、Wan、Qwen 的 GGUF 量化模型"
+    },
+    {
+      "name": "ComfyUI-KJNodes",
+      "repo": "https://github.com/kijai/ComfyUI-KJNodes.git",
+      "commit": "ab72eda",
+      "required": true,
+      "why": "ImageResizeKJv2、LTXVImgToVideoInplaceKJ、ImageGrid 等大量工具节点"
+    },
+    {
+      "name": "ComfyUI-LTXVideo",
+      "repo": "https://github.com/Lightricks/ComfyUI-LTXVideo.git",
+      "commit": "ced6bad",
+      "required": true,
+      "why": "LTX 音画同出、A2V、IC-LoRA、T2A、音频 VAE 节点"
+    },
+    {
+      "name": "ComfyUI-VideoHelperSuite",
+      "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git",
+      "commit": "4d907be",
+      "required": true,
+      "why": "VHS_VideoCombine，把所有视频/音轨封装成 mp4"
+    },
+    {
+      "name": "ComfyUI-Frame-Interpolation",
+      "repo": "https://github.com/Fannovel16/ComfyUI-Frame-Interpolation.git",
+      "commit": "26545cc",
+      "required": true,
+      "why": "RIFE 补帧，Wan 16fps -> 32fps"
+    },
+    {
+      "name": "ComfyUI-WanVideoWrapper",
+      "repo": "https://github.com/kijai/ComfyUI-WanVideoWrapper.git",
+      "commit": "088128b",
+      "required": false,
+      "why": "Wan 高级工作流/VACE 可选；基础 I2V/FLF/S2V 不依赖"
+    },
+    {
+      "name": "TTS-Audio-Suite",
+      "repo": "https://github.com/diodiogod/TTS-Audio-Suite.git",
+      "commit": "",
+      "required": false,
+      "why": "CosyVoice3 TTS、MOSS 音效；纯 LTX/Wan 音频不需要"
+    },
+    {
+      "name": "ComfyUI_Comfyroll_CustomNodes",
+      "repo": "https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes.git",
+      "commit": "",
+      "required": false,
+      "why": "Comfyroll 工具节点，部分工作流用到"
+    },
+    {
+      "name": "rgthree-comfy",
+      "repo": "https://github.com/rgthree/rgthree-comfy.git",
+      "commit": "",
+      "required": false,
+      "why": "工作流整理/开关/上下文节点"
+    },
+    {
+      "name": "RES4LYF",
+      "repo": "https://github.com/ClownsharkBatwing/RES4LYF.git",
+      "commit": "",
+      "required": false,
+      "why": "高级采样器节点，部分实验工作流使用"
+    },
+    {
+      "name": "comfyui_controlnet_aux",
+      "repo": "https://github.com/Fannovel16/comfyui_controlnet_aux.git",
+      "commit": "",
+      "required": false,
+      "why": "DWPose 等姿态预处理"
+    },
+    {
+      "name": "ComfyUI-ReActor",
+      "repo": "https://github.com/Gourieff/ComfyUI-ReActor.git",
+      "commit": "9f2ac3c",
+      "required": false,
+      "why": "换脸/人脸修复实验；Flux2 换人不依赖"
+    },
+    {
+      "name": "comfyui-custom-scripts",
+      "repo": "https://github.com/pythongosssss/ComfyUI-Custom-Scripts.git",
+      "commit": "",
+      "required": false,
+      "why": "界面增强/自动补全"
+    },
+    {
+      "name": "comfy-mtb",
+      "repo": "https://github.com/melMass/comfy_mtb.git",
+      "commit": "",
+      "required": false,
+      "why": "零散工具节点"
+    },
+    {
+      "name": "ComfyUI_Nvidia_VFX_Nodes",
+      "repo": "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes.git",
+      "commit": "38d790d",
+      "required": false,
+      "why": "NVIDIA VFX 实验节点"
+    },
+    {
+      "name": "comfyui-edge-cleanup",
+      "local": "custom_nodes/comfyui-edge-cleanup",
+      "required": true,
+      "why": "EdgeCleanup/EdgeTrim：扩图前清理暗边，含平滑暗角检测"
+    },
+    {
+      "name": "comfyui-seam-blend",
+      "local": "custom_nodes/comfyui-seam-blend",
+      "required": true,
+      "why": "SeamBlend：扩图接缝找平"
+    },
+    {
+      "name": "comfyui-ltx-multiframe",
+      "local": "custom_nodes/comfyui-ltx-multiframe",
+      "required": false,
+      "why": "LTX 多关键帧实验节点（当前 Toonflow 已内置同能力）"
+    },
+    {
+      "name": "comfyui-face-box-mask",
+      "local": "custom_nodes/comfyui-face-box-mask",
+      "required": false,
+      "why": "Flux2 人物替换：YOLO 人脸框 + SAM 分割"
+    },
+    {
+      "name": "comfyui-zh-prompt-translator",
+      "local": "custom_nodes/comfyui-zh-prompt-translator",
+      "required": true,
+      "why": "Flux 工作流中文提示词自动翻译（依赖 NLLB/OPUS 模型）"
+    },
+    {
+      "name": "comfyui-bbox-crop169",
+      "local": "custom_nodes/comfyui-bbox-crop169",
+      "required": false,
+      "why": "人脸/主体 16:9 裁切实验节点"
+    }
+  ]
+}

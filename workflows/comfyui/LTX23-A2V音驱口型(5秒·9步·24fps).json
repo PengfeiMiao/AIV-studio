@@ -1,0 +1,2319 @@
+{
+ "id": "e710421f-da31-4155-9bff-c9058cc72da2",
+ "revision": 0,
+ "last_node_id": 28,
+ "last_link_id": 30,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UnetLoaderGGUF",
+   "pos": [
+    40.947103156958946,
+    87.46642510784386
+   ],
+   "size": [
+    420,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "模型",
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      1
+     ]
+    }
+   ],
+   "title": "主模型 GGUF",
+   "properties": {
+    "cnr_id": "ComfyUI-GGUF",
+    "ver": "6ea2651e7df66d7585f6ffee804b20e92fb38b8a",
+    "Node name for S&R": "UnetLoaderGGUF"
+   },
+   "widgets_values": [
+    "ltx-2.3-22b-dev-Q3_K_M.gguf"
+   ],
+   "widgets_values_named": {
+    "unet_name": "ltx-2.3-22b-dev-Q3_K_M.gguf"
+   }
+  },
+  {
+   "id": 2,
+   "type": "LTX2LoraLoaderAdvanced",
+   "pos": [
+    40.947103156958946,
+    216.94864306479036
+   ],
+   "size": [
+    420,
+    260
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "localized_name": "opt_lora_path",
+     "name": "opt_lora_path",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    },
+    {
+     "localized_name": "blocks",
+     "name": "blocks",
+     "shape": 7,
+     "type": "SELECTEDDITBLOCKS",
+     "link": null
+    },
+    {
+     "localized_name": "lora_name",
+     "name": "lora_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "lora_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_model",
+     "name": "strength_model",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_model"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "FLOAT",
+     "widget": {
+      "name": "video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "video_to_audio",
+     "name": "video_to_audio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "video_to_audio"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "audio"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "audio_to_video",
+     "name": "audio_to_video",
+     "type": "FLOAT",
+     "widget": {
+      "name": "audio_to_video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "other",
+     "name": "other",
+     "type": "FLOAT",
+     "widget": {
+      "name": "other"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      2
+     ]
+    },
+    {
+     "localized_name": "rank",
+     "name": "rank",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": []
+    },
+    {
+     "localized_name": "loaded_keys_info",
+     "name": "loaded_keys_info",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "title": "LoRA 视频路（0.75, video=1）",
+   "properties": {
+    "cnr_id": "comfyui-kjnodes",
+    "ver": "ab72eda7ffad6280422d71ab7d54d3fb87c0ba18",
+    "Node name for S&R": "LTX2LoraLoaderAdvanced"
+   },
+   "widgets_values": [
+    "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+    0.75,
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "widgets_values_named": {
+    "lora_name": "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+    "strength_model": 0.75,
+    "video": 1,
+    "video_to_audio": 0,
+    "audio": 0,
+    "audio_to_video": 0,
+    "other": 1
+   }
+  },
+  {
+   "id": 3,
+   "type": "LTX2LoraLoaderAdvanced",
+   "pos": [
+    43.239180230599885,
+    554.2493021157096
+   ],
+   "size": [
+    420,
+    260
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    },
+    {
+     "localized_name": "opt_lora_path",
+     "name": "opt_lora_path",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    },
+    {
+     "localized_name": "blocks",
+     "name": "blocks",
+     "shape": 7,
+     "type": "SELECTEDDITBLOCKS",
+     "link": null
+    },
+    {
+     "localized_name": "lora_name",
+     "name": "lora_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "lora_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_model",
+     "name": "strength_model",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_model"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "FLOAT",
+     "widget": {
+      "name": "video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "video_to_audio",
+     "name": "video_to_audio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "video_to_audio"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "audio"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "audio_to_video",
+     "name": "audio_to_video",
+     "type": "FLOAT",
+     "widget": {
+      "name": "audio_to_video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "other",
+     "name": "other",
+     "type": "FLOAT",
+     "widget": {
+      "name": "other"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      18
+     ]
+    },
+    {
+     "localized_name": "rank",
+     "name": "rank",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": []
+    },
+    {
+     "localized_name": "loaded_keys_info",
+     "name": "loaded_keys_info",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "title": "LoRA 音频路（1.0, audio/v2a/a2v=1）",
+   "properties": {
+    "cnr_id": "comfyui-kjnodes",
+    "ver": "ab72eda7ffad6280422d71ab7d54d3fb87c0ba18",
+    "Node name for S&R": "LTX2LoraLoaderAdvanced"
+   },
+   "widgets_values": [
+    "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "widgets_values_named": {
+    "lora_name": "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+    "strength_model": 1,
+    "video": 0,
+    "video_to_audio": 1,
+    "audio": 1,
+    "audio_to_video": 1,
+    "other": 1
+   }
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    39.8011083370387,
+    892.6957374020484
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae名称",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 0,
+     "links": [
+      13,
+      28
+     ]
+    }
+   ],
+   "title": "视频 VAE",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "ltx-2-3-22b-VAE.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "ltx-2-3-22b-VAE.safetensors"
+   }
+  },
+  {
+   "id": 5,
+   "type": "LTXVAudioVAELoader",
+   "pos": [
+    38.65511351711834,
+    1002.4922147565787
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ckpt名称",
+     "name": "ckpt_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "ckpt_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "音频VAE",
+     "name": "Audio VAE",
+     "type": "VAE",
+     "slot_index": 0,
+     "links": [
+      9
+     ]
+    }
+   ],
+   "title": "音频 VAE",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LTXVAudioVAELoader"
+   },
+   "widgets_values": [
+    "ltx-2-3-22b-audio_vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "ckpt_name": "ltx-2-3-22b-audio_vae.safetensors"
+   }
+  },
+  {
+   "id": 6,
+   "type": "DualCLIPLoader",
+   "pos": [
+    39.801195770838916,
+    1106.5583682763065
+   ],
+   "size": [
+    420,
+    130
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "CLIP名称1",
+     "name": "clip_name1",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name1"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "CLIP名称2",
+     "name": "clip_name2",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name2"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "类型",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "设备",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 0,
+     "links": [
+      3,
+      4
+     ]
+    }
+   ],
+   "title": "文本编码器（Gemma 3 12B fp4）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "DualCLIPLoader"
+   },
+   "widgets_values": [
+    "gemma_3_12B_it_fp4_mixed.safetensors",
+    "ltx-2.3-22b-dev_embeddings_connectors.safetensors",
+    "ltxv",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name1": "gemma_3_12B_it_fp4_mixed.safetensors",
+    "clip_name2": "ltx-2.3-22b-dev_embeddings_connectors.safetensors",
+    "type": "ltxv",
+    "device": "default"
+   }
+  },
+  {
+   "id": 7,
+   "type": "CLIPTextEncode",
+   "pos": [
+    560.947103156959,
+    87.46642510784386
+   ],
+   "size": [
+    420,
+    160
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    },
+    {
+     "localized_name": "文本",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "条件",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      5
+     ]
+    }
+   ],
+   "title": "正面提示词",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "A person speaks directly to the camera with natural lip movement, speaking the Chinese dialogue clearly, detailed skin, cinematic lighting, static camera"
+   ],
+   "widgets_values_named": {
+    "text": "A person speaks directly to the camera with natural lip movement, speaking the Chinese dialogue clearly, detailed skin, cinematic lighting, static camera"
+   }
+  },
+  {
+   "id": 8,
+   "type": "CLIPTextEncode",
+   "pos": [
+    560.947103156959,
+    297.67870459819227
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    },
+    {
+     "localized_name": "文本",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "条件",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      6
+     ]
+    }
+   ],
+   "title": "负面提示词",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "low quality, blurry, distorted, deformed, cartoon"
+   ],
+   "widgets_values_named": {
+    "text": "low quality, blurry, distorted, deformed, cartoon"
+   }
+  },
+  {
+   "id": 9,
+   "type": "LTXVConditioning",
+   "pos": [
+    562.0930979768793,
+    465.5988632979996
+   ],
+   "size": [
+    420,
+    82
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "正面条件",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 5
+    },
+    {
+     "localized_name": "负面条件",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 6
+    },
+    {
+     "localized_name": "帧率",
+     "name": "frame_rate",
+     "type": "FLOAT",
+     "widget": {
+      "name": "frame_rate"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "正面条件",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      19
+     ]
+    },
+    {
+     "localized_name": "负面条件",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      20
+     ]
+    }
+   ],
+   "title": "帧率 24",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LTXVConditioning"
+   },
+   "widgets_values": [
+    24
+   ],
+   "widgets_values_named": {
+    "frame_rate": 24
+   }
+  },
+  {
+   "id": 10,
+   "type": "LoadAudio",
+   "pos": [
+    1120,
+    88.65030766700951
+   ],
+   "size": [
+    340,
+    136
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "音频",
+     "name": "audio",
+     "type": "COMBO",
+     "widget": {
+      "name": "audio"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "音频UI",
+     "name": "audioUI",
+     "type": "AUDIO_UI",
+     "widget": {
+      "name": "audioUI"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "选择文件上传",
+     "name": "upload",
+     "type": "AUDIOUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "音频",
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "slot_index": 0,
+     "links": [
+      7
+     ]
+    }
+   ],
+   "title": "外部音频 WAV",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadAudio"
+   },
+   "widgets_values": [
+    "tts_zh_test.wav",
+    null
+   ],
+   "widgets_values_named": {
+    "audio": "tts_zh_test.wav",
+    "upload": null
+   }
+  },
+  {
+   "id": 11,
+   "type": "TrimAudioDuration",
+   "pos": [
+    1123.4378970259604,
+    269.80492818110827
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "音频",
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 7
+    },
+    {
+     "localized_name": "起始索引",
+     "name": "start_index",
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "时长",
+     "name": "duration",
+     "type": "FLOAT",
+     "widget": {
+      "name": "duration"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "音频",
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "slot_index": 0,
+     "links": [
+      8,
+      30
+     ]
+    }
+   ],
+   "title": "裁剪到 5 秒",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "TrimAudioDuration"
+   },
+   "widgets_values": [
+    0,
+    5
+   ],
+   "widgets_values_named": {
+    "start_index": 0,
+    "duration": 5
+   }
+  },
+  {
+   "id": 12,
+   "type": "LTXVAudioVAEEncode",
+   "pos": [
+    1123.4380718935613,
+    405.747400355559
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "音频",
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 8
+    },
+    {
+     "localized_name": "音频VAE",
+     "name": "audio_vae",
+     "type": "VAE",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "音频latent",
+     "name": "Audio Latent",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      10
+     ]
+    }
+   ],
+   "title": "音频 → 潜变量",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LTXVAudioVAEEncode"
+   }
+  },
+  {
+   "id": 13,
+   "type": "SolidMask",
+   "pos": [
+    1480,
+    88.65030766700951
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "明度",
+     "name": "value",
+     "type": "FLOAT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "宽度",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      11
+     ]
+    }
+   ],
+   "title": "全零掩码（冻结音频）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SolidMask"
+   },
+   "widgets_values": [
+    0,
+    1024,
+    1024
+   ],
+   "widgets_values_named": {
+    "value": 0,
+    "width": 1024,
+    "height": 1024
+   }
+  },
+  {
+   "id": 14,
+   "type": "SetLatentNoiseMask",
+   "pos": [
+    1482.2919896398407,
+    263.5570846046528
+   ],
+   "size": [
+    300,
+    50
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "Latent",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 10
+    },
+    {
+     "localized_name": "遮罩",
+     "name": "mask",
+     "type": "MASK",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Latent",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      17
+     ]
+    }
+   ],
+   "title": "设置噪声掩码",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SetLatentNoiseMask"
+   }
+  },
+  {
+   "id": 15,
+   "type": "LoadImage",
+   "pos": [
+    1120,
+    606.0613537348424
+   ],
+   "size": [
+    340,
+    320
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "选择文件上传",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      12
+     ]
+    },
+    {
+     "localized_name": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "title": "起始图",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "liptest_base.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "liptest_base.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 16,
+   "type": "ResizeImageMaskNode",
+   "pos": [
+    1124.1673333758922,
+    981.2744213534709
+   ],
+   "size": [
+    320,
+    200
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "输入",
+     "name": "input",
+     "type": "IMAGE,MASK",
+     "link": 12
+    },
+    {
+     "localized_name": "调整类型",
+     "name": "resize_type",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "resize_type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "宽度",
+     "name": "resize_type.width",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "resize_type.height",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "裁剪",
+     "name": "resize_type.crop",
+     "type": "COMBO",
+     "widget": {
+      "name": "resize_type.crop"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "缩放方法",
+     "name": "scale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "scale_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "已调整大小",
+     "name": "resized",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      15
+     ]
+    }
+   ],
+   "title": "缩放到 704×704",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ResizeImageMaskNode"
+   },
+   "widgets_values": [
+    "scale dimensions",
+    1024,
+    576,
+    "center",
+    "lanczos"
+   ],
+   "widgets_values_named": {
+    "resize_type": "scale dimensions",
+    "resize_type.width": 1024,
+    "resize_type.height": 576,
+    "resize_type.crop": "center",
+    "scale_method": "lanczos"
+   }
+  },
+  {
+   "id": 17,
+   "type": "EmptyLTXVLatentVideo",
+   "pos": [
+    1480,
+    606.0613537348424
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "宽度",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "长度",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "批量大小",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Latent",
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      14
+     ]
+    }
+   ],
+   "title": "视频潜变量 1024×576 / 121帧",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "EmptyLTXVLatentVideo"
+   },
+   "widgets_values": [
+    1024,
+    576,
+    121,
+    1
+   ],
+   "widgets_values_named": {
+    "width": 1024,
+    "height": 576,
+    "length": 121,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 18,
+   "type": "LTXVImgToVideoInplaceKJ",
+   "pos": [
+    1481.0418929579278,
+    796.6925958226557
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 13
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "link": 14
+    },
+    {
+     "localized_name": "Number of Images",
+     "name": "num_images",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "num_images"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_1",
+     "name": "num_images.strength_1",
+     "type": "FLOAT",
+     "widget": {
+      "name": "num_images.strength_1"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "image_1",
+     "name": "num_images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 15
+    },
+    {
+     "localized_name": "index_1",
+     "name": "num_images.index_1",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "num_images.index_1"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      16
+     ]
+    }
+   ],
+   "title": "首帧注入",
+   "properties": {
+    "cnr_id": "comfyui-kjnodes",
+    "ver": "ab72eda7ffad6280422d71ab7d54d3fb87c0ba18",
+    "Node name for S&R": "LTXVImgToVideoInplaceKJ"
+   },
+   "widgets_values": [
+    "1",
+    0.7,
+    0
+   ],
+   "widgets_values_named": {
+    "num_images": "1",
+    "num_images.strength_1": 0.7,
+    "num_images.index_1": 0
+   }
+  },
+  {
+   "id": 19,
+   "type": "LTXVConcatAVLatent",
+   "pos": [
+    1478.9581070420722,
+    1028.784183536037
+   ],
+   "size": [
+    300,
+    90
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "video_latent",
+     "name": "video_latent",
+     "type": "LATENT",
+     "link": 16
+    },
+    {
+     "localized_name": "audio_latent",
+     "name": "audio_latent",
+     "type": "LATENT",
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      25
+     ]
+    }
+   ],
+   "title": "音视频潜变量合流",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LTXVConcatAVLatent"
+   }
+  },
+  {
+   "id": 20,
+   "type": "RandomNoise",
+   "pos": [
+    1900,
+    90.30777070839025
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "噪波随机种",
+     "name": "noise_seed",
+     "type": "INT",
+     "widget": {
+      "name": "noise_seed"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "噪波",
+     "name": "NOISE",
+     "type": "NOISE",
+     "slot_index": 0,
+     "links": [
+      21
+     ]
+    }
+   ],
+   "title": "种子",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "RandomNoise"
+   },
+   "widgets_values": [
+    12345,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 12345,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 21,
+   "type": "KSamplerSelect",
+   "pos": [
+    1901.041813472655,
+    215.10254462992415
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "采样器名称",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "采样器",
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "slot_index": 0,
+     "links": [
+      23
+     ]
+    }
+   ],
+   "title": "采样器",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "widgets_values": [
+    "euler_ancestral"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "euler_ancestral"
+   }
+  },
+  {
+   "id": 22,
+   "type": "ManualSigmas",
+   "pos": [
+    1902.0836269453098,
+    321.1482788726601
+   ],
+   "size": [
+    300,
+    80
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "sigmas",
+     "name": "sigmas",
+     "type": "STRING",
+     "widget": {
+      "name": "sigmas"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Sigmas",
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "slot_index": 0,
+     "links": [
+      24
+     ]
+    }
+   ],
+   "title": "9步蒸馏 sigma",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ManualSigmas"
+   },
+   "widgets_values": [
+    "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+   ],
+   "widgets_values_named": {
+    "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+   }
+  },
+  {
+   "id": 23,
+   "type": "CFGGuider",
+   "pos": [
+    1903.1255199032375,
+    458.445052921871
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "模型",
+     "name": "model",
+     "type": "MODEL",
+     "link": 18
+    },
+    {
+     "localized_name": "正面条件",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 19
+    },
+    {
+     "localized_name": "负面条件",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 20
+    },
+    {
+     "localized_name": "CFG",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "引导器",
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "slot_index": 0,
+     "links": [
+      22
+     ]
+    }
+   ],
+   "title": "CFG=1.0",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CFGGuider"
+   },
+   "widgets_values": [
+    1
+   ],
+   "widgets_values_named": {
+    "cfg": 1
+   }
+  },
+  {
+   "id": 24,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    1904.1673333758922,
+    605.1141877122582
+   ],
+   "size": [
+    320,
+    150
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "噪波",
+     "name": "noise",
+     "type": "NOISE",
+     "link": 21
+    },
+    {
+     "localized_name": "引导器",
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 22
+    },
+    {
+     "localized_name": "采样器",
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 23
+    },
+    {
+     "localized_name": "西格玛",
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 24
+    },
+    {
+     "localized_name": "Latent图像",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Latent",
+     "name": "output",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      26
+     ]
+    },
+    {
+     "localized_name": "降噪Latent",
+     "name": "denoised_output",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "title": "采样",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SamplerCustomAdvanced"
+   }
+  },
+  {
+   "id": 25,
+   "type": "LTXVSeparateAVLatent",
+   "pos": [
+    2365.712404544678,
+    87.95304038802819
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "音视频潜空间",
+     "name": "av_latent",
+     "type": "LATENT",
+     "link": 26
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "video_latent",
+     "name": "video_latent",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      27
+     ]
+    },
+    {
+     "localized_name": "audio_latent",
+     "name": "audio_latent",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "title": "拆分音视频",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LTXVSeparateAVLatent"
+   }
+  },
+  {
+   "id": 26,
+   "type": "VAEDecode",
+   "pos": [
+    2369.8796584352976,
+    195.8733342127996
+   ],
+   "size": [
+    300,
+    50
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "Latent",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 27
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 28
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      29
+     ]
+    }
+   ],
+   "title": "视频解码",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 27,
+   "type": "VHS_VideoCombine",
+   "pos": [
+    2368.8379244479156,
+    299.6262151764056
+   ],
+   "size": [
+    420,
+    334
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 29
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 30
+    },
+    {
+     "localized_name": "meta_batch",
+     "name": "meta_batch",
+     "shape": 7,
+     "type": "VHS_BatchManager",
+     "link": null
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": null
+    },
+    {
+     "localized_name": "frame_rate",
+     "name": "frame_rate",
+     "type": "FLOAT",
+     "widget": {
+      "name": "frame_rate"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "loop_count",
+     "name": "loop_count",
+     "type": "INT",
+     "widget": {
+      "name": "loop_count"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "format",
+     "name": "format",
+     "type": "COMBO",
+     "widget": {
+      "name": "format"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "pingpong",
+     "name": "pingpong",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "pingpong"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "save_output",
+     "name": "save_output",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "save_output"
+     },
+     "link": null
+    },
+    {
+     "name": "pix_fmt",
+     "type": [
+      "yuv420p",
+      "yuv420p10le"
+     ],
+     "widget": {
+      "name": "pix_fmt"
+     },
+     "link": null
+    },
+    {
+     "name": "crf",
+     "type": "INT",
+     "widget": {
+      "name": "crf"
+     },
+     "link": null
+    },
+    {
+     "name": "save_metadata",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "save_metadata"
+     },
+     "link": null
+    },
+    {
+     "name": "trim_to_audio",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "trim_to_audio"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Filenames",
+     "name": "Filenames",
+     "type": "VHS_FILENAMES",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "title": "合成输出（用原始 WAV 音轨）",
+   "properties": {
+    "cnr_id": "comfyui-videohelpersuite",
+    "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1",
+    "Node name for S&R": "VHS_VideoCombine"
+   },
+   "widgets_values": {
+    "frame_rate": 24,
+    "loop_count": 0,
+    "filename_prefix": "ltx_a2v/web",
+    "format": "video/h264-mp4",
+    "pix_fmt": "yuv420p",
+    "crf": 17,
+    "save_metadata": true,
+    "trim_to_audio": false,
+    "pingpong": false,
+    "save_output": true,
+    "videopreview": {
+     "hidden": false,
+     "paused": false,
+     "params": {}
+    }
+   },
+   "widgets_values_named": {
+    "frame_rate": 24,
+    "loop_count": 0,
+    "filename_prefix": "ltx_a2v/web",
+    "format": "video/h264-mp4",
+    "pix_fmt": "yuv420p",
+    "crf": 17,
+    "save_metadata": true,
+    "trim_to_audio": false,
+    "pingpong": false,
+    "save_output": true,
+    "videopreview": {
+     "hidden": false,
+     "paused": false,
+     "params": {}
+    }
+   }
+  },
+  {
+   "id": 28,
+   "type": "MarkdownNote",
+   "pos": [
+    25.651197130010132,
+    1322.1684025501388
+   ],
+   "size": [
+    900,
+    400
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## LTX-2.3 音驱口型 (A2V) 验证配置\n\n**实测四方案对比**（RTX 4070 Ti SUPER 16G / 704×704 / 121帧 / seed=12345）\n\n| 方案 | 唇缝动态 | 互相关r | 耗时 |\n|---|---|---|---|\n| **dev + 双路LoRA**（本模板）✅ | **5.12px** | **+0.508** | 96s |\n| dev + 单路LoRA 0.8 | 4.69px | +0.556 | 92s |\n| distilled-1.1（无需LoRA） | 4.51px | +0.472 | 80s |\n| 10Eros-Q3 + 双路LoRA | 4.31px | +0.341 | 84s |\n\n**关键点**\n- 音频必须用 `SolidMask(0)` + `SetLatentNoiseMask` **冻结**，模型才会围绕音频生成画面\n- **不要加 `LTXVReferenceAudio`** —— 那是 ID-LoRA 音色克隆，`identity_guidance_scale>0` 会毁掉口型\n- **双路 LoRA 分工**：视频路 `video=1` 其余为 0；音频路 `audio/v2a/a2v=1` 且 `video=0`\n- `img_strength=0.7`、`euler_ancestral`、9 步蒸馏 sigma\n- 输出用原始 WAV 音轨（不用 VAE 解码的音频）\n\n**替换模型**：只改 `UnetLoaderGGUF` 文件名\n- 追求速度 → `ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf`（无需 LoRA）\n- 无内容限制 → `10Eros_v1-Q3_K_M.gguf`（Q4 会因显存不足崩溃，勿用）\n"
+   ],
+   "widgets_values_named": {
+    "text": "## LTX-2.3 音驱口型 (A2V) 验证配置\n\n**实测四方案对比**（RTX 4070 Ti SUPER 16G / 704×704 / 121帧 / seed=12345）\n\n| 方案 | 唇缝动态 | 互相关r | 耗时 |\n|---|---|---|---|\n| **dev + 双路LoRA**（本模板）✅ | **5.12px** | **+0.508** | 96s |\n| dev + 单路LoRA 0.8 | 4.69px | +0.556 | 92s |\n| distilled-1.1（无需LoRA） | 4.51px | +0.472 | 80s |\n| 10Eros-Q3 + 双路LoRA | 4.31px | +0.341 | 84s |\n\n**关键点**\n- 音频必须用 `SolidMask(0)` + `SetLatentNoiseMask` **冻结**，模型才会围绕音频生成画面\n- **不要加 `LTXVReferenceAudio`** —— 那是 ID-LoRA 音色克隆，`identity_guidance_scale>0` 会毁掉口型\n- **双路 LoRA 分工**：视频路 `video=1` 其余为 0；音频路 `audio/v2a/a2v=1` 且 `video=0`\n- `img_strength=0.7`、`euler_ancestral`、9 步蒸馏 sigma\n- 输出用原始 WAV 音轨（不用 VAE 解码的音频）\n\n**替换模型**：只改 `UnetLoaderGGUF` 文件名\n- 追求速度 → `ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf`（无需 LoRA）\n- 无内容限制 → `10Eros_v1-Q3_K_M.gguf`（Q4 会因显存不足崩溃，勿用）\n"
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   6,
+   0,
+   7,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   6,
+   0,
+   8,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   7,
+   0,
+   9,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   6,
+   8,
+   0,
+   9,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   7,
+   10,
+   0,
+   11,
+   0,
+   "AUDIO"
+  ],
+  [
+   8,
+   11,
+   0,
+   12,
+   0,
+   "AUDIO"
+  ],
+  [
+   9,
+   5,
+   0,
+   12,
+   1,
+   "VAE"
+  ],
+  [
+   10,
+   12,
+   0,
+   14,
+   0,
+   "LATENT"
+  ],
+  [
+   11,
+   13,
+   0,
+   14,
+   1,
+   "MASK"
+  ],
+  [
+   16,
+   18,
+   0,
+   19,
+   0,
+   "LATENT"
+  ],
+  [
+   17,
+   14,
+   0,
+   19,
+   1,
+   "LATENT"
+  ],
+  [
+   18,
+   3,
+   0,
+   23,
+   0,
+   "MODEL"
+  ],
+  [
+   19,
+   9,
+   0,
+   23,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   20,
+   9,
+   1,
+   23,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   21,
+   20,
+   0,
+   24,
+   0,
+   "NOISE"
+  ],
+  [
+   22,
+   23,
+   0,
+   24,
+   1,
+   "GUIDER"
+  ],
+  [
+   23,
+   21,
+   0,
+   24,
+   2,
+   "SAMPLER"
+  ],
+  [
+   24,
+   22,
+   0,
+   24,
+   3,
+   "SIGMAS"
+  ],
+  [
+   25,
+   19,
+   0,
+   24,
+   4,
+   "LATENT"
+  ],
+  [
+   26,
+   24,
+   0,
+   25,
+   0,
+   "LATENT"
+  ],
+  [
+   27,
+   25,
+   0,
+   26,
+   0,
+   "LATENT"
+  ],
+  [
+   28,
+   4,
+   0,
+   26,
+   1,
+   "VAE"
+  ],
+  [
+   29,
+   26,
+   0,
+   27,
+   0,
+   "IMAGE"
+  ],
+  [
+   30,
+   11,
+   0,
+   27,
+   1,
+   "AUDIO"
+  ],
+  [
+   12,
+   15,
+   0,
+   16,
+   0,
+   "IMAGE"
+  ],
+  [
+   13,
+   4,
+   0,
+   18,
+   0,
+   "VAE"
+  ],
+  [
+   14,
+   17,
+   0,
+   18,
+   1,
+   "LATENT"
+  ],
+  [
+   15,
+   16,
+   0,
+   18,
+   4,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "① 模型加载（GGUF 主模型 + 双路 LoRA + VAE + 编码器）",
+   "bounding": [
+    20,
+    20,
+    458.45613442035665,
+    1244.6847453154928
+   ],
+   "color": "#8a6d3b",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "② 提示词编码",
+   "bounding": [
+    540,
+    20,
+    459.0528245837022,
+    543.2389427344376
+   ],
+   "color": "#3d6e8f",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "③-1 音频驱动（WAV → 潜变量 → 冻结噪声掩码）",
+   "bounding": [
+    1100,
+    20,
+    698.8539177462794,
+    471.1632024913771
+   ],
+   "color": "#7a4a7c",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "③-2 视频首帧（图 → 缩放 → 注入潜变量 → 音视频合流）",
+   "bounding": [
+    1098.8539177462794,
+    535.1189689941912,
+    698.8539177462794,
+    656.9866619547361
+   ],
+   "color": "#4a7c59",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "④ 采样（9步蒸馏 / CFG=1.0）",
+   "bounding": [
+    1880,
+    20,
+    390.19730505303096,
+    749.9603095839966
+   ],
+   "color": "#8f4a3d",
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "⑤ 解码与输出（音轨用原始 WAV）",
+   "bounding": [
+    2348.553714015555,
+    19.539512123225368,
+    460,
+    856.4796315348817
+   ],
+   "color": "#3b5f8a",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.8446680671379323,
+   "offset": [
+    -1418.0544878734545,
+    268.67899949419194
+   ]
+  }
+ },
+ "version": 0.4
+}

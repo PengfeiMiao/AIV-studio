@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "workspace": "D:\\AI\\toonflow-app\\data\\workspaces",
+  "canvas": {
+    "id": "canvas-id",
+    "name": "画布1"
+  },
+  "session": {
+    "file": "2026-12-01T16-01-26-823Z_01a23256-eb27-70ff-96f4-7d87069da859.jsonl",
+    "providerId": "magpie",
+    "modelId": "opencode-go/deepseek-v4.1-flash"
+  },
+  "workflow": {
+    "skill": "workflow",
+    "version": "2.1.0"
+  },
+  "currentStage": "分镜图",
+  "status": "running",
+  "createdAt": "2026-12-12T00:00:00.000Z",
+  "updatedAt": "2026-12-12T00:00:00.000Z",
+  "steps": [
+    {
+      "stage": "角色设定",
+      "status": "passed",
+      "verdict": "合格",
+      "reason": "角色正面、侧面、背面齐全，服装和脸型与设定一致",
+      "agentSelfCheck": "pass",
+      "artifact": [
+        "assets/031b0984-8dbd-46ec-b78d-672f857f3921/image06ebecfd0b2a4448a76d032e7f4c153e0.png"
+      ],
+      "intermediate": [],
+      "attempts": [
+        {
+          "n": 1,
+          "nodeId": "031b0984-8dbd-46ec-b78d-672f857f3921",
+          "action": "生成角色三视图",
+          "artifact": "assets/031b0984-8dbd-46ec-b78d-672f857f3921/image06ebecfd0b2a4448a76d032e7f4c153e0.png",
+          "verdict": "合格",
+          "note": "一次通过",
+          "at": "2026-12-12T00:00:00.000Z"
+        }
+      ],
+      "best": null,
+      "next": "进入场景资产",
+      "updatedAt": "2026-12-12T00:00:00.000Z"
+    },
+    {
+      "stage": "分镜图",
+      "status": "checking",
+      "verdict": "",
+      "reason": "",
+      "agentSelfCheck": "unknown",
+      "artifact": [],
+      "intermediate": [],
+      "attempts": [],
+      "best": null,
+      "next": "",
+      "updatedAt": "2026-12-12T00:00:00.000Z"
+    }
+  ]
+}

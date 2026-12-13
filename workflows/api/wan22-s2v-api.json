@@ -1,0 +1,197 @@
+{
+ "1": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "Wan2.2-S2V-14B-Q4_K_M.gguf"
+  }
+ },
+ "2": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "17",
+    0
+   ],
+   "shift": 8
+  }
+ },
+ "3": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "type": "wan",
+   "device": "default"
+  }
+ },
+ "4": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "wan_2.1_vae.safetensors"
+  }
+ },
+ "5": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "A young woman speaking to the camera, clear lip movements, light gray background, medium close-up, realistic style",
+   "clip": [
+    "3",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画面，静止，整体发灰，最差质量，低质量",
+   "clip": [
+    "3",
+    0
+   ]
+  }
+ },
+ "7": {
+  "class_type": "AudioEncoderLoader",
+  "inputs": {
+   "audio_encoder_name": "wav2vec2_large_english_fp16.safetensors"
+  }
+ },
+ "8": {
+  "class_type": "LoadAudio",
+  "inputs": {
+   "audio": "tts_ab_A.wav"
+  }
+ },
+ "9": {
+  "class_type": "AudioEncoderEncode",
+  "inputs": {
+   "audio_encoder": [
+    "7",
+    0
+   ],
+   "audio": [
+    "8",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "liptest_base.png"
+  }
+ },
+ "11": {
+  "class_type": "WanSoundImageToVideo",
+  "inputs": {
+   "positive": [
+    "5",
+    0
+   ],
+   "negative": [
+    "6",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ],
+   "audio_encoder_output": [
+    "9",
+    0
+   ],
+   "ref_image": [
+    "10",
+    0
+   ],
+   "width": 640,
+   "height": 640,
+   "length": 77,
+   "batch_size": 1
+  }
+ },
+ "12": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "positive": [
+    "11",
+    0
+   ],
+   "negative": [
+    "11",
+    1
+   ],
+   "latent_image": [
+    "11",
+    2
+   ],
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "uni_pc",
+   "scheduler": "simple",
+   "denoise": 1.0,
+   "seed": 20261122
+  }
+ },
+ "13": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "12",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "ImageFromBatch",
+  "inputs": {
+   "image": [
+    "13",
+    0
+   ],
+   "batch_index": 0,
+   "length": 4096
+  }
+ },
+ "15": {
+  "class_type": "VHS_VideoCombine",
+  "inputs": {
+   "images": [
+    "14",
+    0
+   ],
+   "audio": [
+    "8",
+    0
+   ],
+   "frame_rate": 16.0,
+   "loop_count": 0,
+   "filename_prefix": "s2v_lipsync",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 19,
+   "save_metadata": true,
+   "trim_to_audio": false,
+   "pingpong": false,
+   "save_output": true
+  }
+ },
+ "17": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "lora_name": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+   "strength_model": 1.0
+  }
+ }
+}

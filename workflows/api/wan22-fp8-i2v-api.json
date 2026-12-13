@@ -1,0 +1,281 @@
+{
+ "18": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "16",
+    0
+   ],
+   "shift": 8.0
+  }
+ },
+ "21": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "add_noise": "disable",
+   "noise_seed": 0,
+   "steps": 14,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "start_at_step": 7,
+   "end_at_step": 10000,
+   "return_with_leftover_noise": "disable",
+   "model": [
+    "19",
+    0
+   ],
+   "positive": [
+    "15",
+    0
+   ],
+   "negative": [
+    "15",
+    1
+   ],
+   "latent_image": [
+    "20",
+    0
+   ]
+  }
+ },
+ "23": {
+  "class_type": "RIFE VFI",
+  "inputs": {
+   "ckpt_name": "rife49.pth",
+   "frames": [
+    "22",
+    0
+   ],
+   "clear_cache_after_n_frames": 10,
+   "multiplier": 2,
+   "fast_mode": true,
+   "ensemble": false,
+   "scale_factor": 1.0,
+   "dtype": "float16",
+   "torch_compile": false,
+   "batch_size": 4
+  }
+ },
+ "17": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "29": {
+  "class_type": "PromptTranslatorZH",
+  "inputs": {
+   "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的画画，畸形的，毁容的，畸形的肢体，融合的手指，缺失的手指"
+  }
+ },
+ "14": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "wan_2.1_vae.safetensors"
+  }
+ },
+ "22": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "21",
+    0
+   ],
+   "vae": [
+    "14",
+    0
+   ]
+  }
+ },
+ "11": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": [
+    "29",
+    0
+   ],
+   "clip": [
+    "9",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "CLIPVisionEncode",
+  "inputs": {
+   "clip_vision": [
+    "12",
+    0
+   ],
+   "image": [
+    "42",
+    0
+   ],
+   "crop": "center"
+  }
+ },
+ "19": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "17",
+    0
+   ],
+   "shift": 8.0
+  }
+ },
+ "26": {
+  "class_type": "EasyCache",
+  "inputs": {
+   "model": [
+    "18",
+    0
+   ],
+   "reuse_threshold": 0.3,
+   "start_percent": 0.15,
+   "end_percent": 0.95,
+   "verbose": false
+  }
+ },
+ "15": {
+  "class_type": "WanImageToVideo",
+  "inputs": {
+   "positive": [
+    "10",
+    0
+   ],
+   "negative": [
+    "11",
+    0
+   ],
+   "vae": [
+    "14",
+    0
+   ],
+   "clip_vision_output": [
+    "13",
+    0
+   ],
+   "start_image": [
+    "42",
+    0
+   ],
+   "width": 1280,
+   "height": 720,
+   "length": 81,
+   "batch_size": 1
+  }
+ },
+ "10": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": [
+    "28",
+    0
+   ],
+   "clip": [
+    "9",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "type": "wan"
+  }
+ },
+ "24": {
+  "class_type": "VHS_VideoCombine",
+  "inputs": {
+   "frame_rate": 32,
+   "loop_count": 0,
+   "filename_prefix": "wan22_fast_5s",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 19,
+   "save_metadata": true,
+   "pingpong": false,
+   "save_output": true,
+   "images": [
+    "23",
+    0
+   ]
+  }
+ },
+ "12": {
+  "class_type": "CLIPVisionLoader",
+  "inputs": {
+   "clip_name": "clip_vision_h.safetensors"
+  }
+ },
+ "28": {
+  "class_type": "PromptTranslatorZH",
+  "inputs": {
+   "text": "雪豹缓步向前行走，雪花缓缓飘落，毛发随风轻轻摆动，尾巴自然摇动，电影质感，镜头稳定"
+  }
+ },
+ "20": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "add_noise": "enable",
+   "noise_seed": 42,
+   "steps": 14,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "start_at_step": 0,
+   "end_at_step": 7,
+   "return_with_leftover_noise": "enable",
+   "model": [
+    "26",
+    0
+   ],
+   "positive": [
+    "15",
+    0
+   ],
+   "negative": [
+    "15",
+    1
+   ],
+   "latent_image": [
+    "15",
+    2
+   ]
+  }
+ },
+ "16": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "flux_stage_00006_.png"
+  }
+ },
+ "42": {
+  "class_type": "ImageResizeKJv2",
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "width": 1280,
+   "height": 720,
+   "upscale_method": "lanczos",
+   "keep_proportion": "pad",
+   "pad_color": "white",
+   "crop_position": "center",
+   "divisible_by": 16,
+   "device": "cpu"
+  }
+ }
+}

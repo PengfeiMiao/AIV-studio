@@ -1,0 +1,90 @@
+# 04 Toonflow 集成
+
+## 1. 安装
+
+```powershell
+pwsh .\scripts\install-toonflow.ps1 -ToonflowDir "D:\AI\toonflow-app"
+```
+
+脚本会：
+
+1. clone `https://github.com/HBAI-Ltd/Toonflow-app.git`（已有则跳过）；
+2. `bun install`；
+3. 把 `toonflow/providers/*.ts` 复制到 `data/providers/`；
+4. 可选 `-ApplyHostOverrides`：覆盖 3 个宿主文件并备份；
+5. `bun run build:nodes` 和 web 构建。
+
+要求 Bun 1.4.3；Node 不参与运行。
+
+## 2. Providers
+
+放置：
+
+```text
+<toonflow>/data/providers/
+├─ comfyuiFluxI2I.ts
+├─ comfyuiWan22.ts
+└─ comfyuiLtx23.ts
+```
+
+职责：
+
+- `comfyuiFluxI2I.ts`：文生图、图生图、Fill 扩图、Kontext、局部重绘、Flux2 换人、三视图、QWEN 编辑；提示词清洗；扩图暗边手动宽度。
+- `comfyuiWan22.ts`：I2V、首尾帧、S2V；4 步；3/5 秒；首帧适配 auto/pad_edge/crop/stretch；LTX T2A 音频开关；提示词清洗。
+- `comfyuiLtx23.ts`：音画同出（首帧/首尾帧/参考表，参考表 1~8 图自动拼网格）、A2V、IC-LoRA、独立 T2A 音频模型；4~8 秒；提示词清洗。
+
+统一配置项：
+
+- ComfyUI 地址（默认 `http://127.0.0.1:8188`）；
+- 各模型文件名（与 `models/` 实际文件一致）；
+- 负面提示词（Wan）；
+- 帧率（LTX）。
+
+## 3. 刷新与构建
+
+- **只改 provider 数据**：Toonflow 里刷新供应商/模型列表即可，不需要重打包。
+- **改了宿主节点**（`videoGenerationNode`、`generationSettings`、`modelEditorDialog`）：需要 `bun run build:nodes` + web 构建，并重启服务。
+- 当前运行方式若是 `bun build/server/index.js`，改完要重启该进程；开发模式 `bun run dev` 会自动热更新。
+
+```powershell
+cd D:\AI\toonflow-app
+bun run build:nodes
+bun run --filter '@toonflow/web' build
+# 重启当前服务（按你的启动方式）
+```
+
+## 4. 宿主改动（参考）
+
+完整文件在 `toonflow/host-overrides/`，改动说明见 `toonflow/CHANGES.md`。核心是：
+
+- 视频节点模式：首帧 / 首尾帧 / 参考表；`referenceSheet` 按图片数量匹配；
+- LTX/Wan 的提示词清洗：剔除否定句和字幕/水印词；
+- Wan 的「生成音频」模型级开关（默认关）；
+- LTX 从 Wan 切回时恢复「生成音频」默认开；
+- 时长/分辨率/首帧适配选项。
+
+**不要直接覆盖不同版本的 Toonflow 文件**：先用 `git diff`/对比工具合并；脚本 `-ApplyHostOverrides` 只适合同版本复现。
+
+## 5. 模型配置
+
+在 Toonflow 供应商设置里填 ComfyUI 地址，并按实际文件名填：
+
+- Flux：`flux1-dev-fp8.safetensors`、`flux1-fill-dev-fp8.safetensors`、`flux1-dev-kontext_fp8_scaled.safetensors`、`flux-2-klein-4b.safetensors`；
+- Wan：high/low、`umt5_xxl...`、`wan_2.1_vae`、`Wan22_HIGH/LOW_lightx2v...`、S2V GGUF；
+- LTX：`ltx-2.3-22b-dev-Q3_K_M.gguf`、gemma、connectors、视频/音频 VAE、distilled LoRA、IC-LoRA。
+
+模型名不一致时只改配置，不要改代码。
+
+## 6. 验证
+
+1. Toonflow 里能看到 3 个 ComfyUI 供应商；
+2. 视频节点能选到 Wan/LTX 模型；
+3. 音频节点能选到 `LTX-2.3 音频生成 (T2A)`；
+4. 生成一条 LTX 5 秒，确认有音轨；
+5. 生成一条 Wan 3 秒，确认默认无音轨；打开「生成音频」后有声。
+
+## 7. 和 ComfyUI 的边界
+
+- Toonflow 只提交 API 图，不依赖 ComfyUI 界面里保存的工作流；
+- 但 provider 里的节点 ID/参数必须与 API 图一致；改 ComfyUI 图后同步改 provider；
+- ComfyUI 重启会清空模型驻留，Toonflow 下一次生成会重新加载。

@@ -1,0 +1,3741 @@
+{
+ "id": "f91449da-1ab0-42b8-8b41-531775cbbfad",
+ "revision": 0,
+ "last_node_id": 40,
+ "last_link_id": 50,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "DualCLIPLoader",
+   "pos": [
+    46.2597892821986,
+    1030.460668455203
+   ],
+   "size": [
+    420,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "CLIP名称1",
+     "name": "clip_name1",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name1"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "CLIP名称2",
+     "name": "clip_name2",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name2"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "类型",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "设备",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1,
+      2
+     ]
+    }
+   ],
+   "title": "文本编码器（Gemma 3 12B fp4）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "DualCLIPLoader"
+   },
+   "widgets_values": [
+    "gemma_3_12B_it_fp4_mixed.safetensors",
+    "ltx-2.3-22b-dev_embeddings_connectors.safetensors",
+    "ltxv",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name1": "gemma_3_12B_it_fp4_mixed.safetensors",
+    "clip_name2": "ltx-2.3-22b-dev_embeddings_connectors.safetensors",
+    "type": "ltxv",
+    "device": "default"
+   }
+  },
+  {
+   "id": 2,
+   "type": "CLIPTextEncode",
+   "pos": [
+    557.4961989037879,
+    86.29034132272972
+   ],
+   "size": [
+    420,
+    190
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    },
+    {
+     "localized_name": "文本",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "条件",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "title": "正面提示词",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "中近景镜头，女子正对镜头，在剧烈挥舞双臂、身体左右摆动的同时，张大嘴巴用清晰的中文普通话大声喊出：\"快离开这里！\"，唇齿随每个音节明显开合，面部始终清晰可见正对镜头，表情激动，电影级打光"
+   ],
+   "widgets_values_named": {
+    "text": "中近景镜头，女子正对镜头，在剧烈挥舞双臂、身体左右摆动的同时，张大嘴巴用清晰的中文普通话大声喊出：\"快离开这里！\"，唇齿随每个音节明显开合，面部始终清晰可见正对镜头，表情激动，电影级打光"
+   },
+   "color": "#232",
+   "bgcolor": "#232"
+  },
+  {
+   "id": 3,
+   "type": "CLIPTextEncode",
+   "pos": [
+    560.0000955138894,
+    333.83258319356554
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    },
+    {
+     "localized_name": "文本",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "条件",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "title": "负面提示词",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "low quality, blurry, distorted, deformed, cartoon, subtitles, text, watermark"
+   ],
+   "widgets_values_named": {
+    "text": "low quality, blurry, distorted, deformed, cartoon, subtitles, text, watermark"
+   }
+  },
+  {
+   "id": 4,
+   "type": "UnetLoaderGGUF",
+   "pos": [
+    37.49619890378784,
+    86.29034132272972
+   ],
+   "size": [
+    420,
+    58
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "模型",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "title": "主模型 GGUF",
+   "properties": {
+    "cnr_id": "ComfyUI-GGUF",
+    "ver": "6ea2651e7df66d7585f6ffee804b20e92fb38b8a",
+    "Node name for S&R": "UnetLoaderGGUF"
+   },
+   "widgets_values": [
+    "ltx-2.3-22b-dev-Q3_K_M.gguf"
+   ],
+   "widgets_values_named": {
+    "unet_name": "ltx-2.3-22b-dev-Q3_K_M.gguf"
+   }
+  },
+  {
+   "id": 5,
+   "type": "LTX2LoraLoaderAdvanced",
+   "pos": [
+    41.25190054810611,
+    223.8632785049308
+   ],
+   "size": [
+    420,
+    242
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    },
+    {
+     "localized_name": "opt_lora_path",
+     "name": "opt_lora_path",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    },
+    {
+     "localized_name": "blocks",
+     "name": "blocks",
+     "shape": 7,
+     "type": "SELECTEDDITBLOCKS",
+     "link": null
+    },
+    {
+     "localized_name": "lora_name",
+     "name": "lora_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "lora_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_model",
+     "name": "strength_model",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_model"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "FLOAT",
+     "widget": {
+      "name": "video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "video_to_audio",
+     "name": "video_to_audio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "video_to_audio"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "audio"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "audio_to_video",
+     "name": "audio_to_video",
+     "type": "FLOAT",
+     "widget": {
+      "name": "audio_to_video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "other",
+     "name": "other",
+     "type": "FLOAT",
+     "widget": {
+      "name": "other"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "links": [
+      4
+     ]
+    },
+    {
+     "localized_name": "rank",
+     "name": "rank",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "localized_name": "loaded_keys_info",
+     "name": "loaded_keys_info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "title": "LoRA 视频路",
+   "properties": {
+    "cnr_id": "comfyui-kjnodes",
+    "ver": "ab72eda7ffad6280422d71ab7d54d3fb87c0ba18",
+    "Node name for S&R": "LTX2LoraLoaderAdvanced"
+   },
+   "widgets_values": [
+    "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+    0.75,
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "widgets_values_named": {
+    "lora_name": "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+    "strength_model": 0.75,
+    "video": 1,
+    "video_to_audio": 0,
+    "audio": 0,
+    "audio_to_video": 0,
+    "other": 1
+   }
+  },
+  {
+   "id": 6,
+   "type": "LTX2LoraLoaderAdvanced",
+   "pos": [
+    45.00769770631365,
+    567.8340861135296
+   ],
+   "size": [
+    420,
+    242
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 4
+    },
+    {
+     "localized_name": "opt_lora_path",
+     "name": "opt_lora_path",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    },
+    {
+     "localized_name": "blocks",
+     "name": "blocks",
+     "shape": 7,
+     "type": "SELECTEDDITBLOCKS",
+     "link": null
+    },
+    {
+     "localized_name": "lora_name",
+     "name": "lora_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "lora_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_model",
+     "name": "strength_model",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_model"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "FLOAT",
+     "widget": {
+      "name": "video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "video_to_audio",
+     "name": "video_to_audio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "video_to_audio"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "audio"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "audio_to_video",
+     "name": "audio_to_video",
+     "type": "FLOAT",
+     "widget": {
+      "name": "audio_to_video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "other",
+     "name": "other",
+     "type": "FLOAT",
+     "widget": {
+      "name": "other"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "links": [
+      14
+     ]
+    },
+    {
+     "localized_name": "rank",
+     "name": "rank",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "localized_name": "loaded_keys_info",
+     "name": "loaded_keys_info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "title": "LoRA 音频路",
+   "properties": {
+    "cnr_id": "comfyui-kjnodes",
+    "ver": "ab72eda7ffad6280422d71ab7d54d3fb87c0ba18",
+    "Node name for S&R": "LTX2LoraLoaderAdvanced"
+   },
+   "widgets_values": [
+    "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "widgets_values_named": {
+    "lora_name": "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+    "strength_model": 1,
+    "video": 0,
+    "video_to_audio": 1,
+    "audio": 1,
+    "audio_to_video": 1,
+    "other": 1
+   }
+  },
+  {
+   "id": 7,
+   "type": "VAELoader",
+   "pos": [
+    42.50389661010155,
+    729.0245482819603
+   ],
+   "size": [
+    420,
+    58
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae名称",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      8,
+      24
+     ]
+    }
+   ],
+   "title": "视频 VAE",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "ltx-2-3-22b-VAE.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "ltx-2-3-22b-VAE.safetensors"
+   }
+  },
+  {
+   "id": 8,
+   "type": "LTXVAudioVAELoader",
+   "pos": [
+    45.00769770631365,
+    915.422418708358
+   ],
+   "size": [
+    420,
+    58
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ckpt名称",
+     "name": "ckpt_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "ckpt_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "音频VAE",
+     "name": "Audio VAE",
+     "type": "VAE",
+     "links": [
+      11,
+      26
+     ]
+    }
+   ],
+   "title": "音频 VAE",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LTXVAudioVAELoader"
+   },
+   "widgets_values": [
+    "ltx-2-3-22b-audio_vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "ckpt_name": "ltx-2-3-22b-audio_vae.safetensors"
+   }
+  },
+  {
+   "id": 9,
+   "type": "LoadImage",
+   "pos": [
+    1117.496198903788,
+    86.29034132272972
+   ],
+   "size": [
+    320,
+    320
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "选择文件上传",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    },
+    {
+     "localized_name": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "起始图",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "toonflow_ltx23_a2v_00002.png [output]",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "toonflow_ltx23_a2v_00002.png [output]",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 10,
+   "type": "ResizeImageMaskNode",
+   "pos": [
+    1120.0000955138894,
+    457.5730804530352
+   ],
+   "size": [
+    320,
+    154
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "输入",
+     "name": "input",
+     "type": "IMAGE,MASK",
+     "link": 7
+    },
+    {
+     "localized_name": "调整类型",
+     "name": "resize_type",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "resize_type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "宽度",
+     "name": "resize_type.width",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "resize_type.height",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "裁剪",
+     "name": "resize_type.crop",
+     "type": "COMBO",
+     "widget": {
+      "name": "resize_type.crop"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "缩放方法",
+     "name": "scale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "scale_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "已调整大小",
+     "name": "resized",
+     "type": "IMAGE",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "title": "缩放到 1024×576",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ResizeImageMaskNode"
+   },
+   "widgets_values": [
+    "scale dimensions",
+    1024,
+    576,
+    "center",
+    "lanczos"
+   ],
+   "widgets_values_named": {
+    "resize_type": "scale dimensions",
+    "resize_type.width": 1024,
+    "resize_type.height": 576,
+    "resize_type.crop": "center",
+    "scale_method": "lanczos"
+   }
+  },
+  {
+   "id": 11,
+   "type": "EmptyLTXVLatentVideo",
+   "pos": [
+    1117.496198903788,
+    677.6651186301865
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "宽度",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "长度",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "批量大小",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Latent",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "title": "视频潜变量 1024×576 / 121帧",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "EmptyLTXVLatentVideo"
+   },
+   "widgets_values": [
+    1024,
+    576,
+    121,
+    1
+   ],
+   "widgets_values_named": {
+    "width": 1024,
+    "height": 576,
+    "length": 121,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 12,
+   "type": "LTXVImgToVideoInplaceKJ",
+   "pos": [
+    1113.7404017455804,
+    866.4593088060728
+   ],
+   "size": [
+    340,
+    230
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 8
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "link": 9
+    },
+    {
+     "localized_name": "Number of Images",
+     "name": "num_images",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "num_images"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_1",
+     "name": "num_images.strength_1",
+     "type": "FLOAT",
+     "widget": {
+      "name": "num_images.strength_1"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_2",
+     "name": "num_images.strength_2",
+     "type": "FLOAT",
+     "widget": {
+      "name": "num_images.strength_2"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_3",
+     "name": "num_images.strength_3",
+     "type": "FLOAT",
+     "widget": {
+      "name": "num_images.strength_3"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_4",
+     "name": "num_images.strength_4",
+     "type": "FLOAT",
+     "widget": {
+      "name": "num_images.strength_4"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_5",
+     "name": "num_images.strength_5",
+     "type": "FLOAT",
+     "widget": {
+      "name": "num_images.strength_5"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_6",
+     "name": "num_images.strength_6",
+     "type": "FLOAT",
+     "widget": {
+      "name": "num_images.strength_6"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_7",
+     "name": "num_images.strength_7",
+     "type": "FLOAT",
+     "widget": {
+      "name": "num_images.strength_7"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_8",
+     "name": "num_images.strength_8",
+     "type": "FLOAT",
+     "widget": {
+      "name": "num_images.strength_8"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "image_1",
+     "name": "num_images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 10
+    },
+    {
+     "localized_name": "index_1",
+     "name": "num_images.index_1",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "num_images.index_1"
+     },
+     "link": 43
+    },
+    {
+     "localized_name": "image_2",
+     "name": "num_images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 30
+    },
+    {
+     "localized_name": "index_2",
+     "name": "num_images.index_2",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "num_images.index_2"
+     },
+     "link": 44
+    },
+    {
+     "localized_name": "image_3",
+     "name": "num_images.image_3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 32
+    },
+    {
+     "localized_name": "index_3",
+     "name": "num_images.index_3",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "num_images.index_3"
+     },
+     "link": 45
+    },
+    {
+     "localized_name": "image_4",
+     "name": "num_images.image_4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 34
+    },
+    {
+     "localized_name": "index_4",
+     "name": "num_images.index_4",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "num_images.index_4"
+     },
+     "link": 46
+    },
+    {
+     "localized_name": "image_5",
+     "name": "num_images.image_5",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 36
+    },
+    {
+     "localized_name": "index_5",
+     "name": "num_images.index_5",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "num_images.index_5"
+     },
+     "link": 47
+    },
+    {
+     "localized_name": "image_6",
+     "name": "num_images.image_6",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 38
+    },
+    {
+     "localized_name": "index_6",
+     "name": "num_images.index_6",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "num_images.index_6"
+     },
+     "link": 48
+    },
+    {
+     "localized_name": "image_7",
+     "name": "num_images.image_7",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "localized_name": "index_7",
+     "name": "num_images.index_7",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "num_images.index_7"
+     },
+     "link": 49
+    },
+    {
+     "localized_name": "image_8",
+     "name": "num_images.image_8",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 42
+    },
+    {
+     "localized_name": "index_8",
+     "name": "num_images.index_8",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "num_images.index_8"
+     },
+     "link": 50
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "title": "多帧注入（image_1=首帧，image_N=尾帧，index=关键帧位置）",
+   "properties": {
+    "cnr_id": "comfyui-kjnodes",
+    "ver": "ab72eda7ffad6280422d71ab7d54d3fb87c0ba18",
+    "Node name for S&R": "LTXVImgToVideoInplaceKJ"
+   },
+   "widgets_values": [
+    "2",
+    0.7,
+    0.85,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0,
+    120,
+    24,
+    48,
+    72,
+    96,
+    108,
+    120
+   ],
+   "widgets_values_named": {
+    "num_images": "2",
+    "num_images.strength_1": 0.7,
+    "num_images.strength_2": 0.85,
+    "num_images.strength_3": 0.8,
+    "num_images.strength_4": 0.8,
+    "num_images.strength_5": 0.8,
+    "num_images.strength_6": 0.8,
+    "num_images.strength_7": 0.8,
+    "num_images.strength_8": 0.8,
+    "num_images.index_1": 0,
+    "num_images.index_2": 120,
+    "num_images.index_3": 24,
+    "num_images.index_4": 48,
+    "num_images.index_5": 72,
+    "num_images.index_6": 96,
+    "num_images.index_7": 108,
+    "num_images.index_8": 120
+   }
+  },
+  {
+   "id": 13,
+   "type": "LTXVEmptyLatentAudio",
+   "pos": [
+    1474.9923978075758,
+    833.6864779657249
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "音频VAE",
+     "name": "audio_vae",
+     "type": "VAE",
+     "link": 11
+    },
+    {
+     "localized_name": "帧数",
+     "name": "frames_number",
+     "type": "INT",
+     "widget": {
+      "name": "frames_number"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "帧率",
+     "name": "frame_rate",
+     "type": "FLOAT,INT",
+     "widget": {
+      "name": "frame_rate"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "批量大小",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "潜空间",
+     "name": "Latent",
+     "type": "LATENT",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "title": "空音频潜变量（不接音频文件！）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LTXVEmptyLatentAudio"
+   },
+   "widgets_values": [
+    121,
+    24,
+    1
+   ],
+   "widgets_values_named": {
+    "frames_number": 121,
+    "frame_rate": 24,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 14,
+   "type": "LTXVConcatAVLatent",
+   "pos": [
+    1481.2519960619954,
+    684.3699899271817
+   ],
+   "size": [
+    300,
+    90
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "video_latent",
+     "name": "video_latent",
+     "type": "LATENT",
+     "link": 12
+    },
+    {
+     "localized_name": "audio_latent",
+     "name": "audio_latent",
+     "type": "LATENT",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      21
+     ]
+    }
+   ],
+   "title": "音视频潜变量合流",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LTXVConcatAVLatent"
+   }
+  },
+  {
+   "id": 15,
+   "type": "LTXVConditioning",
+   "pos": [
+    563.7557971582075,
+    508.87111948207854
+   ],
+   "size": [
+    420,
+    82
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "正面条件",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 5
+    },
+    {
+     "localized_name": "负面条件",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 6
+    },
+    {
+     "localized_name": "帧率",
+     "name": "frame_rate",
+     "type": "FLOAT",
+     "widget": {
+      "name": "frame_rate"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "正面条件",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      15
+     ]
+    },
+    {
+     "localized_name": "负面条件",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "title": "帧率 24",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LTXVConditioning"
+   },
+   "widgets_values": [
+    24
+   ],
+   "widgets_values_named": {
+    "frame_rate": 24
+   }
+  },
+  {
+   "id": 16,
+   "type": "RandomNoise",
+   "pos": [
+    1903.7557016443184,
+    88.79414241894187
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "噪波随机种",
+     "name": "noise_seed",
+     "type": "INT",
+     "widget": {
+      "name": "noise_seed"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "噪波",
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "title": "种子",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "RandomNoise"
+   },
+   "widgets_values": [
+    12345,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 12345,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 17,
+   "type": "KSamplerSelect",
+   "pos": [
+    1901.251900548106,
+    221.3287343404087
+   ],
+   "size": [
+    300,
+    58
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "采样器名称",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "采样器",
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "title": "采样器",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "widgets_values": [
+    "euler_ancestral"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "euler_ancestral"
+   }
+  },
+  {
+   "id": 18,
+   "type": "ManualSigmas",
+   "pos": [
+    1902.5038966101015,
+    332.6190756631384
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "sigmas",
+     "name": "sigmas",
+     "type": "STRING",
+     "widget": {
+      "name": "sigmas"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Sigmas",
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "title": "9步蒸馏 sigma",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ManualSigmas"
+   },
+   "widgets_values": [
+    "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+   ],
+   "widgets_values_named": {
+    "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+   }
+  },
+  {
+   "id": 19,
+   "type": "CFGGuider",
+   "pos": [
+    1905.0076977063138,
+    505.1612697770295
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "模型",
+     "name": "model",
+     "type": "MODEL",
+     "link": 14
+    },
+    {
+     "localized_name": "正面条件",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 15
+    },
+    {
+     "localized_name": "负面条件",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 16
+    },
+    {
+     "localized_name": "CFG",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "引导器",
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "title": "CFG=1.0",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CFGGuider"
+   },
+   "widgets_values": [
+    1
+   ],
+   "widgets_values_named": {
+    "cfg": 1
+   }
+  },
+  {
+   "id": 20,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    1901.2519960619954,
+    665.2074082579668
+   ],
+   "size": [
+    320,
+    170
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "噪波",
+     "name": "noise",
+     "type": "NOISE",
+     "link": 17
+    },
+    {
+     "localized_name": "引导器",
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 18
+    },
+    {
+     "localized_name": "采样器",
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 19
+    },
+    {
+     "localized_name": "西格玛",
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 20
+    },
+    {
+     "localized_name": "Latent图像",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Latent",
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      22
+     ]
+    },
+    {
+     "localized_name": "降噪Latent",
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": null
+    }
+   ],
+   "title": "采样",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SamplerCustomAdvanced"
+   }
+  },
+  {
+   "id": 21,
+   "type": "LTXVSeparateAVLatent",
+   "pos": [
+    2409.861727828018,
+    83.78654022651759
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "音视频潜空间",
+     "name": "av_latent",
+     "type": "LATENT",
+     "link": 22
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "video_latent",
+     "name": "video_latent",
+     "type": "LATENT",
+     "links": [
+      23
+     ]
+    },
+    {
+     "localized_name": "audio_latent",
+     "name": "audio_latent",
+     "type": "LATENT",
+     "links": [
+      25
+     ]
+    }
+   ],
+   "title": "拆分音视频",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LTXVSeparateAVLatent"
+   }
+  },
+  {
+   "id": 22,
+   "type": "VAEDecode",
+   "pos": [
+    2414.8694255343325,
+    215.06923159987835
+   ],
+   "size": [
+    300,
+    58
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "Latent",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 23
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 24
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      27
+     ]
+    }
+   ],
+   "title": "视频解码",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 23,
+   "type": "LTXVAudioVAEDecode",
+   "pos": [
+    2417.373226630544,
+    321.3518274593497
+   ],
+   "size": [
+    300,
+    58
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "样本",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 25
+    },
+    {
+     "localized_name": "音频VAE",
+     "name": "audio_vae",
+     "type": "VAE",
+     "link": 26
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "音频",
+     "name": "Audio",
+     "type": "AUDIO",
+     "links": [
+      28
+     ]
+    }
+   ],
+   "title": "音频解码",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LTXVAudioVAEDecode"
+   }
+  },
+  {
+   "id": 24,
+   "type": "VHS_VideoCombine",
+   "pos": [
+    2409.861727828018,
+    432.62686888334144
+   ],
+   "size": [
+    400,
+    334
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 27
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 28
+    },
+    {
+     "localized_name": "meta_batch",
+     "name": "meta_batch",
+     "shape": 7,
+     "type": "VHS_BatchManager",
+     "link": null
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": null
+    },
+    {
+     "localized_name": "frame_rate",
+     "name": "frame_rate",
+     "type": "FLOAT",
+     "widget": {
+      "name": "frame_rate"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "loop_count",
+     "name": "loop_count",
+     "type": "INT",
+     "widget": {
+      "name": "loop_count"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "format",
+     "name": "format",
+     "type": "COMBO",
+     "widget": {
+      "name": "format"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "pingpong",
+     "name": "pingpong",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "pingpong"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "save_output",
+     "name": "save_output",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "save_output"
+     },
+     "link": null
+    },
+    {
+     "name": "pix_fmt",
+     "type": [
+      "yuv420p",
+      "yuv420p10le"
+     ],
+     "widget": {
+      "name": "pix_fmt"
+     },
+     "link": null
+    },
+    {
+     "name": "crf",
+     "type": "INT",
+     "widget": {
+      "name": "crf"
+     },
+     "link": null
+    },
+    {
+     "name": "save_metadata",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "save_metadata"
+     },
+     "link": null
+    },
+    {
+     "name": "trim_to_audio",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "trim_to_audio"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Filenames",
+     "name": "Filenames",
+     "type": "VHS_FILENAMES",
+     "links": null
+    }
+   ],
+   "title": "合成输出",
+   "properties": {
+    "cnr_id": "comfyui-videohelpersuite",
+    "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1",
+    "Node name for S&R": "VHS_VideoCombine"
+   },
+   "widgets_values": {
+    "frame_rate": 24,
+    "loop_count": 0,
+    "filename_prefix": "ltx_single/run",
+    "format": "video/h264-mp4",
+    "pix_fmt": "yuv420p",
+    "crf": 17,
+    "save_metadata": true,
+    "trim_to_audio": false,
+    "pingpong": false,
+    "save_output": true,
+    "videopreview": {
+     "hidden": false,
+     "paused": false,
+     "params": {}
+    }
+   },
+   "widgets_values_named": {
+    "frame_rate": 24,
+    "loop_count": 0,
+    "filename_prefix": "ltx_single/run",
+    "format": "video/h264-mp4",
+    "pix_fmt": "yuv420p",
+    "crf": 17,
+    "save_metadata": true,
+    "trim_to_audio": false,
+    "pingpong": false,
+    "save_output": true,
+    "videopreview": {
+     "hidden": false,
+     "paused": false,
+     "params": {}
+    }
+   }
+  },
+  {
+   "id": 25,
+   "type": "MarkdownNote",
+   "pos": [
+    21.670644391408132,
+    1241.6581457972452
+   ],
+   "size": [
+    900,
+    480
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "说明",
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## LTX-2.3 首尾帧 · 音画同出\n\n### 原理\n同一个 `LTXVImgToVideoInplaceKJ` 注入 **2 张图**：\n- `image_1` + `index_1=0` → 首帧\n- `image_2` + `index_2=120` → 尾帧（121 帧的最后一帧）\n\n`index` 是**像素空间**帧号，节点内部自动换算到 latent 索引，\n并按 `strength` 写入噪声掩码：\n- `strength=1.0` 完全锁定，该帧不生成\n- `strength=0.7` 保留部分变化（推荐用于首帧，允许起手动作）\n- `strength=0.85` 较强约束（推荐用于尾帧，强制收在目标画面）\n\n### ⚠️ 改帧数时必须同步改 index_2\n`index_2` 要等于 `length - 1`（121 帧 → 120）。\n改了 `EmptyLTXVLatentVideo.length` 就要跟着改，否则尾帧会落在中间。\n\n### 音频\n首尾帧 **仍走 Joint AV**：`LTXVEmptyLatentAudio` 给空潜变量，\n模型在同一噪声里生成音频和口型。台词写进提示词双引号。\n\n### 提示词\n描述「从 A 到 B 的过程」，不要只描述单帧画面：\n\n```\n中近景镜头，女子正对镜头，从左侧转向右侧，中文普通话喊：\"快离开这里！\"，\n唇齿随每个音节明显开合，面部始终清晰可见，电影级打光\n```\n\n\n---\n\n### 多关键帧（2026-11-27）\n\n- num_images=2：image_1 首帧 + image_2 尾帧，就是原来的首尾帧锁定。\n- num_images=N：image_1=首帧，image_N=尾帧，image_2..N-1=中间关键帧。\n- 每个 index_i 是关键帧的**像素帧号**（0~120，24fps）。相邻 index 的差值就是这段动作的间隙。\n- 例：3 帧 = 0 / 60 / 120；4 帧 = 0 / 40 / 80 / 120；间隙由 index 控制。\n- 只有两张时把 num_images 设回 2；多帧时把最后一帧放到 image_N，并设 index_N=120。\n- 中间帧强度默认 0.8；首帧 0.7、尾帧 0.85 可调。\n\n### 时间窗换算（Web 端手动）\n- index = 秒 × 24。\n- 第二帧 2~3s：取中点 2.5s → index=60。\n- 第三帧 4~4.5s：取中点 4.25s → index=102。\n- 例：4 张图 = 0 / 60 / 102 / 120。\n- Web 端目前直接改每个 index_i；Toonflow 的 ltx23MultiFrame 已支持 keyframeWindows 参数自动换算。\n\n### 自动索引\n\n- 新增节点 **多帧自动索引**（LTXMultiFrameIndices）。\n- 把它的 `count` 设成和 `num_images` 相同，`total_frames` 设成 121（或实际总帧数）。\n- 它输出 index_1..8，已经接到注入节点的 index 槽；不需要手算。\n- 例：count=4、total_frames=121 → 0 / 40 / 80 / 120。"
+   ],
+   "widgets_values_named": {
+    "text": "## LTX-2.3 首尾帧 · 音画同出\n\n### 原理\n同一个 `LTXVImgToVideoInplaceKJ` 注入 **2 张图**：\n- `image_1` + `index_1=0` → 首帧\n- `image_2` + `index_2=120` → 尾帧（121 帧的最后一帧）\n\n`index` 是**像素空间**帧号，节点内部自动换算到 latent 索引，\n并按 `strength` 写入噪声掩码：\n- `strength=1.0` 完全锁定，该帧不生成\n- `strength=0.7` 保留部分变化（推荐用于首帧，允许起手动作）\n- `strength=0.85` 较强约束（推荐用于尾帧，强制收在目标画面）\n\n### ⚠️ 改帧数时必须同步改 index_2\n`index_2` 要等于 `length - 1`（121 帧 → 120）。\n改了 `EmptyLTXVLatentVideo.length` 就要跟着改，否则尾帧会落在中间。\n\n### 音频\n首尾帧 **仍走 Joint AV**：`LTXVEmptyLatentAudio` 给空潜变量，\n模型在同一噪声里生成音频和口型。台词写进提示词双引号。\n\n### 提示词\n描述「从 A 到 B 的过程」，不要只描述单帧画面：\n\n```\n中近景镜头，女子正对镜头，从左侧转向右侧，中文普通话喊：\"快离开这里！\"，\n唇齿随每个音节明显开合，面部始终清晰可见，电影级打光\n```\n\n\n---\n\n### 多关键帧（2026-11-27）\n\n- num_images=2：image_1 首帧 + image_2 尾帧，就是原来的首尾帧锁定。\n- num_images=N：image_1=首帧，image_N=尾帧，image_2..N-1=中间关键帧。\n- 每个 index_i 是关键帧的**像素帧号**（0~120，24fps）。相邻 index 的差值就是这段动作的间隙。\n- 例：3 帧 = 0 / 60 / 120；4 帧 = 0 / 40 / 80 / 120；间隙由 index 控制。\n- 只有两张时把 num_images 设回 2；多帧时把最后一帧放到 image_N，并设 index_N=120。\n- 中间帧强度默认 0.8；首帧 0.7、尾帧 0.85 可调。\n\n### 时间窗换算（Web 端手动）\n- index = 秒 × 24。\n- 第二帧 2~3s：取中点 2.5s → index=60。\n- 第三帧 4~4.5s：取中点 4.25s → index=102。\n- 例：4 张图 = 0 / 60 / 102 / 120。\n- Web 端目前直接改每个 index_i；Toonflow 的 ltx23MultiFrame 已支持 keyframeWindows 参数自动换算。\n\n### 自动索引\n\n- 新增节点 **多帧自动索引**（LTXMultiFrameIndices）。\n- 把它的 `count` 设成和 `num_images` 相同，`total_frames` 设成 121（或实际总帧数）。\n- 它输出 index_1..8，已经接到注入节点的 index 槽；不需要手算。\n- 例：count=4、total_frames=121 → 0 / 40 / 80 / 120。"
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 26,
+   "type": "LoadImage",
+   "pos": [
+    1474.0396173172599,
+    89.18614443631753
+   ],
+   "size": [
+    320,
+    320
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "选择文件上传",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      29
+     ]
+    },
+    {
+     "localized_name": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "尾帧图",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "image (2).png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "image (2).png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 27,
+   "type": "ResizeImageMaskNode",
+   "pos": [
+    1474.7542066456394,
+    459.4779409220666
+   ],
+   "size": [
+    320,
+    154
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "输入",
+     "name": "input",
+     "type": "IMAGE,MASK",
+     "link": 29
+    },
+    {
+     "localized_name": "调整类型",
+     "name": "resize_type",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "resize_type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "宽度",
+     "name": "resize_type.width",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "resize_type.height",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "裁剪",
+     "name": "resize_type.crop",
+     "type": "COMBO",
+     "widget": {
+      "name": "resize_type.crop"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "缩放方法",
+     "name": "scale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "scale_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "已调整大小",
+     "name": "resized",
+     "type": "IMAGE",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "title": "尾帧缩放到 1024×576",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ResizeImageMaskNode"
+   },
+   "widgets_values": [
+    "scale dimensions",
+    1024,
+    576,
+    "center",
+    "lanczos"
+   ],
+   "widgets_values_named": {
+    "resize_type": "scale dimensions",
+    "resize_type.width": 1024,
+    "resize_type.height": 576,
+    "resize_type.crop": "center",
+    "scale_method": "lanczos"
+   }
+  },
+  {
+   "id": 28,
+   "type": "LoadImage",
+   "pos": [
+    1117,
+    1800
+   ],
+   "size": [
+    320,
+    320
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "选择文件上传",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      31
+     ]
+    },
+    {
+     "localized_name": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "关键帧 3 图（可选）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "txw6.jpg",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "txw6.jpg",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 29,
+   "type": "ResizeImageMaskNode",
+   "pos": [
+    1117,
+    2150
+   ],
+   "size": [
+    320,
+    154
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "输入",
+     "name": "input",
+     "type": "IMAGE,MASK",
+     "link": 31
+    },
+    {
+     "localized_name": "调整类型",
+     "name": "resize_type",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "resize_type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "宽度",
+     "name": "resize_type.width",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "resize_type.height",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "裁剪",
+     "name": "resize_type.crop",
+     "type": "COMBO",
+     "widget": {
+      "name": "resize_type.crop"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "缩放方法",
+     "name": "scale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "scale_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "已调整大小",
+     "name": "resized",
+     "type": "IMAGE",
+     "links": [
+      32
+     ]
+    }
+   ],
+   "title": "关键帧 3 缩放到 1024×576",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ResizeImageMaskNode"
+   },
+   "widgets_values": [
+    "scale dimensions",
+    1024,
+    576,
+    "center",
+    "lanczos"
+   ],
+   "widgets_values_named": {
+    "resize_type": "scale dimensions",
+    "resize_type.width": 1024,
+    "resize_type.height": 576,
+    "resize_type.crop": "center",
+    "scale_method": "lanczos"
+   }
+  },
+  {
+   "id": 30,
+   "type": "LoadImage",
+   "pos": [
+    1474,
+    1800
+   ],
+   "size": [
+    320,
+    320
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "选择文件上传",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      33
+     ]
+    },
+    {
+     "localized_name": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "关键帧 4 图（可选）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "txw6.jpg",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "txw6.jpg",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 31,
+   "type": "ResizeImageMaskNode",
+   "pos": [
+    1474,
+    2150
+   ],
+   "size": [
+    320,
+    154
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "输入",
+     "name": "input",
+     "type": "IMAGE,MASK",
+     "link": 33
+    },
+    {
+     "localized_name": "调整类型",
+     "name": "resize_type",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "resize_type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "宽度",
+     "name": "resize_type.width",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "resize_type.height",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "裁剪",
+     "name": "resize_type.crop",
+     "type": "COMBO",
+     "widget": {
+      "name": "resize_type.crop"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "缩放方法",
+     "name": "scale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "scale_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "已调整大小",
+     "name": "resized",
+     "type": "IMAGE",
+     "links": [
+      34
+     ]
+    }
+   ],
+   "title": "关键帧 4 缩放到 1024×576",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ResizeImageMaskNode"
+   },
+   "widgets_values": [
+    "scale dimensions",
+    1024,
+    576,
+    "center",
+    "lanczos"
+   ],
+   "widgets_values_named": {
+    "resize_type": "scale dimensions",
+    "resize_type.width": 1024,
+    "resize_type.height": 576,
+    "resize_type.crop": "center",
+    "scale_method": "lanczos"
+   }
+  },
+  {
+   "id": 32,
+   "type": "LoadImage",
+   "pos": [
+    1831,
+    1800
+   ],
+   "size": [
+    320,
+    320
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "选择文件上传",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      35
+     ]
+    },
+    {
+     "localized_name": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "关键帧 5 图（可选）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "txw6.jpg",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "txw6.jpg",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 33,
+   "type": "ResizeImageMaskNode",
+   "pos": [
+    1831,
+    2150
+   ],
+   "size": [
+    320,
+    154
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "输入",
+     "name": "input",
+     "type": "IMAGE,MASK",
+     "link": 35
+    },
+    {
+     "localized_name": "调整类型",
+     "name": "resize_type",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "resize_type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "宽度",
+     "name": "resize_type.width",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "resize_type.height",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "裁剪",
+     "name": "resize_type.crop",
+     "type": "COMBO",
+     "widget": {
+      "name": "resize_type.crop"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "缩放方法",
+     "name": "scale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "scale_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "已调整大小",
+     "name": "resized",
+     "type": "IMAGE",
+     "links": [
+      36
+     ]
+    }
+   ],
+   "title": "关键帧 5 缩放到 1024×576",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ResizeImageMaskNode"
+   },
+   "widgets_values": [
+    "scale dimensions",
+    1024,
+    576,
+    "center",
+    "lanczos"
+   ],
+   "widgets_values_named": {
+    "resize_type": "scale dimensions",
+    "resize_type.width": 1024,
+    "resize_type.height": 576,
+    "resize_type.crop": "center",
+    "scale_method": "lanczos"
+   }
+  },
+  {
+   "id": 34,
+   "type": "LoadImage",
+   "pos": [
+    1117,
+    2350
+   ],
+   "size": [
+    320,
+    320
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "选择文件上传",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      37
+     ]
+    },
+    {
+     "localized_name": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "关键帧 6 图（可选）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "txw6.jpg",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "txw6.jpg",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 35,
+   "type": "ResizeImageMaskNode",
+   "pos": [
+    1117,
+    2700
+   ],
+   "size": [
+    320,
+    154
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "输入",
+     "name": "input",
+     "type": "IMAGE,MASK",
+     "link": 37
+    },
+    {
+     "localized_name": "调整类型",
+     "name": "resize_type",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "resize_type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "宽度",
+     "name": "resize_type.width",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "resize_type.height",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "裁剪",
+     "name": "resize_type.crop",
+     "type": "COMBO",
+     "widget": {
+      "name": "resize_type.crop"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "缩放方法",
+     "name": "scale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "scale_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "已调整大小",
+     "name": "resized",
+     "type": "IMAGE",
+     "links": [
+      38
+     ]
+    }
+   ],
+   "title": "关键帧 6 缩放到 1024×576",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ResizeImageMaskNode"
+   },
+   "widgets_values": [
+    "scale dimensions",
+    1024,
+    576,
+    "center",
+    "lanczos"
+   ],
+   "widgets_values_named": {
+    "resize_type": "scale dimensions",
+    "resize_type.width": 1024,
+    "resize_type.height": 576,
+    "resize_type.crop": "center",
+    "scale_method": "lanczos"
+   }
+  },
+  {
+   "id": 36,
+   "type": "LoadImage",
+   "pos": [
+    1474,
+    2350
+   ],
+   "size": [
+    320,
+    320
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "选择文件上传",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      39
+     ]
+    },
+    {
+     "localized_name": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "关键帧 7 图（可选）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "txw6.jpg",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "txw6.jpg",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 37,
+   "type": "ResizeImageMaskNode",
+   "pos": [
+    1474,
+    2700
+   ],
+   "size": [
+    320,
+    154
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "输入",
+     "name": "input",
+     "type": "IMAGE,MASK",
+     "link": 39
+    },
+    {
+     "localized_name": "调整类型",
+     "name": "resize_type",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "resize_type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "宽度",
+     "name": "resize_type.width",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "resize_type.height",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "裁剪",
+     "name": "resize_type.crop",
+     "type": "COMBO",
+     "widget": {
+      "name": "resize_type.crop"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "缩放方法",
+     "name": "scale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "scale_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "已调整大小",
+     "name": "resized",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    }
+   ],
+   "title": "关键帧 7 缩放到 1024×576",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ResizeImageMaskNode"
+   },
+   "widgets_values": [
+    "scale dimensions",
+    1024,
+    576,
+    "center",
+    "lanczos"
+   ],
+   "widgets_values_named": {
+    "resize_type": "scale dimensions",
+    "resize_type.width": 1024,
+    "resize_type.height": 576,
+    "resize_type.crop": "center",
+    "scale_method": "lanczos"
+   }
+  },
+  {
+   "id": 38,
+   "type": "LoadImage",
+   "pos": [
+    1831,
+    2350
+   ],
+   "size": [
+    320,
+    320
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "选择文件上传",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      41
+     ]
+    },
+    {
+     "localized_name": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "关键帧 8 图（可选）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "txw6.jpg",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "txw6.jpg",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 39,
+   "type": "ResizeImageMaskNode",
+   "pos": [
+    1831,
+    2700
+   ],
+   "size": [
+    320,
+    154
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "输入",
+     "name": "input",
+     "type": "IMAGE,MASK",
+     "link": 41
+    },
+    {
+     "localized_name": "调整类型",
+     "name": "resize_type",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "resize_type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "宽度",
+     "name": "resize_type.width",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "resize_type.height",
+     "type": "INT",
+     "widget": {
+      "name": "resize_type.height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "裁剪",
+     "name": "resize_type.crop",
+     "type": "COMBO",
+     "widget": {
+      "name": "resize_type.crop"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "缩放方法",
+     "name": "scale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "scale_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "已调整大小",
+     "name": "resized",
+     "type": "IMAGE",
+     "links": [
+      42
+     ]
+    }
+   ],
+   "title": "关键帧 8 缩放到 1024×576",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ResizeImageMaskNode"
+   },
+   "widgets_values": [
+    "scale dimensions",
+    1024,
+    576,
+    "center",
+    "lanczos"
+   ],
+   "widgets_values_named": {
+    "resize_type": "scale dimensions",
+    "resize_type.width": 1024,
+    "resize_type.height": 576,
+    "resize_type.crop": "center",
+    "scale_method": "lanczos"
+   }
+  },
+  {
+   "id": 40,
+   "type": "LTXMultiFrameIndices",
+   "pos": [
+    760,
+    860
+   ],
+   "size": [
+    300,
+    300
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "count",
+     "name": "count",
+     "type": "INT",
+     "widget": {
+      "name": "count"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "total_frames",
+     "name": "total_frames",
+     "type": "INT",
+     "widget": {
+      "name": "total_frames"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "index_1",
+     "name": "index_1",
+     "type": "INT",
+     "links": [
+      43
+     ]
+    },
+    {
+     "localized_name": "index_2",
+     "name": "index_2",
+     "type": "INT",
+     "links": [
+      44
+     ]
+    },
+    {
+     "localized_name": "index_3",
+     "name": "index_3",
+     "type": "INT",
+     "links": [
+      45
+     ]
+    },
+    {
+     "localized_name": "index_4",
+     "name": "index_4",
+     "type": "INT",
+     "links": [
+      46
+     ]
+    },
+    {
+     "localized_name": "index_5",
+     "name": "index_5",
+     "type": "INT",
+     "links": [
+      47
+     ]
+    },
+    {
+     "localized_name": "index_6",
+     "name": "index_6",
+     "type": "INT",
+     "links": [
+      48
+     ]
+    },
+    {
+     "localized_name": "index_7",
+     "name": "index_7",
+     "type": "INT",
+     "links": [
+      49
+     ]
+    },
+    {
+     "localized_name": "index_8",
+     "name": "index_8",
+     "type": "INT",
+     "links": [
+      50
+     ]
+    }
+   ],
+   "title": "多帧自动索引（count 与 num_images 一致）",
+   "properties": {
+    "Node name for S&R": "LTXMultiFrameIndices"
+   },
+   "widgets_values": [
+    2,
+    121
+   ],
+   "widgets_values_named": {
+    "count": 2,
+    "total_frames": 121
+   }
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   1,
+   0,
+   3,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   4,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   5,
+   0,
+   6,
+   0,
+   "MODEL"
+  ],
+  [
+   5,
+   2,
+   0,
+   15,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   6,
+   3,
+   0,
+   15,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   11,
+   8,
+   0,
+   13,
+   0,
+   "VAE"
+  ],
+  [
+   12,
+   12,
+   0,
+   14,
+   0,
+   "LATENT"
+  ],
+  [
+   13,
+   13,
+   0,
+   14,
+   1,
+   "LATENT"
+  ],
+  [
+   14,
+   6,
+   0,
+   19,
+   0,
+   "MODEL"
+  ],
+  [
+   15,
+   15,
+   0,
+   19,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   16,
+   15,
+   1,
+   19,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   17,
+   16,
+   0,
+   20,
+   0,
+   "NOISE"
+  ],
+  [
+   18,
+   19,
+   0,
+   20,
+   1,
+   "GUIDER"
+  ],
+  [
+   19,
+   17,
+   0,
+   20,
+   2,
+   "SAMPLER"
+  ],
+  [
+   20,
+   18,
+   0,
+   20,
+   3,
+   "SIGMAS"
+  ],
+  [
+   21,
+   14,
+   0,
+   20,
+   4,
+   "LATENT"
+  ],
+  [
+   22,
+   20,
+   0,
+   21,
+   0,
+   "LATENT"
+  ],
+  [
+   23,
+   21,
+   0,
+   22,
+   0,
+   "LATENT"
+  ],
+  [
+   24,
+   7,
+   0,
+   22,
+   1,
+   "VAE"
+  ],
+  [
+   25,
+   21,
+   1,
+   23,
+   0,
+   "LATENT"
+  ],
+  [
+   26,
+   8,
+   0,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   27,
+   22,
+   0,
+   24,
+   0,
+   "IMAGE"
+  ],
+  [
+   28,
+   23,
+   0,
+   24,
+   1,
+   "AUDIO"
+  ],
+  [
+   7,
+   9,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   7,
+   0,
+   12,
+   0,
+   "VAE"
+  ],
+  [
+   9,
+   11,
+   0,
+   12,
+   1,
+   "LATENT"
+  ],
+  [
+   10,
+   10,
+   0,
+   12,
+   11,
+   "IMAGE"
+  ],
+  [
+   30,
+   27,
+   0,
+   12,
+   13,
+   "IMAGE"
+  ],
+  [
+   29,
+   26,
+   0,
+   27,
+   0,
+   "IMAGE"
+  ],
+  [
+   31,
+   28,
+   0,
+   29,
+   0,
+   "IMAGE"
+  ],
+  [
+   32,
+   29,
+   0,
+   12,
+   15,
+   "IMAGE"
+  ],
+  [
+   33,
+   30,
+   0,
+   31,
+   0,
+   "IMAGE"
+  ],
+  [
+   34,
+   31,
+   0,
+   12,
+   17,
+   "IMAGE"
+  ],
+  [
+   35,
+   32,
+   0,
+   33,
+   0,
+   "IMAGE"
+  ],
+  [
+   36,
+   33,
+   0,
+   12,
+   19,
+   "IMAGE"
+  ],
+  [
+   37,
+   34,
+   0,
+   35,
+   0,
+   "IMAGE"
+  ],
+  [
+   38,
+   35,
+   0,
+   12,
+   21,
+   "IMAGE"
+  ],
+  [
+   39,
+   36,
+   0,
+   37,
+   0,
+   "IMAGE"
+  ],
+  [
+   40,
+   37,
+   0,
+   12,
+   23,
+   "IMAGE"
+  ],
+  [
+   41,
+   38,
+   0,
+   39,
+   0,
+   "IMAGE"
+  ],
+  [
+   42,
+   39,
+   0,
+   12,
+   25,
+   "IMAGE"
+  ],
+  [
+   43,
+   40,
+   0,
+   12,
+   12,
+   "INT"
+  ],
+  [
+   44,
+   40,
+   1,
+   12,
+   14,
+   "INT"
+  ],
+  [
+   45,
+   40,
+   2,
+   12,
+   16,
+   "INT"
+  ],
+  [
+   46,
+   40,
+   3,
+   12,
+   18,
+   "INT"
+  ],
+  [
+   47,
+   40,
+   4,
+   12,
+   20,
+   "INT"
+  ],
+  [
+   48,
+   40,
+   5,
+   12,
+   22,
+   "INT"
+  ],
+  [
+   49,
+   40,
+   6,
+   12,
+   24,
+   "INT"
+  ],
+  [
+   50,
+   40,
+   7,
+   12,
+   26,
+   "INT"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "① 模型加载（GGUF 主模型 + 双路 LoRA + VAE + 编码器）",
+   "bounding": [
+    20,
+    20,
+    470.015299898738,
+    1168.0183057386657
+   ],
+   "color": "#8a6d3b",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "② 提示词编码",
+   "bounding": [
+    540,
+    20,
+    468.76339935063174,
+    582.6112824429354
+   ],
+   "color": "#3d6e8f",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "③ 多帧输入（首帧/中间关键帧/尾帧）",
+   "bounding": [
+    1100,
+    20,
+    707.5114032886365,
+    1116.5208426996376
+   ],
+   "color": "#4a7c59",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "④ 采样（9步蒸馏 / CFG=1.0）",
+   "bounding": [
+    1880,
+    20,
+    407.41941286842984,
+    837.6957661846068
+   ],
+   "color": "#8f4a3d",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "⑤ 解码与输出",
+   "bounding": [
+    2388.609827279912,
+    18.748147208838613,
+    457.49600787600957,
+    996.5052562592314
+   ],
+   "color": "#3b5f8a",
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "⑥ 多关键帧（image_3..8，可选；num_images=2 时就是首尾帧）",
+   "bounding": [
+    1080,
+    1760,
+    1120,
+    1150
+   ],
+   "color": "#6b4a8a",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6390186458333335,
+   "offset": [
+    -660.1864523769185,
+    202.02259466028767
+   ]
+  }
+ },
+ "version": 0.4
+}

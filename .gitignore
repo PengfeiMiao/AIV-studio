@@ -1,0 +1,38 @@
+# 模型与生成物
+models/
+*.safetensors
+*.gguf
+*.pth
+*.pt
+*.onnx
+*.bin
+!custom_nodes/**/*.pth
+!custom_nodes/**/*.onnx
+
+# 运行数据
+logs/
+output/
+temp/
+*.log
+*.mp4
+*.flac
+*.wav
+
+# Toonflow
+data/
+workspaces/
+.agent/
+.loop-toonflow/
+
+# 环境
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 密钥
+.env
+.env.*
+setup-selection.json

@@ -1,0 +1,1497 @@
+{
+ "id": "toonflow-flux-outpaint",
+ "revision": 0,
+ "last_node_id": 19,
+ "last_link_id": 22,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    40
+   ],
+   "size": [
+    320,
+    380
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "name": "upload",
+     "type": "COMBO",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "title": "原图",
+   "widgets_values": [
+    "cam_base.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "cam_base.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 2,
+   "type": "ImageCrop",
+   "pos": [
+    400,
+    40
+   ],
+   "size": [
+    320,
+    200
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "name": "x",
+     "type": "INT",
+     "widget": {
+      "name": "x"
+     },
+     "link": null
+    },
+    {
+     "name": "y",
+     "type": "INT",
+     "widget": {
+      "name": "y"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ImageCrop"
+   },
+   "title": "定向裁剪（扩上边就裁下边，可旁路）",
+   "widgets_values": [
+    1360,
+    512,
+    0,
+    0
+   ],
+   "widgets_values_named": {
+    "width": 1360,
+    "height": 512,
+    "x": 0,
+    "y": 0
+   }
+  },
+  {
+   "id": 3,
+   "type": "EdgeCleanup",
+   "pos": [
+    760,
+    40
+   ],
+   "size": [
+    320,
+    180
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "edges",
+     "type": "STRING",
+     "widget": {
+      "name": "edges"
+     },
+     "link": null
+    },
+    {
+     "name": "band",
+     "type": "INT",
+     "widget": {
+      "name": "band"
+     },
+     "link": null
+    },
+    {
+     "name": "threshold",
+     "type": "FLOAT",
+     "widget": {
+      "name": "threshold"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "EdgeCleanup"
+   },
+   "title": "清边缘暗点",
+   "widgets_values": [
+    "top",
+    3,
+    0.35
+   ],
+   "widgets_values_named": {
+    "edges": "top",
+    "band": 3,
+    "threshold": 0.35
+   }
+  },
+  {
+   "id": 4,
+   "type": "EdgeTrim",
+   "pos": [
+    1120,
+    40
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 3
+    },
+    {
+     "name": "edges",
+     "type": "STRING",
+     "widget": {
+      "name": "edges"
+     },
+     "link": null
+    },
+    {
+     "name": "max_trim",
+     "type": "INT",
+     "widget": {
+      "name": "max_trim"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "EdgeTrim"
+   },
+   "title": "扩边前裁暗边",
+   "widgets_values": [
+    "top",
+    46
+   ],
+   "widgets_values_named": {
+    "edges": "top",
+    "max_trim": 46
+   }
+  },
+  {
+   "id": 5,
+   "type": "ImagePadForOutpaint",
+   "pos": [
+    1460,
+    40
+   ],
+   "size": [
+    340,
+    220
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "name": "left",
+     "type": "INT",
+     "widget": {
+      "name": "left"
+     },
+     "link": null
+    },
+    {
+     "name": "top",
+     "type": "INT",
+     "widget": {
+      "name": "top"
+     },
+     "link": null
+    },
+    {
+     "name": "right",
+     "type": "INT",
+     "widget": {
+      "name": "right"
+     },
+     "link": null
+    },
+    {
+     "name": "bottom",
+     "type": "INT",
+     "widget": {
+      "name": "bottom"
+     },
+     "link": null
+    },
+    {
+     "name": "feathering",
+     "type": "INT",
+     "widget": {
+      "name": "feathering"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ImagePadForOutpaint"
+   },
+   "title": "补边（8 的倍数，feather 0）",
+   "widgets_values": [
+    0,
+    304,
+    0,
+    0,
+    0
+   ],
+   "widgets_values_named": {
+    "left": 0,
+    "top": 304,
+    "right": 0,
+    "bottom": 0,
+    "feathering": 0
+   }
+  },
+  {
+   "id": 6,
+   "type": "PromptTranslatorZH",
+   "pos": [
+    400,
+    300
+   ],
+   "size": [
+    400,
+    200
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "translated_text",
+     "type": "STRING",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "PromptTranslatorZH"
+   },
+   "title": "中文提示词（自动翻译）",
+   "widgets_values": [
+    "把画面上方补成阴天的天空和远处的树冠，台阶自然延续；画面左侧的男子补出头部和肩膀，头戴黑色小帽，侧脸朝右。光线和色调与原图一致。"
+   ],
+   "widgets_values_named": {
+    "text": "把画面上方补成阴天的天空和远处的树冠，台阶自然延续；画面左侧的男子补出头部和肩膀，头戴黑色小帽，侧脸朝右。光线和色调与原图一致。"
+   }
+  },
+  {
+   "id": 7,
+   "type": "CLIPTextEncode",
+   "pos": [
+    880,
+    300
+   ],
+   "size": [
+    420,
+    160
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 6
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "title": "英文提示词（来自翻译节点）",
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   }
+  },
+  {
+   "id": 8,
+   "type": "CLIPTextEncode",
+   "pos": [
+    880,
+    500
+   ],
+   "size": [
+    420,
+    110
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "title": "负面（留空）",
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   }
+  },
+  {
+   "id": 9,
+   "type": "InpaintModelConditioning",
+   "pos": [
+    1360,
+    300
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 11
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 12
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 10
+    },
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 9
+    },
+    {
+     "name": "noise_mask",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "noise_mask"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      13
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      16
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "InpaintModelConditioning"
+   },
+   "title": "填充条件",
+   "widgets_values": [
+    true
+   ],
+   "widgets_values_named": {
+    "noise_mask": true
+   }
+  },
+  {
+   "id": 10,
+   "type": "FluxGuidance",
+   "pos": [
+    1700,
+    300
+   ],
+   "size": [
+    260,
+    80
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 13
+    },
+    {
+     "name": "guidance",
+     "type": "FLOAT",
+     "widget": {
+      "name": "guidance"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "FluxGuidance"
+   },
+   "title": "指令强度 30",
+   "widgets_values": [
+    30
+   ],
+   "widgets_values_named": {
+    "guidance": 30
+   }
+  },
+  {
+   "id": 11,
+   "type": "KSampler",
+   "pos": [
+    1700,
+    420
+   ],
+   "size": [
+    300,
+    260
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 14
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "name": "control_after_generate",
+     "type": "COMBO",
+     "widget": {
+      "name": "control_after_generate"
+     },
+     "link": null
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    },
+    {
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 15
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 16
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 17
+    },
+    {
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "KSampler"
+   },
+   "title": "采样 20 步",
+   "widgets_values": [
+    0,
+    "randomize",
+    20,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "widgets_values_named": {
+    "seed": 0,
+    "control_after_generate": "randomize",
+    "steps": 20,
+    "cfg": 1.0,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1.0
+   }
+  },
+  {
+   "id": 12,
+   "type": "VAEDecode",
+   "pos": [
+    2040,
+    420
+   ],
+   "size": [
+    210,
+    60
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 18
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "VAEDecode"
+   },
+   "title": "解码"
+  },
+  {
+   "id": 13,
+   "type": "SeamBlend",
+   "pos": [
+    2040,
+    520
+   ],
+   "size": [
+    360,
+    300
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 20
+    },
+    {
+     "name": "left",
+     "type": "INT",
+     "widget": {
+      "name": "left"
+     },
+     "link": null
+    },
+    {
+     "name": "top",
+     "type": "INT",
+     "widget": {
+      "name": "top"
+     },
+     "link": null
+    },
+    {
+     "name": "right",
+     "type": "INT",
+     "widget": {
+      "name": "right"
+     },
+     "link": null
+    },
+    {
+     "name": "bottom",
+     "type": "INT",
+     "widget": {
+      "name": "bottom"
+     },
+     "link": null
+    },
+    {
+     "name": "band",
+     "type": "INT",
+     "widget": {
+      "name": "band"
+     },
+     "link": null
+    },
+    {
+     "name": "smooth",
+     "type": "INT",
+     "widget": {
+      "name": "smooth"
+     },
+     "link": null
+    },
+    {
+     "name": "blend",
+     "type": "INT",
+     "widget": {
+      "name": "blend"
+     },
+     "link": null
+    },
+    {
+     "name": "feather",
+     "type": "INT",
+     "widget": {
+      "name": "feather"
+     },
+     "link": null
+    },
+    {
+     "name": "trim_rows",
+     "type": "INT",
+     "widget": {
+      "name": "trim_rows"
+     },
+     "link": null
+    },
+    {
+     "name": "trim_cols",
+     "type": "INT",
+     "widget": {
+      "name": "trim_cols"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SeamBlend"
+   },
+   "title": "接缝找平",
+   "widgets_values": [
+    0,
+    304,
+    0,
+    0,
+    32,
+    101,
+    12,
+    0,
+    0,
+    0
+   ],
+   "widgets_values_named": {
+    "left": 0,
+    "top": 304,
+    "right": 0,
+    "bottom": 0,
+    "band": 32,
+    "smooth": 101,
+    "blend": 12,
+    "feather": 0,
+    "trim_rows": 0,
+    "trim_cols": 0
+   }
+  },
+  {
+   "id": 14,
+   "type": "ImageCrop",
+   "pos": [
+    2040,
+    860
+   ],
+   "size": [
+    320,
+    200
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "name": "x",
+     "type": "INT",
+     "widget": {
+      "name": "x"
+     },
+     "link": null
+    },
+    {
+     "name": "y",
+     "type": "INT",
+     "widget": {
+      "name": "y"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ImageCrop"
+   },
+   "title": "收回目标尺寸",
+   "widgets_values": [
+    1360,
+    768,
+    0,
+    0
+   ],
+   "widgets_values_named": {
+    "width": 1360,
+    "height": 768,
+    "x": 0,
+    "y": 0
+   }
+  },
+  {
+   "id": 15,
+   "type": "SaveImage",
+   "pos": [
+    2420,
+    860
+   ],
+   "size": [
+    420,
+    500
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 22
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SaveImage"
+   },
+   "title": "保存",
+   "widgets_values": [
+    "toonflow_outpaint"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "toonflow_outpaint"
+   }
+  },
+  {
+   "id": 16,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    470
+   ],
+   "size": [
+    400,
+    110
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "UNETLoader"
+   },
+   "title": "FLUX.1 Fill dev",
+   "widgets_values": [
+    "flux1-fill-dev-fp8.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "flux1-fill-dev-fp8.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 17,
+   "type": "DualCLIPLoader",
+   "pos": [
+    40,
+    620
+   ],
+   "size": [
+    400,
+    130
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip_name1",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name1"
+     },
+     "link": null
+    },
+    {
+     "name": "clip_name2",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name2"
+     },
+     "link": null
+    },
+    {
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "name": "device",
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      5,
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "DualCLIPLoader"
+   },
+   "title": "文本编码器",
+   "widgets_values": [
+    "t5xxl_fp8_e4m3fn_scaled.safetensors",
+    "clip_l.safetensors",
+    "flux"
+   ],
+   "widgets_values_named": {
+    "clip_name1": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+    "clip_name2": "clip_l.safetensors",
+    "type": "flux"
+   }
+  },
+  {
+   "id": 18,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    790
+   ],
+   "size": [
+    400,
+    80
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      10,
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "VAELoader"
+   },
+   "title": "VAE",
+   "widgets_values": [
+    "ae.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "ae.safetensors"
+   }
+  },
+  {
+   "id": 19,
+   "type": "MarkdownNote",
+   "pos": [
+    400,
+    900
+   ],
+   "size": [
+    640,
+    700
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "说明",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "# FLUX 扩图（Fill · 定向扩边）\n\n对应 Toonflow 的 **FLUX 扩图 (Fill·定向扩边)** 模型，管线完全一致。\n\n## 顺序\n\n```\n原图 → 定向裁剪 → EdgeCleanup（清边缘暗点）→ EdgeTrim（扩边前裁暗边）\n     → ImagePadForOutpaint（feathering 必须 0）→ FLUX Fill 采样\n     → SeamBlend（接缝找平）→ ImageCrop（收回目标尺寸）\n```\n\n## 三条硬规则\n\n1. **补边量必须是 8 的倍数**。接缝落在 latent 格中间时，那一格会被半重绘，\n   边界处出现 100 级以上的亮环/暗环。`ImagePadForOutpaint` 的步长已锁 8，\n   填 304 / 360 / 432 这类数，不要填 307。\n2. **`feathering` 固定 0**。大于 0 会让模型重绘原图前几行，\n   `SeamBlend` 拿被染色的行当参考，台阶会出现在 +8px 处。\n3. **接缝补光不做斜率补偿**。逐列加斜率会累积出 30 级的亮块。\n\n## 本例参数（1360×768 原图，上扩 0.4）\n\n| 节点 | 参数 |\n|---|---|\n| ImageCrop（定向裁剪） | x 0, y 0, w 1360, h 512 |\n| EdgeCleanup | edges `top`, band 3, threshold 0.35 |\n| EdgeTrim | edges `top`, max_trim 46 |\n| ImagePadForOutpaint | left 0, top 304, right 0, bottom 0, feathering 0 |\n| SeamBlend | left 0, top 304, right 0, bottom 0, band 32, smooth 101, blend 12, feather 0, trim 0 |\n| ImageCrop（收回） | 1360 × 768, x 0, y 0 |\n\n换图 / 换方向时改这五个数：\n\n- **补边** = 对应边长 × 比例，再取 8 的倍数（768 × 0.4 = 307 → **304**）。\n- **定向裁剪**：扩上边就从下边裁掉 `补边 - 48`，画幅比例不变。\n  做法是把 ImageCrop 的高度改成 `原高 - (补边 - 48)`、y 填 0（保留上半部分）；\n  扩下边则相反：y 填 `补边 - 48`，高度同上。左右同理。\n  不想改画幅就把 ImageCrop 两个节点 Ctrl+B 旁路（此时输出比原图大）。\n- **SeamBlend 的 left/top/right/bottom** 要跟补边填一样的数。\n- **收回尺寸** = 原图尺寸（四边同时扩时是 原图 + 2×补边）。\n\n## 提示词\n\n只描述**新区域里有什么**，不要描述整张图。\n\n中文可以直接写：`PromptTranslatorZH` 先调 MyMemory 在线翻译，失败再回退本地 NLLB。\n\n不要写具体建筑名词（「亭子屋檐」会画出横跨画面的怪结构），\n也不要写「台阶继续向上延伸」这类空间动词（会在天空里画悬浮结构）。\n\n## 其他\n\n- 输出超过 **2MP** 会明显变慢（16GB 显存建议 ≤2MP）。\n- 这个模型没有参考图输入，人物身份靠提示词描述，可能画成另一个人。\n  要保证是同一个角色，扩图后接 **QWEN 图像编辑**。\n- 实测耗时：单边 0.4 → **23~33 秒**。\n"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   3,
+   0,
+   4,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   4,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   5,
+   17,
+   0,
+   7,
+   1,
+   "CLIP"
+  ],
+  [
+   6,
+   6,
+   0,
+   7,
+   0,
+   "STRING"
+  ],
+  [
+   7,
+   17,
+   0,
+   8,
+   1,
+   "CLIP"
+  ],
+  [
+   8,
+   5,
+   0,
+   9,
+   3,
+   "IMAGE"
+  ],
+  [
+   9,
+   5,
+   1,
+   9,
+   4,
+   "MASK"
+  ],
+  [
+   10,
+   18,
+   0,
+   9,
+   2,
+   "VAE"
+  ],
+  [
+   11,
+   7,
+   0,
+   9,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   12,
+   8,
+   0,
+   9,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   13,
+   9,
+   0,
+   10,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   14,
+   16,
+   0,
+   11,
+   0,
+   "MODEL"
+  ],
+  [
+   15,
+   10,
+   0,
+   11,
+   7,
+   "CONDITIONING"
+  ],
+  [
+   16,
+   9,
+   1,
+   11,
+   8,
+   "CONDITIONING"
+  ],
+  [
+   17,
+   9,
+   2,
+   11,
+   9,
+   "LATENT"
+  ],
+  [
+   18,
+   11,
+   0,
+   12,
+   0,
+   "LATENT"
+  ],
+  [
+   19,
+   18,
+   0,
+   12,
+   1,
+   "VAE"
+  ],
+  [
+   20,
+   12,
+   0,
+   13,
+   0,
+   "IMAGE"
+  ],
+  [
+   21,
+   13,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   22,
+   14,
+   0,
+   15,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.7,
+   "offset": [
+    0,
+    0
+   ]
+  }
+ },
+ "version": 0.4
+}

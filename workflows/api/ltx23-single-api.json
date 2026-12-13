@@ -1,0 +1,286 @@
+{
+ "1": {
+  "class_type": "DualCLIPLoader",
+  "inputs": {
+   "clip_name1": "gemma_3_12B_it_fp4_mixed.safetensors",
+   "clip_name2": "ltx-2.3-22b-dev_embeddings_connectors.safetensors",
+   "type": "ltxv"
+  }
+ },
+ "2": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "1",
+    0
+   ],
+   "text": "中近景镜头，女子正对镜头，在剧烈挥舞双臂、身体左右摆动的同时，张大嘴巴用清晰的中文普通话大声喊出：\"快离开这里！\"，唇齿随每个音节明显开合，面部始终清晰可见正对镜头，表情激动，电影级打光"
+  }
+ },
+ "3": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "1",
+    0
+   ],
+   "text": "low quality, blurry, distorted, deformed, cartoon, subtitles, text, watermark"
+  }
+ },
+ "4": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "ltx-2.3-22b-dev-Q3_K_M.gguf"
+  }
+ },
+ "5": {
+  "class_type": "LTX2LoraLoaderAdvanced",
+  "inputs": {
+   "model": [
+    "4",
+    0
+   ],
+   "lora_name": "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+   "strength_model": 0.75,
+   "video": 1.0,
+   "video_to_audio": 0.0,
+   "audio": 0.0,
+   "audio_to_video": 0.0,
+   "other": 1.0
+  }
+ },
+ "6": {
+  "class_type": "LTX2LoraLoaderAdvanced",
+  "inputs": {
+   "model": [
+    "5",
+    0
+   ],
+   "lora_name": "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+   "strength_model": 1.0,
+   "video": 0.0,
+   "video_to_audio": 1.0,
+   "audio": 1.0,
+   "audio_to_video": 1.0,
+   "other": 1.0
+  }
+ },
+ "7": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ltx-2-3-22b-VAE.safetensors"
+  }
+ },
+ "8": {
+  "class_type": "LTXVAudioVAELoader",
+  "inputs": {
+   "ckpt_name": "ltx-2-3-22b-audio_vae.safetensors"
+  }
+ },
+ "9": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "liptest_base.png"
+  }
+ },
+ "10": {
+  "class_type": "ResizeImageMaskNode",
+  "inputs": {
+   "input": [
+    "9",
+    0
+   ],
+   "resize_type": "scale dimensions",
+   "resize_type.width": 640,
+   "resize_type.height": 640,
+   "resize_type.crop": "center",
+   "scale_method": "lanczos"
+  }
+ },
+ "11": {
+  "class_type": "EmptyLTXVLatentVideo",
+  "inputs": {
+   "width": 640,
+   "height": 640,
+   "length": 121,
+   "batch_size": 1
+  }
+ },
+ "12": {
+  "class_type": "LTXVImgToVideoInplaceKJ",
+  "inputs": {
+   "vae": [
+    "7",
+    0
+   ],
+   "latent": [
+    "11",
+    0
+   ],
+   "num_images.image_1": [
+    "10",
+    0
+   ],
+   "num_images": "1",
+   "num_images.strength_1": 0.7,
+   "num_images.index_1": 0
+  }
+ },
+ "13": {
+  "class_type": "LTXVEmptyLatentAudio",
+  "inputs": {
+   "audio_vae": [
+    "8",
+    0
+   ],
+   "frames_number": 121,
+   "frame_rate": 24.0,
+   "batch_size": 1
+  }
+ },
+ "14": {
+  "class_type": "LTXVConcatAVLatent",
+  "inputs": {
+   "video_latent": [
+    "12",
+    0
+   ],
+   "audio_latent": [
+    "13",
+    0
+   ]
+  }
+ },
+ "15": {
+  "class_type": "LTXVConditioning",
+  "inputs": {
+   "positive": [
+    "2",
+    0
+   ],
+   "negative": [
+    "3",
+    0
+   ],
+   "frame_rate": 24.0
+  }
+ },
+ "16": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 12345
+  }
+ },
+ "17": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler_ancestral"
+  }
+ },
+ "18": {
+  "class_type": "ManualSigmas",
+  "inputs": {
+   "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+  }
+ },
+ "19": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "model": [
+    "6",
+    0
+   ],
+   "positive": [
+    "15",
+    0
+   ],
+   "negative": [
+    "15",
+    1
+   ],
+   "cfg": 1.0
+  }
+ },
+ "20": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "16",
+    0
+   ],
+   "guider": [
+    "19",
+    0
+   ],
+   "sampler": [
+    "17",
+    0
+   ],
+   "sigmas": [
+    "18",
+    0
+   ],
+   "latent_image": [
+    "14",
+    0
+   ]
+  }
+ },
+ "21": {
+  "class_type": "LTXVSeparateAVLatent",
+  "inputs": {
+   "av_latent": [
+    "20",
+    0
+   ]
+  }
+ },
+ "22": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "21",
+    0
+   ],
+   "vae": [
+    "7",
+    0
+   ]
+  }
+ },
+ "23": {
+  "class_type": "LTXVAudioVAEDecode",
+  "inputs": {
+   "samples": [
+    "21",
+    1
+   ],
+   "audio_vae": [
+    "8",
+    0
+   ]
+  }
+ },
+ "24": {
+  "class_type": "VHS_VideoCombine",
+  "inputs": {
+   "images": [
+    "22",
+    0
+   ],
+   "audio": [
+    "23",
+    0
+   ],
+   "frame_rate": 24,
+   "loop_count": 0,
+   "filename_prefix": "ltx_single/run",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 17,
+   "save_metadata": true,
+   "pingpong": false,
+   "save_output": true
+  }
+ }
+}

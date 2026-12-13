@@ -1,0 +1,16 @@
+{
+  "system": {
+    "comfyui": true,
+    "toonflow": true
+  },
+  "capabilities": {
+    "text2image": true,
+    "image2image": true,
+    "image2video": true
+  },
+  "paths": {
+    "comfyui": "D:\\AI\\ComfyUI",
+    "toonflow": "D:\\AI\\toonflow-app"
+  },
+  "notes": "这是示例。AI 必须在安装前先询问用户：1) 系统范围（只装 ComfyUI / ComfyUI + Toonflow）；2) 模型与工作流范围（文生图 / 图生图 / 图生视频，可多选）。用户回答后写入 setup-selection.json，再执行安装。"
+}

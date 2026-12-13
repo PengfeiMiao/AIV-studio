@@ -1,0 +1,54 @@
+{
+  "notes": [
+    "comfyui 里是从 ComfyUI 界面导出的工作流，直接拖进界面即可。",
+    "api 里是已验证可提交的 API 模板，主要给 Toonflow provider 和脚本参考。",
+    "install-workflows.ps1 会按 setup-selection.json 只复制选中能力对应的工作流。"
+  ],
+  "capabilities": {
+    "text2image": {
+      "label": "文生图",
+      "workflows": ["FLUX文生图(中文翻译·720p-1080p).json"],
+      "api": ["flux-t2i-api.json"],
+      "models": ["flux-dev-fp8", "flux-t5xxl", "flux-clip-l", "flux-ae"]
+    },
+    "image2image": {
+      "label": "图生图 / 编辑 / 扩图",
+      "workflows": [
+        "FLUX图生图基线(底图+中文改画描述).json",
+        "FLUX图生图·扩图(Fill定向扩边).json",
+        "FLUX图生图·Kontext编辑(1~4张参考).json",
+        "FLUX图生图·局部编辑(笔刷蒙版).json",
+        "FLUX图生图-人物替换(Klein4B·底图+参考图).json",
+        "FLUX图生图-角色三视图(正面转侧面背面).json",
+        "QWEN图生图·编辑(4步·LoRA可关).json"
+      ],
+      "api": ["flux-i2i-api.json", "flux-i2i-crop-api.json"],
+      "models": [
+        "flux-dev-fp8", "flux-t5xxl", "flux-clip-l", "flux-ae",
+        "flux-fill-fp8", "flux-kontext-fp8",
+        "qwen-edit-gguf", "qwen-edit-text", "qwen-edit-vae", "qwen-edit-lightning",
+        "flux2-klein", "flux2-text", "flux2-vae", "face-yolo", "sam-vit-b"
+      ]
+    },
+    "image2video": {
+      "label": "图生视频 / 音画同出",
+      "workflows": [
+        "Wan22-FP8图生视频·I2V基线(5秒·14步·32fps).json",
+        "Wan22-FP8首尾帧·LoRA版(3秒·14步·32fps).json",
+        "Wan22-S2V声驱口型(4步LoRA·5秒·32fps).json",
+        "LTX23-原生音画同出(5秒·9步·24fps).json",
+        "LTX23-A2V音驱口型(5秒·9步·24fps).json",
+        "LTX23-ICLoRA姿态控制(参考视频+参考表·5秒).json"
+      ],
+      "api": ["wan22-fp8-i2v-api.json", "wan22-fp8-flf2v-api.json", "wan22-s2v-api.json", "ltx23-single-api.json", "ltx23-a2v-api.json", "iclora-api.json"],
+      "models": [
+        "wan22-i2v-high", "wan22-i2v-low", "wan-umt5", "wan-vae",
+        "wan-lightx2v-high", "wan-lightx2v-low",
+        "wan22-s2v-gguf", "wan-clip-vision",
+        "ltx-dev-gguf", "ltx-gemma", "ltx-connectors",
+        "ltx-video-vae", "ltx-audio-vae", "ltx-distilled-lora",
+        "ltx-iclora-ingredients", "ltx-iclora-union", "rife49"
+      ]
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "flux_stage_00006_.png"
+  }
+ },
+ "2": {
+  "class_type": "ImageCrop",
+  "inputs": {
+   "width": 640,
+   "height": 480,
+   "x": 320,
+   "y": 80,
+   "image": [
+    "1",
+    0
+   ]
+  }
+ },
+ "3": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "upscale_method": "bicubic",
+   "width": 1280,
+   "height": 960,
+   "crop": "disabled",
+   "image": [
+    "2",
+    0
+   ]
+  }
+ },
+ "4": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "flux1-dev-fp8.safetensors"
+  }
+ },
+ "5": {
+  "class_type": "PromptTranslatorZH",
+  "inputs": {
+   "text": "snow leopard close-up portrait, yawning with mouth wide open showing teeth and tongue, detailed fur, same golden lighting and blurred background"
+  }
+ },
+ "6": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": [
+    "5",
+    0
+   ],
+   "clip": [
+    "4",
+    1
+   ]
+  }
+ },
+ "7": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "",
+   "clip": [
+    "4",
+    1
+   ]
+  }
+ },
+ "8": {
+  "class_type": "FluxGuidance",
+  "inputs": {
+   "guidance": 3.5,
+   "conditioning": [
+    "6",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "3",
+    0
+   ],
+   "vae": [
+    "4",
+    2
+   ]
+  }
+ },
+ "10": {
+  "class_type": "KSampler",
+  "inputs": {
+   "seed": 9002,
+   "steps": 20,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 0.8,
+   "model": [
+    "4",
+    0
+   ],
+   "positive": [
+    "8",
+    0
+   ],
+   "negative": [
+    "7",
+    0
+   ],
+   "latent_image": [
+    "9",
+    0
+   ]
+  }
+ },
+ "11": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "10",
+    0
+   ],
+   "vae": [
+    "4",
+    2
+   ]
+  }
+ },
+ "12": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "filename_prefix": "flux_i2i_crop",
+   "images": [
+    "11",
+    0
+   ]
+  }
+ }
+}
