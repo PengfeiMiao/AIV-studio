@@ -80,6 +80,19 @@ AI 必须先问你两个问题（见 `AGENTS.md`）：
 
 然后它会写入 `setup-selection.json`，只安装对应系统、模型和工作流，并在最后跑 `verify.ps1`。
 
+## 后续调整
+
+改完工作流、模型、provider 或宿主文件后：
+
+```powershell
+pwsh .\scripts\sync-from-local.ps1          # 先看差异
+pwsh .\scripts\sync-from-local.ps1 -Apply   # 复制到仓库
+& "D:\AI\ComfyUI\.venv\Scripts\python.exe" .\scripts\scan-models.py --comfy "D:\AI\ComfyUI"
+pwsh .\scripts\check-sync.ps1               # 提交前检查
+```
+
+模型权重不进仓库，只改 `manifests/models.json`；细节见 [08 后续调整同步](docs/08-sync.md)。
+
 ## 目录
 
 ```text
@@ -126,6 +139,7 @@ AIV-studio/
 - [05 Loop-Toonflow](docs/05-loop-toonflow.md)
 - [06 常见问题](docs/06-troubleshooting.md)
 - [07 复现清单](docs/07-checklist.md)
+- [08 后续调整同步](docs/08-sync.md)
 
 ## License
 

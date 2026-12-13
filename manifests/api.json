@@ -1,0 +1,14 @@
+{
+  "note": "sync-from-local.ps1 只同步这里列出的 API 模板；新增模板时把文件名加进来。",
+  "files": [
+    "flux-t2i-api.json",
+    "flux-i2i-api.json",
+    "flux-i2i-crop-api.json",
+    "wan22-fp8-i2v-api.json",
+    "wan22-fp8-flf2v-api.json",
+    "wan22-s2v-api.json",
+    "ltx23-single-api.json",
+    "ltx23-a2v-api.json",
+    "iclora-api.json"
+  ]
+}
