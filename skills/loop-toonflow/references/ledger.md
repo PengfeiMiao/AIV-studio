@@ -17,6 +17,7 @@
 | `canvas` | `{ id, name }`，用户选定的画布 |
 | `session` | `{ file, providerId, modelId }`，Toonflow 内置 Agent 会话 |
 | `workflow` | `{ skill, version }`，当前制作流程技能及版本（读不到就留空） |
+| `assetMap` | 场景/道具资产映射：`{ "场01": { "scene": "溪湾（母版） → nodeId", "props": ["瓦罐 → nodeId"] } }`；生成和验收镜头前先核对 |
 | `currentStage` | 当前正在验收或返工的阶段 |
 | `status` | `running` / `paused` / `done` |
 | `steps` | 按制作顺序排列的阶段记录 |

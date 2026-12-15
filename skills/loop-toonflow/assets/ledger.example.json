@@ -14,6 +14,12 @@
     "skill": "workflow",
     "version": "2.1.0"
   },
+  "assetMap": {
+    "场01": {
+      "scene": "溪湾（母版） → <nodeId>",
+      "props": ["瓦罐 → <nodeId>", "月白绸衫 → <nodeId>"]
+    }
+  },
   "currentStage": "分镜图",
   "status": "running",
   "createdAt": "2026-12-12T00:00:00.000Z",

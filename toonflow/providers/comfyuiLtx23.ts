@@ -164,7 +164,7 @@ async function uploadFile(
 export default {
   id: "comfyuiLtx23",
   label: "ComfyUI 音画同出 (LTX-2.3)",
-  version: "1.2.0",
+  version: "1.3.0",
   readme: `# ComfyUI 音画同出（LTX-2.3）
 
 连接本机或局域网 ComfyUI 0.45+，使用 LTX-2.3 原生音画同出（Joint AV）生成带人声与口型的视频。音频与视频在同一个噪声潜变量里同步去噪，动作幅度大时口型仍然对齐。
@@ -221,12 +221,13 @@ export default {
   - ### Reference Sheet Description
   - ### Target Description
 
-### 4. LTX-2.3 音频生成（T2A · 3–8 秒）
+### 4. LTX-2.3 音频生成（T2A · 3–30 秒）
 
 - 输入：提示词或文本，不需要图片。
 - 用途：单独生成一条「人声 + 环境声」音轨；台词和环境声在同一条轨里一起生成。
 - 提示词直接送入 T2A，不再自动加「台词：」包装；需要台词时在提示词里用双引号写清楚，环境声单独一句。例如：中年女声普通话说：“你这丫头，对着水吐口气，水就软了。” 声音：溪水缓慢流动，水波轻响，环境安静，纯自然环境声。
-- 时长：3–8 秒，可按 0.1 秒指定；实际输出按 4 帧量化（与 Wan2.2 的 T2A 一致），接近 N + 1/24 秒（例如 6 秒 → 6.0417 秒）；输出 FLAC 48kHz 立体声。
+- 时长：3–30 秒，可按 0.1 秒指定；实际输出按 4 帧量化（与 Wan2.2 的 T2A 一致），接近 N + 1/24 秒（例如 6 秒 → 6.0417 秒，30 秒 → 30.0417 秒）；输出 FLAC 48kHz 立体声。
+- 30 秒属于长音频：本机 16GB 显存可以跑，但冷启动慢、显存余量小；建议先跑 8 秒确认，再上 30 秒，生成期间不要同时开其他大模型任务。
 - 正面提示词只写要出现的声音，不要写“没有人声、不要配乐”这类否定句——供应商会清洗，而且否定词对模型无效；需要排除的内容放到负面提示词（CFG > 1 时生效）。
 - 速度：冷启动约 70~100 秒（加载 22B + 音频 VAE），热态约 7 秒。
 `,
@@ -369,15 +370,15 @@ export default {
     },
     {
       id: "ltx23T2A",
-      label: "LTX-2.3 音频生成 (T2A·人声+环境声·3~8秒)",
+      label: "LTX-2.3 音频生成 (T2A·人声+环境声·3~30秒)",
       type: "audio",
       rules: [
         {
           type: "slider",
           field: "duration",
-          title: "时长（秒，3–8；实际输出按 4 帧量化）",
+          title: "时长（秒，3–30；实际输出按 4 帧量化）",
           value: 5,
-          props: { min: 3, max: 8, step: 0.1 },
+          props: { min: 3, max: 30, step: 0.1 },
         },
       ],
     },
@@ -708,7 +709,7 @@ export default {
     const raw = [promptText, inputText].filter(Boolean).join("\n");
     if (!raw) throw new Error("音频提示词不能为空");
     const prompt = sanitizePositivePrompt(raw);
-    const seconds = clampSeconds(request.other?.duration, 5, 3, 8);
+    const seconds = clampSeconds(request.other?.duration, 5, 3, 30);
     // 对齐 Wan2.2 的 T2A：24fps、4n+1 帧
     const frames = Math.max(25, Math.round((Math.round(seconds * 24) - 1) / 4) * 4 + 1);
     const workflow = buildT2AAudioWorkflow(prompt, frames);
@@ -793,7 +794,7 @@ function clampInt(value: unknown, fallback: number, min: number, max: number): n
   return Math.min(max, Math.max(min, Math.round(n)));
 }
 
-/** T2A 时长：允许 3~8 秒之间按 0.1 秒指定，帧数随后按 4 帧网格量化 */
+/** T2A 时长：允许 3~30 秒之间按 0.1 秒指定，帧数随后按 4 帧网格量化 */
 function clampSeconds(value: unknown, fallback: number, min: number, max: number): number {
   const n = typeof value === "number" ? value : Number(value);
   if (!Number.isFinite(n)) return fallback;
