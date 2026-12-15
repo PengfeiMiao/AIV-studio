@@ -26,7 +26,8 @@ try {
     $pair = @(
       @{ src = "toonflow\host-overrides\videoGenerationNode.index.vue"; dst = "packages\nodes\videoGenerationNode\src\index.vue" },
       @{ src = "toonflow\host-overrides\videoGenerationNode.generationSettings.vue"; dst = "packages\nodes\videoGenerationNode\src\components\generationSettings.vue" },
-      @{ src = "toonflow\host-overrides\modelEditorDialog.vue"; dst = "packages\providerWeb\modelEditorDialog.vue" }
+      @{ src = "toonflow\host-overrides\modelEditorDialog.vue"; dst = "packages\providerWeb\modelEditorDialog.vue" },
+      @{ src = "toonflow\host-overrides\agent-runtime-prompt.ts"; dst = "apps\server\src\agent\runtime\prompt.ts" }
     )
     foreach ($p in $pair) {
       $dst = Join-Path $ToonflowDir $p.dst
@@ -40,6 +41,9 @@ try {
   if (-not $SkipBuild) {
     bun run build:nodes
     bun run --filter '@toonflow/web' build
+    if ($ApplyHostOverrides) {
+      bun run build:server
+    }
   }
   Write-Host "Toonflow 安装完成：$ToonflowDir"
 } finally {

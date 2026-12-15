@@ -94,7 +94,8 @@ foreach ($p in $providerMap) {
 $hostMap = @(
   @{ src = "packages\nodes\videoGenerationNode\src\index.vue"; dst = "toonflow\host-overrides\videoGenerationNode.index.vue" },
   @{ src = "packages\nodes\videoGenerationNode\src\components\generationSettings.vue"; dst = "toonflow\host-overrides\videoGenerationNode.generationSettings.vue" },
-  @{ src = "packages\providerWeb\modelEditorDialog.vue"; dst = "toonflow\host-overrides\modelEditorDialog.vue" }
+  @{ src = "packages\providerWeb\modelEditorDialog.vue"; dst = "toonflow\host-overrides\modelEditorDialog.vue" },
+  @{ src = "apps\server\src\agent\runtime\prompt.ts"; dst = "toonflow\host-overrides\agent-runtime-prompt.ts" }
 )
 foreach ($p in $hostMap) {
   SyncFile (Join-Path $ToonflowDir $p.src) (Join-Path $RepoRoot $p.dst) $p.dst

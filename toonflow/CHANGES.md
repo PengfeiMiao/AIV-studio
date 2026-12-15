@@ -66,3 +66,14 @@
   - 长镜头拆分：下一子镜头首帧必须严格取上一镜最终版尾帧，并核对输入边 source。
   - 场景/道具资产关联：从分镜提示词 `【场景资产】`、`【道具资产】` 生成 `assetMap`，必须把全局资产节点接入并在验收时核对入边。
   - 音频分工：单镜只保留人物台词配音，不带环境音/BGM；统一在整片后期铺设连续环境声床、拟音和 BGM。
+
+## 9. apps/server/src/agent/runtime/prompt.ts
+
+- `defaultSystemPrompt` 新增「与外部监工协作（loop-toonflow）」全局规则：
+  - 仅收到外部监工/loop-toonflow 指令时单步执行，完成即停，不自动推进下一镜或批量补生成。
+  - 汇报包含节点名称/ID、实际输入边 source、产物路径、模型与参数、自检事实和待确认项；监工汇报允许包含技术 ID。
+  - 按场分镜的 `【场景资产】`、`【道具资产】` 使用全局资产节点，缺失或匹配不唯一先询问。
+  - 长镜头下一子镜头首帧取上一镜最终版尾帧；单镜视频默认只保留人物台词配音，不带环境音/BGM，无台词默认静音。
+  - 不覆盖/删除已确认产物和用户手改节点；`.loop-toonflow` 台账由外部监工维护，Agent 不直接改。
+  - 只读当前步骤相关的分镜、节点和会话，优先复用已确认节点与资产。
+- 同步方式：完整替换文件为 `toonflow/host-overrides/agent-runtime-prompt.ts`；应用后需 `bun run build:server` 并重启 Toonflow 服务（`install-toonflow.ps1 -ApplyHostOverrides` 已包含）。
