@@ -22,14 +22,16 @@ pwsh .\scripts\install-toonflow.ps1 -ToonflowDir "D:\AI\toonflow-app"
 
 ```text
 <toonflow>/data/providers/
-├─ comfyuiFluxI2I.ts
+├─ comfyuiFlux.ts          # FLUX 文生图
+├─ comfyuiFluxI2I.ts       # 图生图 / 编辑 / 扩图 / 人物多视角
 ├─ comfyuiWan22.ts
 └─ comfyuiLtx23.ts
 ```
 
 职责：
 
-- `comfyuiFluxI2I.ts`：文生图、图生图、Fill 扩图、Kontext、局部重绘、Flux2 换人、三视图、QWEN 编辑；提示词清洗；扩图暗边手动宽度。
+- `comfyuiFlux.ts`：FLUX.1 文生图（720p/1080p）。**不要用它直接生成角色多视角参考图**；先用文生图生成一张人物正面图，再用 `comfyuiFluxI2I.ts` 的「FLUX 人物多视角」工作流做图生图，生成多视角人物参考图。
+- `comfyuiFluxI2I.ts`：图生图、Fill 扩图、Kontext、局部重绘、Flux2 换人、QWEN 编辑；提示词清洗；扩图暗边手动宽度；人物多视角（标准三视图/自定义单图）。
 - `comfyuiWan22.ts`：I2V、首尾帧、S2V；4 步；3/5 秒；首帧适配 auto/pad_edge/crop/stretch；LTX T2A 音频开关；提示词清洗。
 - `comfyuiLtx23.ts`：音画同出（首帧/首尾帧/参考表，参考表 1~8 图自动拼网格）、A2V、IC-LoRA、独立 T2A 音频模型；4~8 秒；提示词清洗。
 
@@ -77,7 +79,7 @@ bun run --filter '@toonflow/web' build
 
 ## 6. 验证
 
-1. Toonflow 里能看到 3 个 ComfyUI 供应商；
+1. Toonflow 里能看到 4 个 ComfyUI 供应商；
 2. 视频节点能选到 Wan/LTX 模型；
 3. 音频节点能选到 `LTX-2.3 音频生成 (T2A)`；
 4. 生成一条 LTX 5 秒，确认有音轨；

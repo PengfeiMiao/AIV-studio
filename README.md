@@ -108,7 +108,7 @@ AIV-studio/
 │  └─ api/                    # 已验证 API 模板
 ├─ custom_nodes/              # 本地自研/改过的节点源码
 ├─ toonflow/
-│  ├─ providers/              # 3 个 ComfyUI 供应商
+│  ├─ providers/              # 4 个 ComfyUI 供应商
 │  ├─ host-overrides/         # 改过的宿主文件（参考/可选覆盖）
 │  └─ CHANGES.md
 └─ skills/loop-toonflow/      # 外部监工 Skill

@@ -3,6 +3,10 @@
 基线：HBAI-Ltd/Toonflow-app（实测 2026-12，Bun 1.4.3）。
 `host-overrides/` 是完整替换文件，只适合同版本复现；其他版本请按本文件手动合并。
 
+## 0. data/providers/comfyuiFlux.ts
+
+- readme 增加「角色多视角参考图」说明：不要用文生图直接一次生成多视角；先用文生图生成人物正面图，再用 FLUX 人物多视角工作流做图生图。
+
 ## 1. packages/nodes/videoGenerationNode/src/index.vue
 
 - 模式匹配增加 `referenceSheet`：1~8 张图，无视频/音频。
