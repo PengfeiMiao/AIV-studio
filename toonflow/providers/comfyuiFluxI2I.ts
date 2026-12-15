@@ -77,10 +77,10 @@ type Context = {
 export default {
   id: "comfyuiFluxI2I",
   label: "ComfyUI 图生图 (QWEN+FLUX)",
-  version: "2.6.0",
+  version: "2.7.6",
   readme: `# ComfyUI 图生图（QWEN + FLUX）
 
-连接本机或局域网 ComfyUI 0.45+。QWEN 是默认编辑器；FLUX 只保留「改镜头」「局部重绘」「角色三视图」三件它更擅长的事。
+连接本机或局域网 ComfyUI 0.45+。QWEN 是默认编辑器；FLUX 只保留「改镜头」「局部重绘」「人物多视角」三件它更擅长的事。
 
 ## 通用规则
 
@@ -94,7 +94,7 @@ export default {
   - 画面外没有内容（补被切掉的头顶、加宽画幅） → **扩图**
   - 把某个人换成参考图里的人（多人画面指定第几个） → **FLUX.2 人物替换**
   - 背景必须逐像素不变（合成、商品图、UI） → **局部编辑**
-  - 一次出正/侧/背三视图 → **角色三视图**
+  - 一次出标准三视图或指定单角度（左/右侧、背面、45°俯仰） → **人物多视角**
 - **局部重绘按钮**：图片节点的「局部重绘」会用你涂抹的区域生成蒙版。**只要请求带蒙版，一律按局部编辑执行**，与当前选中的模型无关。
 - **为什么这样分工**：Kontext 是"图像到图像"的编辑模型，对构图/机位敏感、对人物动作迟钝；QWEN 靠 Qwen2.5-VL 解析语言，懂"谁在做什么"，但**不懂镜头语言**——你说"推近"，它理解成"画面里该有个更近的人"，实测基本不动。两者互补，不能互相替代。
 
@@ -185,12 +185,18 @@ export default {
   - 参考图正脸 > 3/4 脸 > 纯侧脸，侧脸身份还原会下降。
   - 人物太小时（脸小于 60px）先裁切放大再替换。
 
-### 6. FLUX 角色三视图（正 → 侧 → 背）
+### 6. FLUX 人物多视角（标准三视图 / 自定义单图）
 
-- 用途：一次生成正面、侧面、背面并拼成 1920×1080。
+- 用途：一次生成标准三视图，或只生成 1 张指定角度的全身单图。
 - 输入：统一缩放到 9:16（边缘补边、不裁人），**不需要写提示词**（但接口要求非空，随便填一个字即可）。
+- **视图模式**：
+  - **标准三视图**：正面 + 左侧面 + 背面，俯仰 0°，输出 1920×1080，兼容原三视图。
+  - **自定义单图**：从「环绕视角」选一个角度，只生成这一张，输出单栏 608×1080。
+- **环绕视角**：正面 / 左侧面 / 右侧面 / 背面，均为水平 0°视角。仅「自定义单图」模式生效。
+- 左右侧面分开描述：左侧面 = 人物面向画面左边缘、鼻子指画面左。**右侧面**采用镜像输入：先把正面水平翻转，按“左向侧面”生成，再把结果水平翻回；双重翻转既得到右侧面，也还原服装/发饰的左右方向，避免模型被原图光向或人物偏侧带偏。
+- 俯仰 45° 已移除：Kontext 对纯透视变化的稳定性不足，实测效果不好。
 - 「先重绘正面全身」：默认关闭，直接把输入当正面用；打开后先用 Kontext 修正，代价是服装可能被重绘。
-- 说明：QWEN 也能做（侧面、背面各跑一次再拼接），质量略好但收益有限，暂时保留 FLUX 版本。
+- 说明：QWEN 也能做单角度，但标准三视图成组仍用 FLUX 版本更省事。
 `,
   rules: [
     {
@@ -588,7 +594,7 @@ export default {
     },
     {
       "id": "fluxTurnaround",
-      "label": "FLUX 角色三视图 (正→侧→背·16:9)",
+      "label": "FLUX 人物多视角 (标准三视图/自定义单图)",
       "type": "image",
       "rules": [
         {
@@ -596,6 +602,28 @@ export default {
           "field": "normalizeFront",
           "title": "先重绘正面全身（输入非正面/非竖图时打开）",
           "value": false
+        },
+        {
+          "type": "select",
+          "field": "viewMode",
+          "title": "视图模式（兼容原三视图）",
+          "value": "standard",
+          "options": [
+            { "label": "标准三视图（正面/左侧面/背面）", "value": "standard" },
+            { "label": "自定义单图", "value": "customSingle" }
+          ]
+        },
+        {
+          "type": "select",
+          "field": "orbitView",
+          "title": "环绕视角（仅自定义单图模式生效）",
+          "value": "front",
+          "options": [
+            { "label": "正面", "value": "front" },
+            { "label": "左侧面", "value": "left" },
+            { "label": "右侧面", "value": "right" },
+            { "label": "背面", "value": "back" }
+          ]
         }
       ],
       "mode": [
@@ -732,9 +760,14 @@ export default {
     // 三视图走独立的 Kontext 工作流，不参与标准尺寸/denoise 逻辑
     if (isTurnaround) {
       const normalizeFront = request.other?.normalizeFront === true;
+      const orbitRaw = String(request.other?.orbitView ?? "front");
+      const orbit = ["front", "left", "right", "back"].includes(orbitRaw) ? orbitRaw : "front";
+      const singleMode = request.other?.viewMode === "customSingle" || request.other?.viewMode === "custom";
+      const views = singleMode ? [orbit] : ["front", "left", "back"];
       const workflow = buildTurnaroundWorkflow({
         imageName,
         normalizeFront,
+        views,
         kontextModel: (this.config.kontextModel || "flux1-dev-kontext_fp8_scaled.safetensors").trim(),
         steps: clampInt(this.config.kontextSteps, 20, 4, 50),
         guidance: clampFloat(this.config.kontextGuidance, 2.5, 1, 10),
@@ -976,12 +1009,75 @@ const turnaroundPrompts = {
     + "arms relaxed, head to toe visible. Keep exactly the same face, hairstyle, hair color, "
     + "clothing design and clothing colors. Plain neutral studio background, photorealistic, no text.",
   side:
-    "Turn the character to a full side profile view, facing left. Keep exactly the same face, "
-    + "hairstyle, clothing, body proportions and background. Full body, photorealistic, no text.",
+    "Rotate the character 90 degrees in place so they face the LEFT edge of the image; the nose points image-left. "
+    + "Show the character's left side in full profile: the left ear, left shoulder and left arm face the camera, while the right side is hidden. "
+    + "Keep the camera fixed in front and keep exactly the same face, hairstyle, clothing, body proportions and studio background. "
+    + "Do not mirror the image, do not reverse the turn, do not change the lighting direction. Full body, photorealistic, no text.",
+  right:
+    "Rotate the character 90 degrees in place so they face the RIGHT edge of the image; the nose points image-right. "
+    + "Show the character's right side in full profile: the right ear, right shoulder and right arm face the camera, while the left side is hidden. "
+    + "Keep the camera fixed in front and keep exactly the same face, hairstyle, clothing, body proportions and studio background. "
+    + "Do not mirror the image, do not reverse the turn, do not change the lighting direction. Full body, photorealistic, no text.",
   back:
     "Turn the character around to a full back view, facing away from the camera. Keep exactly the same "
     + "person, hairstyle, clothing, body proportions and background. Full body, photorealistic, no text.",
 };
+
+/** 自定义视图：基础朝向 + 俯仰角。键名同时用于模型参数和输出顺序。 */
+const turnaroundViews: Record<string, { label: string; prompt: string }> = {
+  front: {
+    label: "正面",
+    prompt: "Show the character in a full-body front view, facing the camera at eye level.",
+  },
+  left: {
+    label: "左侧面",
+    prompt: "Rotate the character to a full left side profile: the character faces the LEFT edge of the image, nose pointing image-left, left side facing the camera at eye level.",
+  },
+  right: {
+    label: "右侧面",
+    prompt: "Rotate the character to a full right side profile: the character faces the RIGHT edge of the image, nose pointing image-right, right side facing the camera at eye level.",
+  },
+  back: {
+    label: "背面",
+    prompt: "Show the character in a full back view, facing away from the camera at eye level.",
+  },
+  frontTop45: {
+    label: "正面俯视45°",
+    prompt: "Show the character in a full-body front view, with the camera at a 45-degree high angle looking down at the character.",
+  },
+  frontBottom45: {
+    label: "正面仰视45°",
+    prompt: "Show the character in a full-body front view, with the camera at a 45-degree low angle looking up at the character.",
+  },
+  leftTop45: {
+    label: "左侧面俯视45°",
+    prompt: "Show the character in a full left side profile view, with the camera at a 45-degree high angle looking down at the character.",
+  },
+  leftBottom45: {
+    label: "左侧面仰视45°",
+    prompt: "Show the character in a full left side profile view, with the camera at a 45-degree low angle looking up at the character.",
+  },
+  rightTop45: {
+    label: "右侧面俯视45°",
+    prompt: "Show the character in a full right side profile view, with the camera at a 45-degree high angle looking down at the character.",
+  },
+  rightBottom45: {
+    label: "右侧面仰视45°",
+    prompt: "Show the character in a full right side profile view, with the camera at a 45-degree low angle looking up at the character.",
+  },
+  backTop45: {
+    label: "背面俯视45°",
+    prompt: "Show the character in a full back view, with the camera at a 45-degree high angle looking down at the character.",
+  },
+  backBottom45: {
+    label: "背面仰视45°",
+    prompt: "Show the character in a full back view, with the camera at a 45-degree low angle looking up at the character.",
+  },
+};
+
+const turnaroundViewSuffix =
+  " Keep exactly the same face, hairstyle, hair color, clothing design, clothing colors, "
+  + "body proportions and plain neutral studio background. Full body, photorealistic, no text.";
 
 type OutpaintOptions = {
   imageName: string;
@@ -1264,6 +1360,7 @@ const turnaroundSize = {
 type TurnaroundOptions = {
   imageName: string;
   normalizeFront: boolean;
+  views: string[];
   kontextModel: string;
   steps: number;
   guidance: number;
@@ -1278,7 +1375,7 @@ type TurnaroundOptions = {
  * 开关关闭时归一化分支完全不提交，避免白跑一次采样。
  */
 function buildTurnaroundWorkflow(options: TurnaroundOptions): Record<string, any> {
-  const { imageName, normalizeFront, kontextModel, steps, guidance, normalizeGuidance } = options;
+  const { imageName, normalizeFront, views, kontextModel, steps, guidance, normalizeGuidance } = options;
   const { inputWidth, inputHeight, columnWidth, columnHeight, gap } = turnaroundSize;
 
   const workflow: Record<string, any> = {
@@ -1327,12 +1424,18 @@ function buildTurnaroundWorkflow(options: TurnaroundOptions): Record<string, any
   }
 
   workflow["7"] = { class_type: "VAEEncode", inputs: { pixels: frontImage, vae: ["4", 0] } };
+  // 右侧面：先把正面水平镜像，按“左向侧面”生成，再把结果翻回。
+  // 双重翻转会还原服装/发饰的左右方向，同时避免模型被原图光向或人物偏侧带偏。
+  workflow["45"] = { class_type: "ImageFlip", inputs: {
+    image: frontImage, flip_method: "y-axis: horizontally",
+  } };
+  workflow["46"] = { class_type: "VAEEncode", inputs: { pixels: ["45", 0], vae: ["4", 0] } };
 
-  // 侧面 / 背面共用同一份参考 latent
-  const addView = (base: number, prompt: string) => {
+  // 侧面 / 背面共用同一份参考 latent；右侧面可传入镜像后的参考 latent。
+  const addView = (base: number, prompt: string, latentId = "7") => {
     workflow[String(base)] = { class_type: "CLIPTextEncode", inputs: { text: prompt, clip: ["2", 0] } };
     workflow[String(base + 1)] = { class_type: "FluxGuidance", inputs: { guidance, conditioning: [String(base), 0] } };
-    workflow[String(base + 2)] = { class_type: "ReferenceLatent", inputs: { conditioning: [String(base + 1), 0], latent: ["7", 0] } };
+    workflow[String(base + 2)] = { class_type: "ReferenceLatent", inputs: { conditioning: [String(base + 1), 0], latent: [latentId, 0] } };
     workflow[String(base + 3)] = { class_type: "EmptySD3LatentImage", inputs: {
       width: ["6", 0], height: ["6", 1], batch_size: 1,
     } };
@@ -1349,10 +1452,32 @@ function buildTurnaroundWorkflow(options: TurnaroundOptions): Record<string, any
     return [String(base + 8), 0] as [string, number];
   };
 
-  const sideImage = addView(10, turnaroundPrompts.side);
-  const backImage = addView(20, turnaroundPrompts.back);
+  // 按所选角度生成；front 直接复用正面底图，其余角度各自跑一次 Kontext。
+  const viewImages: Array<{ view: string; image: [string, number] }> = [];
+  let generated = 0;
+  for (const view of views) {
+    if (view === "front") {
+      viewImages.push({ view, image: frontImage });
+      continue;
+    }
+    const base = 10 + generated * 10;
+    generated++;
+    if (view === "right") {
+      const mirrored = addView(base, turnaroundPrompts.side, "46");
+      const flipId = String(base + 9);
+      workflow[flipId] = { class_type: "ImageFlip", inputs: {
+        image: mirrored, flip_method: "y-axis: horizontally",
+      } };
+      viewImages.push({ view, image: [flipId, 0] });
+      continue;
+    }
+    const prompt = view === "left" ? turnaroundPrompts.side
+      : view === "back" ? turnaroundPrompts.back
+      : `${turnaroundViews[view].prompt}${turnaroundViewSuffix}`;
+    viewImages.push({ view, image: addView(base, prompt) });
+  }
 
-  // 三栏统一到同一高度后横向拼接：3*608 + 2*48 = 1920，高 1080 → 精确 16:9
+  // 统一栏高后横向拼接；自定义 1~3 栏时输出宽度随之变化，标准三栏仍是 1920×1080。
   const addColumn = (id: string, image: [string, number]) => {
     workflow[id] = { class_type: "ImageResizeKJv2", inputs: {
       image, width: columnWidth, height: columnHeight, upscale_method: "lanczos",
@@ -1362,20 +1487,18 @@ function buildTurnaroundWorkflow(options: TurnaroundOptions): Record<string, any
     return [id, 0] as [string, number];
   };
 
-  const frontColumn = addColumn("33", frontImage);
-  const sideColumn = addColumn("34", sideImage);
-  const backColumn = addColumn("35", backImage);
-
-  workflow["29"] = { class_type: "ImageStitch", inputs: {
-    image1: frontColumn, image2: sideColumn, direction: "right",
-    match_image_size: false, spacing_width: gap, spacing_color: "white",
-  } };
-  workflow["30"] = { class_type: "ImageStitch", inputs: {
-    image1: ["29", 0], image2: backColumn, direction: "right",
-    match_image_size: false, spacing_width: gap, spacing_color: "white",
-  } };
+  const columns = viewImages.map((item, index) => addColumn(String(70 + index), item.image));
+  let stitched: [string, number] = columns[0]!;
+  for (let i = 1; i < columns.length; i++) {
+    const id = String(80 + i);
+    workflow[id] = { class_type: "ImageStitch", inputs: {
+      image1: stitched, image2: columns[i]!, direction: "right",
+      match_image_size: false, spacing_width: gap, spacing_color: "white",
+    } };
+    stitched = [id, 0];
+  }
   workflow["65"] = { class_type: "SaveImage", inputs: {
-    filename_prefix: "toonflow_turnaround", images: ["30", 0],
+    filename_prefix: "toonflow_turnaround", images: stitched,
   } };
 
   return workflow;
