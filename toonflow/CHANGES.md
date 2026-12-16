@@ -3,8 +3,12 @@
 基线：HBAI-Ltd/Toonflow-app（实测 2026-12，Bun 1.4.3）。
 `host-overrides/` 是完整替换文件，只适合同版本复现；其他版本请按本文件手动合并。
 
-## 0. data/providers/comfyuiFlux.ts
+## 0. data/providers/comfyuiFlux.ts（文生图 QWEN+FLUX）
 
+- 供应商改名为「ComfyUI 文生图 (QWEN+FLUX)」，版本 `3.0.0`，同一供应商下提供两个纯文生图模型（均不支持参考图/蒙版）：
+  - `fluxT2I`：FLUX.1 dev FP8 文生图（720p/1080p，默认 20 步，服务端自动翻译中文提示词）。
+  - `qwenImage21T2I`：QWEN Image 2.1 Turbo 文生图（原生中文提示词，1024/1280 两档，默认 8 步、CFG 1，可选步数 4~30、CFG 1~4；负面提示词仅 CFG > 1 时生效）。工作流：`UNETLoader(qwen_image_2.1_turbo_int8_convrot)` + `CLIPLoader(qwen3vl_8b_int8_convrot, type=qwen_image)` + `VAELoader(qwen_image_2.1_vae_bf16)` + `EmptyImage` 中性底图锁定比例 + `TextEncodeQwenImage21` → `KSampler` → `VAEDecode` → `SaveImage`。
+- readme 增加两种模型的提示词、默认低档位、负面提示词和比例/尺寸说明。
 - readme 增加「角色多视角参考图」说明：不要用文生图直接一次生成多视角；先用文生图生成人物正面图，再用 FLUX 人物多视角工作流做图生图。
 
 ## 1. packages/nodes/videoGenerationNode/src/index.vue
@@ -77,11 +81,3 @@
   - 不覆盖/删除已确认产物和用户手改节点；`.loop-toonflow` 台账由外部监工维护，Agent 不直接改。
   - 只读当前步骤相关的分镜、节点和会话，优先复用已确认节点与资产。
 - 同步方式：完整替换文件为 `toonflow/host-overrides/agent-runtime-prompt.ts`；应用后需 `bun run build:server` 并重启 Toonflow 服务（`install-toonflow.ps1 -ApplyHostOverrides` 已包含）。
-
-## 10. data/providers/comfyuiQwenT2I.ts
-
-- 新增 QWEN Image 2.1 Turbo 文生图供应商 `comfyuiQwenT2I`，模型 `qwenImage21T2I`（`type=image`、`mode=["text"]`）。
-- ComfyUI API 工作流：`UNETLoader(qwen_image_2.1_turbo_int8_convrot)` → `CLIPLoader(qwen3vl_8b_int8_convrot, type=qwen_image)` → `VAELoader(qwen_image_2.1_vae_bf16)` → `TextEncodeQwenImage21` → `KSampler` → `VAEDecode` → `SaveImage`。
-- 通过 `EmptyImage` 中性底图作为尺寸占位参考图，让 `TextEncodeQwenImage21` 输出 16:9 / 9:16 / 1:1 / 4:3 / 3:4 比例；纯文生图，不支持参考图/蒙版。
-- 中文提示词直出；默认 8 步、CFG 1，可选步数 4~30、CFG 1~4、负面提示词（仅 CFG > 1 生效）；尺寸 1024 / 1280。
-- 变更只涉及 provider，Toonflow 刷新供应商/重启服务后生效。

@@ -82,7 +82,6 @@ if (Test-Path $ApiDir) {
 # 3. Toonflow providers
 $providerMap = @(
   @{ src = "data\providers\comfyuiFlux.ts"; dst = "toonflow\providers\comfyuiFlux.ts" },
-  @{ src = "data\providers\comfyuiQwenT2I.ts"; dst = "toonflow\providers\comfyuiQwenT2I.ts" },
   @{ src = "data\providers\comfyuiFluxI2I.ts"; dst = "toonflow\providers\comfyuiFluxI2I.ts" },
   @{ src = "data\providers\comfyuiWan22.ts"; dst = "toonflow\providers\comfyuiWan22.ts" },
   @{ src = "data\providers\comfyuiLtx23.ts"; dst = "toonflow\providers\comfyuiLtx23.ts" }

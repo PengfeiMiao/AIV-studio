@@ -90,7 +90,7 @@ pwsh .\scripts\verify.ps1 -Selection .\setup-selection.json
 - ComfyUI 8188 可访问；
 - 选中能力的模型文件存在；
 - 基础自定义节点存在；
-- 若选 Toonflow：5 个 provider 在 `data/providers/`，3000 端口可访问。
+- 若选 Toonflow：4 个 provider 在 `data/providers/`，3000 端口可访问。
 
 再做一个最小生成测试（不必等全部跑完，至少提交成功）：
 

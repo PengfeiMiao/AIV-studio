@@ -1,15 +1,20 @@
 /**
- * Toonflow 媒体供应商适配器：ComfyUI 文生图（FLUX.1 dev FP8）
+ * Toonflow 媒体供应商适配器：ComfyUI 文生图（QWEN + FLUX）
  *
- * 工作流依据 D:\AI\flux-t2i-api.json（ComfyUI 0.45.0 实测）：
+ * FLUX.1 dev FP8 工作流依据 D:\AI\flux-t2i-api.json（ComfyUI 0.45.0 实测）：
  *   PromptTranslatorZH  → 中文提示词自动翻译
  *   CheckpointLoaderSimple(flux1-dev-fp8) → CLIPTextEncode → FluxGuidance(3.5)
  *   EmptySD3LatentImage → KSampler(20步/euler/simple) → VAEDecode → SaveImage
  *
+ * QWEN Image 2.1 Turbo 工作流（ComfyUI 0.45.0 实测）：
+ *   UNETLoader(qwen_image_2.1_turbo_int8_convrot)
+ *   CLIPLoader(qwen3vl_8b_int8_convrot, type=qwen_image)
+ *   VAELoader(qwen_image_2.1_vae_bf16)
+ *   EmptyImage（按输出比例生成中性底图，用于锁定 TextEncodeQwenImage21 的 latent 尺寸）
+ *   TextEncodeQwenImage21 → KSampler → VAEDecode → SaveImage
+ *
  * 接口：POST /prompt → GET /history/{id} → GET /view
  */
-
-type Rule = { field: string; value: unknown; [key: string]: unknown };
 
 type MediaInput =
   | { type: "url"; url: string; mimeType?: string; name?: string }
@@ -42,9 +47,9 @@ type Context = {
 
 export default {
   id: "comfyuiFlux",
-  label: "ComfyUI 文生图 (FLUX.1)",
-  version: "2.0.2",
-  readme: "连接本机或局域网 ComfyUI 0.45+，使用 FLUX.1 dev FP8 文生图。\n\n**中文提示词**：所有 ComfyUI 模型都支持中文提示词，这里直接写中文即可，服务端会自动翻译成英文再送模型（优先在线翻译，失败时回退本地模型）。\n\n**中英混排**：英文描述里夹中文台词（例如 she said, \"血?\"）会原样保留、不翻译——混排视为你已经在用目标语言写提示词。\n\n**默认低档位**：调用时默认用 720p 与 20 步；步数在节点内调整，不要主动调高步数或选 1080p，只有用户明确要求高清、印刷或大尺寸输出时才升到 1080p，不要一上来就用最高档。\n\n**不写负面提示词**：不要添加任何负面提示词，节点的「负面提示词」保持为空；不想要的内容改用正向描述，或直接不写。\n\n**角色多视角参考图**：不要用文生图直接生成角色多视角参考图，一次出多个视角容易崩坏且角色不一致。应先用文生图生成一张人物正面图，再用「FLUX 人物多视角」工作流做图生图，生成多视角人物参考图。\n\n分辨率可选 720p / 1080p，比例可选 16:9、9:16、1:1、4:3、3:4：720p 的 16:9 为 1280×720，1080p 的 16:9 为 1920×1080。",
+  label: "ComfyUI 文生图 (QWEN+FLUX)",
+  version: "3.0.0",
+  readme: "连接本机或局域网 ComfyUI 0.45+，提供 FLUX.1 dev FP8 与 QWEN Image 2.1 Turbo 两种文生图模型。\n\n**中文提示词**：直接写中文即可。FLUX 由服务端自动翻译成英文再送模型（优先在线翻译，失败时回退本地模型）；QWEN 原生支持中文，直接送模型。\n\n**中英混排**：英文描述里夹中文台词（例如 she said, \"血?\"）会原样保留、不翻译——混排视为你已经在用目标语言写提示词。\n\n**默认低档位**：FLUX 默认 720p 与 20 步，不要主动调高步数或选 1080p，只有用户明确要求高清、印刷或大尺寸输出时才升到 1080p；QWEN 默认 1024 约 1MP、8 步、CFG 1，Turbo 4~8 步即可，不要主动拉高步数、CFG 或选 1280。\n\n**不写负面提示词**：不要添加任何负面提示词。FLUX 没有负面提示词输入；QWEN 的负面提示词仅在 CFG > 1 时生效，默认 CFG=1，节点的「负面提示词」保持为空；不想要的内容改用正向描述，或直接不写。\n\n**角色多视角参考图**：不要用文生图直接生成角色多视角参考图，一次出多个视角容易崩坏且角色不一致。应先用文生图生成一张人物正面图，再用「FLUX 人物多视角」工作流做图生图，生成多视角人物参考图。\n\n**比例与尺寸**：均支持 16:9、9:16、1:1、4:3、3:4。FLUX 可选 720p / 1080p（720p 的 16:9 为 1280×720，1080p 的 16:9 为 1920×1080）；QWEN 可选 1024 / 1280，输出约等于所选像素面积，按比例分配宽高。",
   rules: [
     {
       type: "input",
@@ -56,7 +61,7 @@ export default {
     {
       type: "inputNumber",
       field: "guidance",
-      title: "FLUX 引导强度",
+      title: "FLUX 引导强度（QWEN 不使用）",
       value: 3.5,
       props: { min: 1, max: 10, step: 0.1 },
     },
@@ -79,6 +84,37 @@ export default {
         },
       ],
     },
+    {
+      id: "qwenImage21T2I",
+      label: "QWEN 2.1 Turbo 文生图 (中文·约 1MP·步数可调)",
+      type: "image",
+      mode: ["text"],
+      imageRatios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
+      imageSizes: ["1024", "1280"],
+      rules: [
+        {
+          type: "slider",
+          field: "steps",
+          title: "采样步数（默认 8；Turbo 4~8 步即可，调高更慢）",
+          value: 8,
+          props: { min: 4, max: 30, step: 1 },
+        },
+        {
+          type: "slider",
+          field: "cfg",
+          title: "CFG（默认 1；>1 时负面提示词才生效，耗时约翻倍）",
+          value: 1,
+          props: { min: 1, max: 4, step: 0.1 },
+        },
+        {
+          type: "input",
+          field: "negativePrompt",
+          title: "负面提示词（可选，仅 CFG > 1 时生效）",
+          value: "",
+          props: { type: "textarea", rows: 2 },
+        },
+      ],
+    },
   ],
   async generateImage(this: Context, request: ImageRequest): Promise<MediaAsset[]> {
     this.signal?.throwIfAborted();
@@ -87,7 +123,9 @@ export default {
     if (!baseUrl) throw new Error("请填写 ComfyUI 地址");
     if (!URL.canParse(baseUrl)) throw new Error("ComfyUI 地址格式无效");
     if (!request.prompt?.trim()) throw new Error("提示词不能为空");
-    if (request.model !== "fluxT2I") throw new Error("未知模型：" + request.model);
+    if (request.model !== "fluxT2I" && request.model !== "qwenImage21T2I") {
+      throw new Error("未知模型：" + request.model);
+    }
 
     // 文生图不支持参考图/蒙版
     if (request.images?.length || request.mask) {
@@ -97,34 +135,83 @@ export default {
       throw new Error("单次仅生成 1 张，请调整数量为 1");
     }
 
-    const size = resolveSize(request.ratio, request.size);
-    const steps = clampInt(request.other?.steps, 20, 4, 50);
-    const guidance = clampFloat(this.config.guidance, 3.5, 1, 10);
-
     const signal = AbortSignal.any([AbortSignal.timeout(10 * 60_000), ...(this.signal ? [this.signal] : [])]);
+    let workflow: Record<string, unknown>;
+    let outputNodeId: string;
 
-    const workflow = {
-      "1": { class_type: "PromptTranslatorZH", inputs: { text: request.prompt } },
-      "2": { class_type: "CheckpointLoaderSimple", inputs: { ckpt_name: "flux1-dev-fp8.safetensors" } },
-      "3": { class_type: "CLIPTextEncode", inputs: { text: ["1", 0], clip: ["2", 1] } },
-      "4": { class_type: "CLIPTextEncode", inputs: { text: "", clip: ["2", 1] } },
-      "5": { class_type: "FluxGuidance", inputs: { guidance, conditioning: ["3", 0] } },
-      "6": { class_type: "EmptySD3LatentImage", inputs: { width: size.width, height: size.height, batch_size: 1 } },
-      "7": { class_type: "KSampler", inputs: {
-        seed: Math.floor(Math.random() * 2 ** 31),
-        steps,
-        cfg: 1.0,
-        sampler_name: "euler",
-        scheduler: "simple",
-        denoise: 1.0,
-        model: ["2", 0],
-        positive: ["5", 0],
-        negative: ["4", 0],
-        latent_image: ["6", 0],
-      } },
-      "8": { class_type: "VAEDecode", inputs: { samples: ["7", 0], vae: ["2", 2] } },
-      "9": { class_type: "SaveImage", inputs: { filename_prefix: "toonflow_t2i", images: ["8", 0] } },
-    };
+    if (request.model === "fluxT2I") {
+      const size = resolveFluxSize(request.ratio, request.size);
+      const steps = clampInt(request.other?.steps, 20, 4, 50);
+      const guidance = clampFloat(this.config.guidance, 3.5, 1, 10);
+      outputNodeId = "9";
+      workflow = {
+        "1": { class_type: "PromptTranslatorZH", inputs: { text: request.prompt } },
+        "2": { class_type: "CheckpointLoaderSimple", inputs: { ckpt_name: "flux1-dev-fp8.safetensors" } },
+        "3": { class_type: "CLIPTextEncode", inputs: { text: ["1", 0], clip: ["2", 1] } },
+        "4": { class_type: "CLIPTextEncode", inputs: { text: "", clip: ["2", 1] } },
+        "5": { class_type: "FluxGuidance", inputs: { guidance, conditioning: ["3", 0] } },
+        "6": { class_type: "EmptySD3LatentImage", inputs: { width: size.width, height: size.height, batch_size: 1 } },
+        "7": { class_type: "KSampler", inputs: {
+          seed: Math.floor(Math.random() * 2 ** 31),
+          steps,
+          cfg: 1.0,
+          sampler_name: "euler",
+          scheduler: "simple",
+          denoise: 1.0,
+          model: ["2", 0],
+          positive: ["5", 0],
+          negative: ["4", 0],
+          latent_image: ["6", 0],
+        } },
+        "8": { class_type: "VAEDecode", inputs: { samples: ["7", 0], vae: ["2", 2] } },
+        "9": { class_type: "SaveImage", inputs: { filename_prefix: "toonflow_t2i", images: ["8", 0] } },
+      };
+    } else {
+      const cfg = clampFloat(request.other?.cfg, 1, 1, 4);
+      const steps = clampInt(request.other?.steps, 8, 4, 30);
+      const negative = cfg > 1 && typeof request.other?.negativePrompt === "string"
+        ? request.other.negativePrompt.trim()
+        : "";
+      const resolution = clampInt(request.size, 1024, 768, 1536);
+      const size = resolveQwenSize(request.ratio, resolution);
+      outputNodeId = "7";
+      workflow = {
+        "1": { class_type: "UNETLoader", inputs: {
+          unet_name: "qwen_image_2.1_turbo_int8_convrot.safetensors", weight_dtype: "default",
+        } },
+        "2": { class_type: "CLIPLoader", inputs: {
+          clip_name: "qwen3vl_8b_int8_convrot.safetensors", type: "qwen_image",
+        } },
+        "3": { class_type: "VAELoader", inputs: { vae_name: "qwen_image_2.1_vae_bf16.safetensors" } },
+        "8": { class_type: "EmptyImage", inputs: {
+          width: size.width, height: size.height, batch_size: 1, color: 8421504,
+        } },
+        "4": { class_type: "TextEncodeQwenImage21", inputs: {
+          clip: ["2", 0],
+          prompt: request.prompt.trim(),
+          negative_prompt: negative,
+          vae: ["3", 0],
+          resolution,
+          "images.image_1": ["8", 0],
+        } },
+        "5": { class_type: "KSampler", inputs: {
+          model: ["1", 0],
+          positive: ["4", 0],
+          negative: ["4", 1],
+          latent_image: ["4", 2],
+          seed: Math.floor(Math.random() * 2 ** 31),
+          steps,
+          cfg,
+          sampler_name: "euler",
+          scheduler: "simple",
+          denoise: 1.0,
+        } },
+        "6": { class_type: "VAEDecode", inputs: { samples: ["5", 0], vae: ["3", 0] } },
+        "7": { class_type: "SaveImage", inputs: {
+          filename_prefix: "toonflow_qwen21_t2i", images: ["6", 0],
+        } },
+      };
+    }
 
     // 提交
     const clientId = "toonflow_" + Math.random().toString(36).slice(2, 10);
@@ -148,9 +235,9 @@ export default {
     // 轮询
     const entry = await waitForCompletion(this, baseUrl, promptId, signal);
 
-    // 取回（SaveImage 输出在 outputs["9"].images）
+    // 取回（SaveImage 输出在对应节点的 outputs[nodeId].images）
     const outputs = (entry.outputs || {}) as Record<string, { images?: Array<Record<string, unknown>> }>;
-    const images = outputs["9"]?.images ?? Object.values(outputs).flatMap(o => o?.images ?? []);
+    const images = outputs[outputNodeId]?.images ?? Object.values(outputs).flatMap(o => o?.images ?? []);
     if (!images.length) throw new Error("ComfyUI 未返回图片");
 
     const assets: MediaAsset[] = [];
@@ -177,8 +264,8 @@ export default {
   },
 };
 
-/** 比例 + 尺寸 -> 宽高（8 的倍数，720p / 1080p 基准） */
-function resolveSize(ratio?: string, size?: string): { width: number; height: number } {
+/** FLUX 比例 + 尺寸 -> 宽高（8 的倍数，720p / 1080p 基准） */
+function resolveFluxSize(ratio?: string, size?: string): { width: number; height: number } {
   const base = (size || "720p").toLowerCase() === "1080p" ? 1080 : 720;
   const table: Record<string, { width: number; height: number }> = {
     "16:9": { width: round8(base * 16 / 9), height: round8(base) },
@@ -190,9 +277,25 @@ function resolveSize(ratio?: string, size?: string): { width: number; height: nu
   return table[ratio || "16:9"] || table["16:9"];
 }
 
+/** QWEN 比例 + 目标分辨率 -> 占位参考图宽高（16 的倍数） */
+function resolveQwenSize(ratio?: string, resolution = 1024): { width: number; height: number } {
+  const table: Record<string, { width: number; height: number }> = {
+    "16:9": { width: resolution, height: round16(resolution * 9 / 16) },
+    "9:16": { width: round16(resolution * 9 / 16), height: resolution },
+    "1:1": { width: resolution, height: resolution },
+    "4:3": { width: resolution, height: round16(resolution * 3 / 4) },
+    "3:4": { width: round16(resolution * 3 / 4), height: resolution },
+  };
+  return table[ratio || "1:1"] || table["1:1"];
+}
+
 /** 对齐到 8 的倍数（Flux / SD3 latent 下采样为 8） */
 function round8(v: number): number {
   return Math.max(8, Math.round(v / 8) * 8);
+}
+
+function round16(v: number): number {
+  return Math.max(16, Math.round(v / 16) * 16);
 }
 
 function clampInt(value: unknown, fallback: number, min: number, max: number): number {
@@ -229,7 +332,9 @@ async function waitForCompletion(
 
     const status = entry.status;
     if (status?.status_str === "error") {
-      throw Object.assign(new Error("ComfyUI 执行失败：" + extractExecError(status)), { code: "MEDIA_TASK_FAILED" });
+      throw Object.assign(new Error("ComfyUI 执行失败：" + extractExecError(status)), {
+        code: "MEDIA_TASK_FAILED",
+      });
     }
     if (status?.completed || status?.status_str === "success") return entry;
   }

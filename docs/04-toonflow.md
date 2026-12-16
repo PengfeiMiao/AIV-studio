@@ -22,8 +22,7 @@ pwsh .\scripts\install-toonflow.ps1 -ToonflowDir "D:\AI\toonflow-app"
 
 ```text
 <toonflow>/data/providers/
-├─ comfyuiFlux.ts          # FLUX 文生图
-├─ comfyuiQwenT2I.ts       # QWEN Image 2.1 Turbo 文生图
+├─ comfyuiFlux.ts          # 文生图 QWEN+FLUX
 ├─ comfyuiFluxI2I.ts       # 图生图 / 编辑 / 扩图 / 人物多视角
 ├─ comfyuiWan22.ts
 └─ comfyuiLtx23.ts
@@ -31,8 +30,10 @@ pwsh .\scripts\install-toonflow.ps1 -ToonflowDir "D:\AI\toonflow-app"
 
 职责：
 
-- `comfyuiFlux.ts`：FLUX.1 文生图（720p/1080p）。**不要用它直接生成角色多视角参考图**；先用文生图生成一张人物正面图，再用 `comfyuiFluxI2I.ts` 的「FLUX 人物多视角」工作流做图生图，生成多视角人物参考图。
-- `comfyuiQwenT2I.ts`：QWEN Image 2.1 Turbo 文生图（原生中文提示词，1024/1280 两档，8 步默认，支持 16:9 / 9:16 / 1:1 / 4:3 / 3:4；纯文生图，不支持参考图/蒙版）。
+- `comfyuiFlux.ts`：文生图 QWEN+FLUX，含两个模型：
+  - `fluxT2I`：FLUX.1 文生图（720p/1080p，默认 20 步）。
+  - `qwenImage21T2I`：QWEN Image 2.1 Turbo 文生图（原生中文提示词，1024/1280 两档，默认 8 步、CFG 1，支持 16:9 / 9:16 / 1:1 / 4:3 / 3:4；可选负面提示词仅 CFG > 1 时生效）。
+  - 均为纯文生图，不支持参考图/蒙版。**不要用文生图直接生成角色多视角参考图**；先用文生图生成一张人物正面图，再用 `comfyuiFluxI2I.ts` 的「FLUX 人物多视角」工作流做图生图，生成多视角人物参考图。
 - `comfyuiFluxI2I.ts`：图生图、Fill 扩图、Kontext、局部重绘、Flux2 换人、QWEN 编辑；提示词清洗；扩图暗边手动宽度；人物多视角（标准三视图/自定义单图）。
 - `comfyuiWan22.ts`：I2V、首尾帧、S2V；4 步；3/5 秒；首帧适配 auto/pad_edge/crop/stretch；LTX T2A 音频开关；提示词清洗。
 - `comfyuiLtx23.ts`：音画同出（首帧/首尾帧/参考表，参考表 1~8 图自动拼网格）、A2V、IC-LoRA、独立 T2A 音频模型；4~8 秒；提示词清洗。
@@ -74,7 +75,7 @@ bun run --filter '@toonflow/web' build
 在 Toonflow 供应商设置里填 ComfyUI 地址，并按实际文件名填：
 
 - Flux：`flux1-dev-fp8.safetensors`、`flux1-fill-dev-fp8.safetensors`、`flux1-dev-kontext_fp8_scaled.safetensors`、`flux-2-klein-4b.safetensors`；
-- QWEN 文生图：`qwen_image_2.1_turbo_int8_convrot.safetensors`、`qwen3vl_8b_int8_convrot.safetensors`、`qwen_image_2.1_vae_bf16.safetensors`；
+- QWEN 文生图（`comfyuiFlux.ts` 的 `qwenImage21T2I` 模型）：`qwen_image_2.1_turbo_int8_convrot.safetensors`、`qwen3vl_8b_int8_convrot.safetensors`、`qwen_image_2.1_vae_bf16.safetensors`；
 - Wan：high/low、`umt5_xxl...`、`wan_2.1_vae`、`Wan22_HIGH/LOW_lightx2v...`、S2V GGUF；
 - LTX：`ltx-2.3-22b-dev-Q3_K_M.gguf`、gemma、connectors、视频/音频 VAE、distilled LoRA、IC-LoRA。
 
@@ -82,7 +83,7 @@ bun run --filter '@toonflow/web' build
 
 ## 6. 验证
 
-1. Toonflow 里能看到 5 个 ComfyUI 供应商；
+1. Toonflow 里能看到 4 个 ComfyUI 供应商；
 2. 视频节点能选到 Wan/LTX 模型；
 3. 音频节点能选到 `LTX-2.3 音频生成 (T2A)`；
 4. 生成一条 LTX 5 秒，确认有音轨；

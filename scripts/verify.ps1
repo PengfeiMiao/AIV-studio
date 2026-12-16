@@ -35,7 +35,7 @@ foreach ($n in $nodes) {
 if ($sel.system.toonflow) {
   $tf = $sel.paths.toonflow
   Check "Toonflow 目录" (Test-Path $tf) $tf
-  foreach ($f in "comfyuiFlux.ts", "comfyuiQwenT2I.ts", "comfyuiFluxI2I.ts", "comfyuiWan22.ts", "comfyuiLtx23.ts") {
+  foreach ($f in "comfyuiFlux.ts", "comfyuiFluxI2I.ts", "comfyuiWan22.ts", "comfyuiLtx23.ts") {
     Check "provider $f" (Test-Path (Join-Path $tf "data\providers\$f"))
   }
 }
