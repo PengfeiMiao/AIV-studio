@@ -161,10 +161,13 @@ async function uploadFile(
 }
 
 
+/** 参考表模式模型开头会残留约 1~1.5 秒参考表过渡画面，多生成并裁掉的帧数 */
+const SHEET_PREROLL_FRAMES = 40;
+
 export default {
   id: "comfyuiLtx23",
   label: "ComfyUI 音画同出 (LTX-2.3)",
-  version: "1.3.0",
+  version: "1.3.1",
   readme: `# ComfyUI 音画同出（LTX-2.3）
 
 连接本机或局域网 ComfyUI 0.45+，使用 LTX-2.3 原生音画同出（Joint AV）生成带人声与口型的视频。音频与视频在同一个噪声潜变量里同步去噪，动作幅度大时口型仍然对齐。
@@ -189,9 +192,9 @@ export default {
 - 生成模式四选一，不再有额外的「使用参考表」开关：
   - **首帧**：1 张图，作为第 0 帧，强度 0.7。
   - **首尾帧**：2 张图，第 1 张首帧（强度 0.7）、第 2 张尾帧（强度 0.85），中间由模型补。适合「从 A 姿势变到 B 姿势」的镜头。
-  - **参考表**：1~8 张参考图；1 张直接作为参考表，多张自动按网格拼成一张参考表。输出会自动裁掉参考表占用的开头 9 帧，不设首帧；适合固定角色、服装、场景参考。
+  - **参考表**：1~8 张参考图；1 张直接作为参考表，多张自动按网格拼成一张参考表。内部会多生成 40 帧并裁掉模型开头的参考表过渡画面，成片时长与所选时长一致，不设首帧；适合固定角色、服装、场景参考（多人同框建议 2 人以内）。
 - 分辨率：832×480 / 1024×576（默认）/ 1280×720。
-- 时长：4 / 5 / 6 / 8 秒。8 秒 = 193 帧，显存和耗时大约是 5 秒的 1.6 倍；16GB 显卡建议用 1024×576，或先跑 5 秒确认动作再上 8 秒。参考表模式开头 9 帧是参考表 guide，最后会裁掉，所以实际成片比所选时长少约 0.375 秒。
+- 时长：4 / 5 / 6 / 8 秒。8 秒 = 193 帧，显存和耗时大约是 5 秒的 1.6 倍；16GB 显卡建议用 1024×576，或先跑 5 秒确认动作再上 8 秒。参考表模式内部会额外生成 40 帧并裁掉开头的参考表过渡画面，成片时长与所选时长一致。
 - 台词：模型自己生成人声，台词要用角色实际说的语言写（中文角色写中文）。
 - 首帧强度：只在首帧 / 首尾帧模式生效；需要大幅动作时降到 0.5~0.6。
 - **多帧锁定**：2~8 张图按时间顺序锁定在整段视频里，第 1 张是首帧（0 帧）、最后 1 张是尾帧（末帧），中间关键帧按数量自动均分到时间轴；首帧 0.7、中间 0.8、尾帧 0.85 强度。它和多参考图不同：参考表是拼成一张身份参考图，多帧锁定是真正的逐帧时间约束。2 张时效果等同首尾帧，3 张以上可以钉住中间姿势、转身或动作节点。参考图适配默认“自动裁剪填满”，输入图比例与输出画幅不一致时不会出现左右黑边；需要保留整张图时再选“等比缩放 + 补边”。
@@ -533,7 +536,7 @@ export default {
           // 需要保留整张图时，用户仍可在「参考图适配」里显式选择“等比缩放 + 补边”。
           fitMode === "auto" ? "crop" : fitMode,
         )
-        : isSheet ? buildJointAVSheetWorkflow(width, height, length)
+        : isSheet ? buildJointAVSheetWorkflow(width, height, length + SHEET_PREROLL_FRAMES)
         : isA2V ? buildA2VWorkflow()
         : buildJointAVWorkflow(),
     )) as Record<string, any>;
@@ -1218,6 +1221,8 @@ function buildJointAVSheetWorkflow(width = 1024, height = 576, totalFrames = 121
     } },
 
     // ---- 参考表 ----
+    // 单张参考表作为 guide 注入；模型开头约 1~1.5 秒会残留参考表过渡画面，
+    // 因此上游按 raw 帧数生成，解码后再裁掉 SHEET_PREROLL_FRAMES 帧。
     "1002": { class_type: "LoadImage", inputs: { image: "placeholder_refsheet.png" } },
     "1004": { class_type: "LTXAddVideoICLoRAGuide", inputs: {
       positive: ["15", 0],
@@ -1272,10 +1277,12 @@ function buildJointAVSheetWorkflow(width = 1024, height = 576, totalFrames = 121
       samples: ["21", 1], audio_vae: ["8", 0],
     } },
     "5070": { class_type: "ImageFromBatch", inputs: {
-      image: ["22", 0], batch_index: 9, length: Math.max(1, totalFrames - 9),
+      image: ["22", 0], batch_index: SHEET_PREROLL_FRAMES, length: Math.max(1, totalFrames - SHEET_PREROLL_FRAMES),
     } },
     "5071": { class_type: "TrimAudioDuration", inputs: {
-      audio: ["23", 0], start_index: 9 / 24, duration: Math.max(1, totalFrames - 9) / 24,
+      audio: ["23", 0],
+      start_index: SHEET_PREROLL_FRAMES / 24,
+      duration: Math.max(1, totalFrames - SHEET_PREROLL_FRAMES) / 24,
     } },
     "24": { class_type: "VHS_VideoCombine", inputs: {
       images: ["5070", 0],
