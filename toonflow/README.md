@@ -8,14 +8,15 @@
 <toonflow>/data/providers/
 ```
 
-四个文件：
+五个文件：
 
 - `comfyuiFlux.ts`（FLUX 文生图；角色多视角参考图先用它出正面图，再用 `comfyuiFluxI2I.ts` 的「FLUX 人物多视角」图生图）
+- `comfyuiQwenT2I.ts`（QWEN Image 2.1 Turbo 文生图；中文提示词，支持 16:9 / 9:16 等比例）
 - `comfyuiFluxI2I.ts`
 - `comfyuiWan22.ts`
 - `comfyuiLtx23.ts`
 
-只改这四个文件时，Toonflow 刷新供应商即可生效，不需要重打包。
+只改这五个文件时，Toonflow 刷新供应商即可生效，不需要重打包。
 
 ## host-overrides/
 
@@ -45,7 +46,7 @@ bun run --filter '@toonflow/web' build
 
 ## 验证
 
-1. 刷新供应商，能看到 4 个 ComfyUI 供应商；
+1. 刷新供应商，能看到 5 个 ComfyUI 供应商；
 2. 视频节点模式显示「首帧 / 首尾帧 / 参考表」；
 3. 音频节点能选「LTX-2.3 音频生成 (T2A)」；
 4. LTX 5 秒视频有音轨；Wan 默认无音轨。

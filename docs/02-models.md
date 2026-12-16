@@ -35,6 +35,9 @@ python .\scripts\fetch-models.py --comfy "D:\AI\ComfyUI" --selection .\setup-sel
 | `qwen_2.5_vl_7b_fp8_scaled.safetensors` | text_encoders | 8.9GB | QWEN 文本编码器 |
 | `qwen_image_vae.safetensors` | vae | 242MB | QWEN VAE |
 | `Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors` | loras | 810MB | QWEN 4 步加速 |
+| `qwen_image_2.1_turbo_int8_convrot.safetensors` | diffusion_models | 6.8GB | QWEN 2.1 Turbo 文生图主模型 |
+| `qwen3vl_8b_int8_convrot.safetensors` | text_encoders | 8.7GB | QWEN 2.1 文生图文本编码器 |
+| `qwen_image_2.1_vae_bf16.safetensors` | vae | 630MB | QWEN 2.1 VAE |
 | `flux-2-klein-4b.safetensors` | diffusion_models | 7.4GB | Flux2 换人 |
 | `qwen_3_4b_fp4_flux2.safetensors` | text_encoders | 3.7GB | Flux2 文本编码器 |
 | `flux2-vae.safetensors` | vae | 321MB | Flux2 VAE |

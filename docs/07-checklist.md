@@ -37,7 +37,7 @@
 ## E. Toonflow（如选）
 
 - [ ] `bun install` 成功
-- [ ] 4 个 provider 在 `data/providers/`
+- [ ] 5 个 provider 在 `data/providers/`
 - [ ] 宿主改动已合并/覆盖并备份
 - [ ] `bun run build:nodes` + web 构建成功
 - [ ] 服务 3000 可访问
