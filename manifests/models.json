@@ -369,6 +369,38 @@
       ]
     },
     {
+      "id": "ltx-distilled-1.1-q3",
+      "file": "ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf",
+      "dest": "models/unet/ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf",
+      "mb": 10137,
+      "required": false,
+      "role": "LTX-2.3 22B distilled-1.1 主模型（Q3_K_M，16GB 显存跑 MSR v2）",
+      "source": {
+        "type": "hf",
+        "repo": "unsloth/LTX-2.3-GGUF",
+        "file": "distilled-1.1/ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
+      "id": "ltx-msr-v2",
+      "file": "LTX-2.3-Licon-MSR-V2.safetensors",
+      "dest": "models/loras/LTX-2.3/LTX-2.3-Licon-MSR-V2.safetensors",
+      "mb": 624,
+      "required": false,
+      "role": "LTX-2.3 MSR v2 多主体参考 LoRA（场景 + 1~4 人物）",
+      "source": {
+        "type": "hf",
+        "repo": "LiconStudio/LTX-2.3-Multiple-Subject-Reference",
+        "file": "LTX-2.3-Licon-MSR-V2.safetensors"
+      },
+      "capabilities": [
+        "image2video"
+      ]
+    },
+    {
       "id": "qwen-edit-gguf",
       "file": "qwen-image-edit-2511-Q4_K_M.gguf",
       "dest": "models/diffusion_models/qwen-image-edit-2511-Q4_K_M.gguf",

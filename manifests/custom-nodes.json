@@ -103,8 +103,8 @@
       "name": "comfy-mtb",
       "repo": "https://github.com/melMass/comfy_mtb.git",
       "commit": "",
-      "required": false,
-      "why": "零散工具节点"
+      "required": true,
+      "why": "零散工具节点；LTX MSR 脸部增强裁切用 Bbox/Crop 节点"
     },
     {
       "name": "ComfyUI_Nvidia_VFX_Nodes",
@@ -134,8 +134,15 @@
     {
       "name": "comfyui-face-box-mask",
       "local": "custom_nodes/comfyui-face-box-mask",
-      "required": false,
-      "why": "Flux2 人物替换：YOLO 人脸框 + SAM 分割"
+      "required": true,
+      "why": "YOLO 人脸框 + SAM 分割；Flux2 人物替换与 LTX MSR 脸部增强自动裁脸"
+    },
+    {
+      "name": "ComfyUI-Licon-MSR",
+      "repo": "https://github.com/liconstudio/ComfyUI-Licon-MSR.git",
+      "commit": "94a52bf",
+      "required": true,
+      "why": "LiconMSR 节点：LTX-2.3 MSR v2 多主体参考"
     },
     {
       "name": "comfyui-zh-prompt-translator",

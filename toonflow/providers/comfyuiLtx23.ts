@@ -164,10 +164,18 @@ async function uploadFile(
 /** 参考表模式模型开头会残留约 1~1.5 秒参考表过渡画面，多生成并裁掉的帧数 */
 const SHEET_PREROLL_FRAMES = 40;
 
+const MSR_MODEL_FILE = "ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf";
+const MSR_LORA_FILE = "LTX-2.3\\LTX-2.3-Licon-MSR-V2.safetensors";
+const MSR_ACCEL_LORA_FILE = "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors";
+const MSR_SIGMAS_8 = "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0";
+const MSR_SIGMAS_4 = "1.0, 0.909375, 0.725, 0.421875, 0.0";
+const MSR_NEGATIVE = "subtitles, watermark, worst quality, blurry, jittery, distorted, inconsistent appearance";
+const MSR_FACE_ENHANCE_PROMPT = "参考图说明：以下每张人物参考图左侧为人物全身造型，右侧为同一个人物的脸部特写；生成时请结合全身造型与脸部特写保持人物身份、脸型、发型和服装一致。";
+
 export default {
   id: "comfyuiLtx23",
   label: "ComfyUI 音画同出 (LTX-2.3)",
-  version: "1.3.1",
+  version: "1.4.0",
   readme: `# ComfyUI 音画同出（LTX-2.3）
 
 连接本机或局域网 ComfyUI 0.45+，使用 LTX-2.3 原生音画同出（Joint AV）生成带人声与口型的视频。音频与视频在同一个噪声潜变量里同步去噪，动作幅度大时口型仍然对齐。
@@ -233,6 +241,16 @@ export default {
 - 30 秒属于长音频：本机 16GB 显存可以跑，但冷启动慢、显存余量小；建议先跑 8 秒确认，再上 30 秒，生成期间不要同时开其他大模型任务。
 - 正面提示词只写要出现的声音，不要写“没有人声、不要配乐”这类否定句——供应商会清洗，而且否定词对模型无效；需要排除的内容放到负面提示词（CFG > 1 时生效）。
 - 速度：冷启动约 70~100 秒（加载 22B + 音频 VAE），热态约 7 秒。
+
+### 5. LTX-2.3 MSR 多主体参考（场景 + 人物全身图 · Q3_K_M · 4/8 步 · 576P/720P）
+
+- 输入：使用「参考表」模式连接 2~5 张**独立图片**：**第 1 张 = 场景/背景图，第 2~5 张 = 人物全身图（1~4 个主体）**。不需要拼图，直接按顺序连接图片节点；提示词里用「图1 / 图2 / 图3 / 背景」分别描述。
+- 依赖：ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf、MSR V2 LoRA「LTX-2.3/LTX-2.3-Licon-MSR-V2.safetensors」、ComfyUI-Licon-MSR 插件；4 步加速还会加载「ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors」。
+- 采样步数：默认 **8 步**（质量优先）；可选 **4 步加速**（自动叠加蒸馏加速 LoRA，约快 33%~40%，但脸部/纹理更软，适合预览）。
+- 分辨率：默认 **576P（1024×576）**；可选 **720P（1280×720 请求，实际输出约 1280×704）**。
+- 时长：4 / 5 / 6 / 8 秒；当前输出为无音轨视频。
+- **人物脸部增强**：默认关闭；开启后工作流会自动从每张人物全身图检测人脸、裁出脸部/头肩特写，并把「左侧全身 + 右侧脸部特写」并排成一张主体参考图再送入 LiconMSR；同时自动在正面提示词前追加说明，告诉模型左侧是全身、右侧是脸部特写。该开关依赖本机的 FaceBoxMask 节点、face_yolov8m.pt、sam_vit_b_01ec64.pth、comfy-mtb 与 KJNodes；检测不到人脸时会报错，可关闭开关或更换清晰全身图。
+- 提示词：默认中文；写清图1/图2/... 的服装、发型、道具和作用；建议中景/近景构图，3 人以上同框时避免过远全身景，否则最终画面中的脸部像素仍不足。
 `,
   rules: [
     {
@@ -291,6 +309,32 @@ export default {
             { label: "拉伸填满", value: "stretch" },
             { label: "裁剪填满（旧行为）", value: "crop" },
           ],
+        },
+      ],
+    },
+    {
+      id: "ltx23MSR",
+      label: "LTX-2.3 MSR 场景+多人物 (Q3_K_M·4/8步·576P/720P)",
+      type: "video",
+      mode: ["referenceSheet"],
+      audio: false,
+      durationResolutionMap: [{ duration: [4, 5, 6, 8], resolution: ["576P", "720P"] }],
+      rules: [
+        {
+          type: "select",
+          field: "steps",
+          title: "采样步数（默认 8 步；4 步更快但脸部细节会变软）",
+          value: "8",
+          options: [
+            { label: "8 步（默认·质量优先）", value: "8" },
+            { label: "4 步加速（更快·细节较软）", value: "4" },
+          ],
+        },
+        {
+          type: "switch",
+          field: "faceEnhance",
+          title: "人物脸部增强（自动从全身图裁出脸部特写并与全身图并排输入）",
+          value: false,
         },
       ],
     },
@@ -393,15 +437,24 @@ export default {
     if (!baseUrl) throw new Error("请填写 ComfyUI 地址");
     if (!URL.canParse(baseUrl)) throw new Error("ComfyUI 地址格式无效");
     if (!request.prompt?.trim()) throw new Error("提示词不能为空");
-    const prompt = sanitizePositivePrompt(request.prompt);
+    let prompt = sanitizePositivePrompt(request.prompt);
     if (request.model !== "ltx23JointAV" && request.model !== "ltx23A2V"
-      && request.model !== "ltx23ICLoRA") {
+      && request.model !== "ltx23ICLoRA" && request.model !== "ltx23MSR") {
       throw new Error("未知模型：" + request.model);
     }
 
     const isA2V = request.model === "ltx23A2V";
     const isICLoRA = request.model === "ltx23ICLoRA";
     const isJointAV = request.model === "ltx23JointAV";
+    const isMSR = request.model === "ltx23MSR";
+    const msrSteps: 4 | 8 = Number(request.other?.steps) === 4 ? 4 : 8;
+    const msrFaceEnhance = isMSR && (
+      request.other?.faceEnhance === true
+      || request.other?.faceEnhance === "true"
+      || request.other?.faceEnhance === 1
+      || request.other?.faceEnhance === "1"
+    );
+    if (isMSR && msrFaceEnhance) prompt = `${MSR_FACE_ENHANCE_PROMPT}\n${prompt}`;
     // 生成模式：singleImage=首帧、startEndRequired=首尾帧、referenceSheet=参考表（1~8 张参考图）、
     // multiFrame=多帧锁定（2~8 张图按时间轴锁定，不是参考表）
     const isSheet = isJointAV && (request.mode === "referenceSheet" || request.other?.useReferenceSheet === true);
@@ -412,6 +465,7 @@ export default {
     const sheetImages: MediaInput[] = isSheet
       ? (request.images?.length ? request.images : [request.firstFrame, request.lastFrame].filter(Boolean) as MediaInput[])
       : [];
+    const msrImages: MediaInput[] = isMSR ? (request.images ?? []) : [];
     const identitySource = String(request.other?.identitySource ?? "composite");
     const cfg = clampCfg(request.other?.cfg);
     // CFG=1 时采样跳过无条件分支，负面提示词按空处理，避免“写了却没生效”的误解
@@ -424,10 +478,25 @@ export default {
     const icloraSheet = icloraImages[0];
     const icloraFirst = icloraImages[1] ?? request.firstFrame;
 
-    const refImage = isICLoRA || isSheet || isMultiFrame ? undefined : request.firstFrame ?? request.images?.[0];
-    if (!isICLoRA && !isSheet && !isMultiFrame && !refImage) throw new Error("LTX-2.3 需要提供一张起始图（首帧）");
+    const refImage = isICLoRA || isSheet || isMultiFrame || isMSR ? undefined : request.firstFrame ?? request.images?.[0];
+    if (!isICLoRA && !isSheet && !isMultiFrame && !isMSR && !refImage) throw new Error("LTX-2.3 需要提供一张起始图（首帧）");
 
-    if (isICLoRA) {
+    if (isMSR) {
+      if (request.mode !== "referenceSheet") {
+        throw new Error("MSR 模型只支持参考表模式：第 1 张为场景/背景图，第 2~5 张为人物全身图");
+      }
+      if (msrImages.length < 2 || msrImages.length > 5) {
+        throw new Error("MSR 模型需要 2~5 张参考图：第 1 张场景图 + 1~4 张人物全身图");
+      }
+      if (request.videos?.length) throw new Error("MSR 模型只接收图片，不接收参考视频");
+      if (request.audios?.length) throw new Error("MSR 模型当前不接收外部音频，输出为无音轨视频");
+      if (request.duration !== undefined && (request.duration < 4 || request.duration > 8)) {
+        throw new Error("MSR 模型支持 4~8 秒");
+      }
+      if (request.resolution && !["576P", "576p", "1024x576", "720P", "720p", "1280x720"].includes(String(request.resolution))) {
+        throw new Error("MSR 模型支持 576P / 720P");
+      }
+    } else if (isICLoRA) {
       if (identitySource !== "composite" && identitySource !== "sheet") {
         throw new Error("IC-LoRA 身份来源无效，请选择“参考表 + 首帧”或“只参考表”");
       }
@@ -484,8 +553,13 @@ export default {
     let firstFrameName: string | undefined;
     const sheetNames: string[] = [];
     const multiFrameNames: string[] = [];
+    const msrNames: string[] = [];
 
-    if (isMultiFrame) {
+    if (isMSR) {
+      for (let i = 0; i < msrImages.length; i++) {
+        msrNames.push(await uploadImage(msrImages[i]!, i === 0 ? "msr_bg" : `msr_sub${i}`));
+      }
+    } else if (isMultiFrame) {
       for (let i = 0; i < multiFrameImages.length; i++) {
         multiFrameNames.push(await uploadImage(multiFrameImages[i]!, `key${i}`));
       }
@@ -517,15 +591,16 @@ export default {
 
     // 参考图适配：默认按图片比例重算输出尺寸，避免画幅不一致时把画面裁掉
     const fitMode = String(request.other?.fitMode ?? "auto");
-    // 参考表是拼图、多帧锁定是时间轴关键帧，输出画幅都沿用所选分辨率
-    const fitSource = isSheet || isMultiFrame ? undefined : refImage;
+    // 参考表是拼图、多帧锁定是时间轴关键帧、MSR 是独立主体参考，输出画幅都沿用所选分辨率
+    const fitSource = isSheet || isMultiFrame || isMSR ? undefined : refImage;
     if (!isICLoRA && fitMode === "auto" && fitSource && fitSource.type !== "url") {
       const dims = imageDimensions(toBytes(fitSource).bytes);
       if (dims) ({ width, height } = matchImageAspect(dims, target.width, target.height));
     }
 
     const workflow = JSON.parse(JSON.stringify(
-      isICLoRA ? buildICLoRAWorkflow()
+      isMSR ? buildMSRWorkflow(width, height, length, msrNames[0]!, msrNames.slice(1), msrSteps, msrFaceEnhance)
+        : isICLoRA ? buildICLoRAWorkflow()
         : isMultiFrame ? buildMultiFrameWorkflow(
           multiFrameNames,
           buildKeyframeIndices(multiFrameNames.length, length),
@@ -544,7 +619,13 @@ export default {
     // 3) 注入参数
     const seed = Math.floor(Math.random() * 2 ** 31);
 
-    if (isICLoRA) {
+    if (isMSR) {
+      workflow["2"].inputs.text = prompt;
+      workflow["3"].inputs.text = MSR_NEGATIVE;
+      workflow["15"].inputs.frame_rate = fps;
+      workflow["16"].inputs.noise_seed = seed;
+      workflow["24"].inputs.frame_rate = fps;
+    } else if (isICLoRA) {
       const small = request.resolution === "704x384";
       const icWidth = small ? 704 : 768;
       const icHeight = small ? 384 : 448;
@@ -995,6 +1076,167 @@ function buildSheetImageNode(workflow: Record<string, any>, names: string[]): Re
 }
 
 /** 分辨率 + 时长 -> 宽高帧数（LTX-2.3 需要 32 的倍数，帧数 8n+1） */
+/** LTX-2.3 MSR v2 多主体参考：background + 1~4 个主体，上半身/全身图均可 */
+function buildMSRWorkflow(
+  width: number,
+  height: number,
+  totalFrames: number,
+  backgroundName: string,
+  subjectNames: string[],
+  steps: 4 | 8,
+  faceEnhance: boolean,
+): Record<string, any> {
+  const workflow: Record<string, any> = {
+    "1": { class_type: "DualCLIPLoader", inputs: {
+      clip_name1: "gemma_3_12B_it_fp4_mixed.safetensors",
+      clip_name2: "ltx-2.3-22b-dev_embeddings_connectors.safetensors",
+      type: "ltxv",
+    } },
+    "2": { class_type: "CLIPTextEncode", inputs: { text: "", clip: ["1", 0] } },
+    "3": { class_type: "CLIPTextEncode", inputs: { text: "", clip: ["1", 0] } },
+    "4": { class_type: "UnetLoaderGGUF", inputs: { unet_name: MSR_MODEL_FILE } },
+    "7": { class_type: "VAELoader", inputs: { vae_name: "ltx-2-3-22b-VAE.safetensors" } },
+    "8": { class_type: "LTXVAudioVAELoader", inputs: { ckpt_name: "ltx-2-3-22b-audio_vae.safetensors" } },
+    "11": { class_type: "EmptyLTXVLatentVideo", inputs: { width, height, length: totalFrames, batch_size: 1 } },
+    "13": { class_type: "LTXVEmptyLatentAudio", inputs: {
+      frames_number: totalFrames, frame_rate: 24, batch_size: 1, audio_vae: ["8", 0],
+    } },
+    "15": { class_type: "LTXVConditioning", inputs: { positive: ["2", 0], negative: ["3", 0], frame_rate: 24 } },
+    "1004": { class_type: "LTXAddVideoICLoRAGuide", inputs: {
+      positive: ["15", 0],
+      negative: ["15", 1],
+      vae: ["7", 0],
+      latent: ["11", 0],
+      image: ["190", 0],
+      frame_idx: 0,
+      strength: 1.0,
+      latent_downscale_factor: ["1001", 1],
+      crop: "center",
+      use_tiled_encode: false,
+      tile_size: 256,
+      tile_overlap: 64,
+    } },
+    "14": { class_type: "LTXVConcatAVLatent", inputs: { video_latent: ["1004", 2], audio_latent: ["13", 0] } },
+    "40": { class_type: "LTX2_NAG", inputs: {
+      model: ["1001", 0],
+      nag_scale: 11,
+      nag_alpha: 0.25,
+      nag_tau: 2.5,
+      nag_cond_video: ["1004", 1],
+      nag_cond_audio: ["1004", 1],
+      inplace: true,
+    } },
+    "19": { class_type: "CFGGuider", inputs: {
+      model: ["40", 0], positive: ["1004", 0], negative: ["1004", 1], cfg: 1.0,
+    } },
+    "16": { class_type: "RandomNoise", inputs: { noise_seed: 42 } },
+    "17": { class_type: "KSamplerSelect", inputs: { sampler_name: "euler_ancestral_cfg_pp" } },
+    "18": { class_type: "ManualSigmas", inputs: { sigmas: steps === 4 ? MSR_SIGMAS_4 : MSR_SIGMAS_8 } },
+    "20": { class_type: "SamplerCustomAdvanced", inputs: {
+      noise: ["16", 0],
+      guider: ["19", 0],
+      sampler: ["17", 0],
+      sigmas: ["18", 0],
+      latent_image: ["14", 0],
+    } },
+    "21": { class_type: "LTXVSeparateAVLatent", inputs: { av_latent: ["20", 0] } },
+    "5013": { class_type: "LTXVCropGuides", inputs: {
+      positive: ["1004", 0], negative: ["1004", 1], latent: ["21", 0],
+    } },
+    "22": { class_type: "VAEDecode", inputs: { samples: ["5013", 2], vae: ["7", 0] } },
+    "24": { class_type: "VHS_VideoCombine", inputs: {
+      images: ["22", 0],
+      frame_rate: 24,
+      loop_count: 0,
+      filename_prefix: "toonflow_ltx23_msr",
+      format: "video/h264-mp4",
+      pix_fmt: "yuv420p",
+      crf: 17,
+      save_metadata: true,
+      pingpong: false,
+      save_output: true,
+    } },
+    "1001": { class_type: "LTXICLoRALoaderModelOnly", inputs: {
+      model: [steps === 4 ? "6" : "4", 0],
+      lora_name: MSR_LORA_FILE,
+      strength_model: 1.0,
+    } },
+    "201": { class_type: "LoadImage", inputs: { image: backgroundName } },
+  };
+
+  // 4 步加速档叠加蒸馏加速 LoRA（视频/音频两段权重分开加载）
+  if (steps === 4) {
+    workflow["5"] = { class_type: "LTX2LoraLoaderAdvanced", inputs: {
+      model: ["4", 0],
+      lora_name: MSR_ACCEL_LORA_FILE,
+      strength_model: 0.75,
+      video: 1.0, video_to_audio: 0.0, audio: 0.0, audio_to_video: 0.0, other: 1.0,
+    } };
+    workflow["6"] = { class_type: "LTX2LoraLoaderAdvanced", inputs: {
+      model: ["5", 0],
+      lora_name: MSR_ACCEL_LORA_FILE,
+      strength_model: 1.0,
+      video: 0.0, video_to_audio: 1.0, audio: 1.0, audio_to_video: 1.0, other: 1.0,
+    } };
+  }
+
+  const liconInputs: Record<string, any> = {
+    width,
+    height,
+    frame_count: "65",
+    background: ["201", 0],
+  };
+  for (let i = 0; i < subjectNames.length; i++) {
+    const base = 300 + i * 20;
+    const loadId = String(base);
+    workflow[loadId] = { class_type: "LoadImage", inputs: { image: subjectNames[i] } };
+    if (!faceEnhance) {
+      liconInputs[String(i + 1)] = [loadId, 0];
+      continue;
+    }
+    // 自动检测人脸 → 裁出脸部/头肩特写 → 与全身图左右并排成一张主体参考图
+    const maskId = String(base + 1);
+    const bboxId = String(base + 2);
+    const forceId = String(base + 3);
+    const cropId = String(base + 4);
+    const fullResizeId = String(base + 5);
+    const faceResizeId = String(base + 6);
+    const concatId = String(base + 7);
+    workflow[maskId] = { class_type: "FaceBoxMask", inputs: {
+      image: [loadId, 0],
+      face_index: 1,
+      expand: 12,
+      bbox_model: "bbox/face_yolov8m.pt",
+      sam_model: "sam_vit_b_01ec64.pth",
+    } };
+    workflow[bboxId] = { class_type: "Bbox From Mask (mtb)", inputs: { mask: [maskId, 0], invert: false } };
+    workflow[forceId] = { class_type: "BBox Force Dimensions (mtb)", inputs: {
+      bbox: [bboxId, 0],
+      width: 512,
+      height: 512,
+      constrain_to_image: true,
+      image: [loadId, 0],
+    } };
+    workflow[cropId] = { class_type: "Crop (mtb)", inputs: { image: [loadId, 0], bbox: [forceId, 0] } };
+    workflow[fullResizeId] = { class_type: "ResizeImagesByLongerEdge", inputs: {
+      images: [loadId, 0], longer_edge: 960,
+    } };
+    workflow[faceResizeId] = { class_type: "ResizeImagesByLongerEdge", inputs: {
+      images: [cropId, 0], longer_edge: 960,
+    } };
+    workflow[concatId] = { class_type: "ImageConcatMulti", inputs: {
+      inputcount: 2,
+      image_1: [fullResizeId, 0],
+      image_2: [faceResizeId, 0],
+      direction: "right",
+      match_image_size: false,
+    } };
+    liconInputs[String(i + 1)] = [concatId, 0];
+  }
+  workflow["190"] = { class_type: "LiconMSR", inputs: liconInputs };
+  return workflow;
+}
+
 function resolutionToVideoSize(resolution?: string,
   duration?: number,
 ): { width: number; height: number; length: number } {
@@ -1002,12 +1244,13 @@ function resolutionToVideoSize(resolution?: string,
   const explicit = resolution ? /^(\d+)x(\d+)$/i.exec(resolution.trim()) : null;
   const map: Record<string, { width: number; height: number }> = {
     "480p": { width: 832, height: 480 },
+    "576p": { width: 1024, height: 576 },
     "720p": { width: 1280, height: 720 },
     "1080p": { width: 1536, height: 864 },
   };
   const size = explicit
     ? { width: Number(explicit[1]), height: Number(explicit[2]) }
-    : map[resolution || ""] || { width: 1024, height: 576 };
+    : map[(resolution || "").trim().toLowerCase()] || { width: 1024, height: 576 };
 
   // 121 帧 @24fps ≈ 5 秒，是实测最稳的配置；按需缩到 97 / 81
   const sec = Number.isFinite(duration) && duration! > 0 ? duration! : 5;

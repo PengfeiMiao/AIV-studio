@@ -58,6 +58,12 @@
 - 提示词清洗。
 - IC-LoRA 去掉无效字符串 `multiReference`。
 - 参考表模式开头裁剪修复（`1.3.1`）：内部多生成 40 帧，再裁掉模型开头的参考表过渡画面，成片时长与所选时长一致；实测「场景 + 2 人物」正常，3 人物可能丢角色，建议 2 人以内或改用 MSR v2。
+- 新增模型 `ltx23MSR`（provider `1.4.0`）：`LTX-2.3 MSR 场景+多人物 (Q3_K_M·4/8步·576P/720P)`：
+  - 输入为「参考表」模式下的 2~5 张独立图片：第 1 张场景/背景图，第 2~5 张人物全身图（1~4 个主体），不拼图。
+  - 固定 Q3_K_M 模型 `ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf` + MSR V2 LoRA `LTX-2.3/LTX-2.3-Licon-MSR-V2.safetensors` + `ComfyUI-Licon-MSR`。
+  - 默认 8 步；可选 4 步加速（叠加 `ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors` 与 4 步 sigma，速度约快 33%~40%，但脸部/纹理更软）。
+  - 默认 576P（1024×576）；可选 720P（请求 1280×720，实际输出约 1280×704）；时长 4/5/6/8 秒，输出无音轨。
+  - 新增 `faceEnhance` 开关：开启后工作流自动用 `FaceBoxMask` + `Bbox From Mask (mtb)` + `BBox Force Dimensions (mtb)` + `Crop (mtb)` 从每张人物全身图裁出 512×512 脸部/头肩区域，再用 `ResizeImagesByLongerEdge` + `ImageConcatMulti` 拼成「左全身 + 右脸部特写」主体参考图送入 `LiconMSR`；同时自动在正面提示词前追加布局说明，要求结合全身造型与脸部特写保持身份/脸型/发型/服装一致。
 
 ## 7. 构建
 
