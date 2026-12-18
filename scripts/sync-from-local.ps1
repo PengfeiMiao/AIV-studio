@@ -65,7 +65,7 @@ $wfDst = Join-Path $RepoRoot "workflows\comfyui"
 if (Test-Path $wfSrc) {
   New-Item -ItemType Directory -Force -Path $wfDst | Out-Null
   Get-ChildItem $wfSrc -File -Filter "*.json" |
-    Where-Object { $_.Name -notin @(".index.json", "Z-Unsaved Workflow.json") } |
+    Where-Object { $_.Name -notin @(".index.json", "Z-Unsaved Workflow.json") -and $_.Name -notmatch "归档" } |
     ForEach-Object { SyncFile $_.FullName (Join-Path $wfDst $_.Name) "workflows/$($_.Name)" }
 }
 
