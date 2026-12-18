@@ -36,7 +36,7 @@ pwsh .\scripts\install-toonflow.ps1 -ToonflowDir "D:\AI\toonflow-app"
   - 均为纯文生图，不支持参考图/蒙版。**不要用文生图直接生成角色多视角参考图**；先用文生图生成一张人物正面图，再用 `comfyuiFluxI2I.ts` 的「FLUX 人物多视角」工作流做图生图，生成多视角人物参考图。
 - `comfyuiFluxI2I.ts`：图生图、Fill 扩图、Kontext、局部重绘、Flux2 换人、QWEN 编辑；提示词清洗；扩图暗边手动宽度；人物多视角（标准三视图/自定义单图）。
 - `comfyuiWan22.ts`：I2V、首尾帧、S2V；4 步；3/5 秒；首帧适配 auto/pad_edge/crop/stretch；LTX T2A 音频开关；提示词清洗。
-- `comfyuiLtx23.ts`：音画同出（首帧/首尾帧/多帧锁定，分辨率默认 1024x576）、多图参考表「LTX-2.3 多图参考表（场景+人物 · MSR v2 / Ingredients IC-LoRA）」（统一 `referenceSheet` 模式：`referenceEngine=msr` 走 MSR v2 独立图，第 1 张场景图 + 第 2~5 张人物全身图，4/8 步，576P/720P，可选自动脸部增强；`referenceEngine=ingredients` 走 Ingredients IC-LoRA，按输出画幅自动拼参考表并为每个角色内置「左全身 + 右脸部特写」面板、自动整理官方两段式提示词，固定 8 步，更快但多人易丢角色）、A2V、LTX 动作迁移「LTX 动作迁移（姿态+参考表 · IC-LoRA · 5秒）」、独立 T2A 音频模型；4~8 秒；提示词清洗。
+- `comfyuiLtx23.ts`：音画同出「LTX 音画同出」（首帧/首尾帧/多帧锁定，分辨率默认 1024x576）、多图参考表「LTX 多图参考表（场景+人物 · MSR v2 / Ingredients IC-LoRA）」（统一 `referenceSheet` 模式：`referenceEngine=msr` 走 MSR v2 独立图，第 1 张场景图 + 第 2~5 张人物全身图，4/8 步，576P/720P，可选自动脸部增强；`referenceEngine=ingredients` 走 Ingredients IC-LoRA，按输出画幅自动拼参考表并为每个角色内置「左全身 + 右脸部特写」面板、自动整理官方两段式提示词，固定 8 步，更快但多人易丢角色）、音驱口型「LTX 音驱口型」、动作迁移「LTX 动作迁移（姿态+参考表 · IC-LoRA · 5秒）」、音频生成「LTX 音频生成」；4~8 秒；提示词清洗。
 
 统一配置项：
 

@@ -175,7 +175,7 @@ const MSR_FACE_ENHANCE_PROMPT = "参考图说明：以下每张人物参考图�
 export default {
   id: "comfyuiLtx23",
   label: "ComfyUI 音画同出 (LTX-2.3)",
-  version: "1.6.1",
+  version: "1.6.2",
   readme: `# ComfyUI 音画同出（LTX-2.3）
 
 连接本机或局域网 ComfyUI 0.45+，使用 LTX-2.3 原生音画同出（Joint AV）生成带人声与口型的视频。音频与视频在同一个噪声潜变量里同步去噪，动作幅度大时口型仍然对齐。
@@ -195,7 +195,7 @@ export default {
 
 ## 模型
 
-### 1. LTX-2.3 音画同出（首帧 / 首尾帧 / 多帧锁定 · 4~8 秒）
+### 1. LTX 音画同出（首帧 / 首尾帧 / 多帧锁定 · 4~8 秒）
 
 - 生成模式三选一：
   - **首帧**：1 张图，作为第 0 帧，强度 0.7。
@@ -210,7 +210,7 @@ export default {
 - 适合：单人镜头、带对白的表演、动作幅度较大的镜头。多图参考统一使用下方「多图参考表（场景+人物）」模型。
 - **大幅度动作增强（Wan 预览 → 截尾帧 → LTX 收口）**：单图很难让 LTX 从首帧直接反转大动作。可以先用 Wan 2.2 图生视频（4 步 / 480p / 3 秒）按同一段动作提示词生成预览，在视频节点上「截取尾帧」，再用「首尾帧」模式把首帧和尾帧放进去。LTX 只负责在两端之间插值并生成人声与环境声，方向、幅度由尾帧钉死，比纯提示词稳定。尾帧分辨率偏低时 LTX 会放大，画面会略软；尾帧没转到位就先调 Wan 的提示词或时长。
 
-### 2. LTX-2.3 多图参考表（场景+人物 · MSR v2 / Ingredients IC-LoRA）
+### 2. LTX 多图参考表（场景+人物 · MSR v2 / Ingredients IC-LoRA）
 
 - 输入：使用「多图参考表（场景+人物）」模式连接 2~5 张图片：**第 1 张 = 场景/背景图，第 2~5 张 = 人物全身图（1~4 个人物）**。提示词里用「图1 / 图2 / 图3 / 背景」分别描述。
 - 「参考算法」二选一：
@@ -225,7 +225,7 @@ export default {
 - **人物脸部增强**（仅 MSR 引擎）：默认关闭；开启后工作流会自动从每张人物全身图检测人脸、裁出脸部/头肩特写，并把「左侧全身 + 右侧脸部特写」并排成一张主体参考图再送入 LiconMSR；同时自动在正面提示词前追加说明，告诉模型左侧是全身、右侧是脸部特写。Ingredients 参考表本身已内置每个角色的脸部特写，无需再开此开关。
 - 提示词：默认中文；写清图1/图2/... 的服装、发型、道具和作用；建议中景/近景构图，3 人以上同框时避免过远全身景，否则最终画面中的脸部像素仍不足。Ingredients 会自动把提示词整理为「### Reference Sheet Description（参考表说明）」与「### Target Description（目标视频）」两段，并说明每个格子的角色与脸部特写位置。
 
-### 3. LTX-2.3 音驱口型（外部配音 · 5 秒）
+### 3. LTX 音驱口型（外部配音 · 5 秒）
 
 - 输入：1 张图 + 1 段音频（图片任意分辨率，画幅不一致时不会裁切）。
 - 口型由上传的配音驱动，台词语言由配音决定，与提示词无关。
@@ -247,7 +247,7 @@ export default {
   - ### Reference Sheet Description
   - ### Target Description
 
-### 5. LTX-2.3 音频生成（T2A · 3–30 秒）
+### 5. LTX 音频生成（T2A · 3–30 秒）
 
 - 输入：提示词或文本，不需要图片。
 - 用途：单独生成一条「人声 + 环境声」音轨；台词和环境声在同一条轨里一起生成。
@@ -276,7 +276,7 @@ export default {
   models: [
     {
       id: "ltx23JointAV",
-      label: "LTX-2.3 音画同出 (首帧/首尾帧/多帧锁定·4~8秒)",
+      label: "LTX 音画同出 (首帧/首尾帧/多帧锁定·4~8秒)",
       type: "video",
       mode: ["singleImage", "startEndRequired", "multiFrame"],
       audio: "optional",
@@ -319,7 +319,7 @@ export default {
     },
     {
       id: "ltx23MSR",
-      label: "LTX-2.3 多图参考表（场景+人物 · MSR v2 / Ingredients IC-LoRA）",
+      label: "LTX 多图参考表（场景+人物 · MSR v2 / Ingredients IC-LoRA）",
       type: "video",
       mode: ["referenceSheet"],
       audio: false,
@@ -355,7 +355,7 @@ export default {
     },
     {
       id: "ltx23A2V",
-      label: "LTX-2.3 音驱口型 (外部配音·5秒)",
+      label: "LTX 音驱口型 (外部配音·5秒)",
       type: "video",
       mode: ["singleImage"],
       audio: "optional",
@@ -432,7 +432,7 @@ export default {
     },
     {
       id: "ltx23T2A",
-      label: "LTX-2.3 音频生成 (T2A·人声+环境声·3~30秒)",
+      label: "LTX 音频生成 (T2A·人声+环境声·3~30秒)",
       type: "audio",
       rules: [
         {
@@ -550,7 +550,7 @@ export default {
       if (request.resolution && !["832x480", "1024x576", "1280x720", "720p"].includes(request.resolution)) throw new Error("参考表模式支持 832×480 / 1024×576 / 1280×720");
     } else {
       if (isJointAV && request.mode === "referenceSheet") {
-        throw new Error("音画同出的参考表模式已迁移到模型 LTX-2.3 多图参考表（场景+人物）(ltx23MSR)");
+        throw new Error("音画同出的参考表模式已迁移到模型 LTX 多图参考表（场景+人物）(ltx23MSR)");
       }
       if (isA2V && !request.audios?.length) {
         throw new Error("音驱口型需要提供配音音频");
