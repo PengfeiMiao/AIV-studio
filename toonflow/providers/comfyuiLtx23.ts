@@ -175,7 +175,7 @@ const MSR_FACE_ENHANCE_PROMPT = "参考图说明：以下每张人物参考图�
 export default {
   id: "comfyuiLtx23",
   label: "ComfyUI 音画同出 (LTX-2.3)",
-  version: "1.4.0",
+  version: "1.5.0",
   readme: `# ComfyUI 音画同出（LTX-2.3）
 
 连接本机或局域网 ComfyUI 0.45+，使用 LTX-2.3 原生音画同出（Joint AV）生成带人声与口型的视频。音频与视频在同一个噪声潜变量里同步去噪，动作幅度大时口型仍然对齐。
@@ -195,19 +195,19 @@ export default {
 
 ## 模型
 
-### 1. LTX-2.3 音画同出（首帧 / 首尾帧 / 参考表 / 多帧锁定 · 4~8 秒）
+### 1. LTX-2.3 音画同出（首帧 / 首尾帧 / 多帧锁定 · 4~8 秒）
 
-- 生成模式四选一，不再有额外的「使用参考表」开关：
+- 生成模式三选一：
   - **首帧**：1 张图，作为第 0 帧，强度 0.7。
   - **首尾帧**：2 张图，第 1 张首帧（强度 0.7）、第 2 张尾帧（强度 0.85），中间由模型补。适合「从 A 姿势变到 B 姿势」的镜头。
-  - **参考表**：1~8 张参考图；1 张直接作为参考表，多张自动按网格拼成一张参考表。内部会多生成 40 帧并裁掉模型开头的参考表过渡画面，成片时长与所选时长一致，不设首帧；适合固定角色、服装、场景参考（多人同框建议 2 人以内）。
+  - **多帧锁定**：2~8 张图按时间顺序锁定在整段视频里（详见下文）。
 - 分辨率：832×480 / 1024×576（默认）/ 1280×720。
-- 时长：4 / 5 / 6 / 8 秒。8 秒 = 193 帧，显存和耗时大约是 5 秒的 1.6 倍；16GB 显卡建议用 1024×576，或先跑 5 秒确认动作再上 8 秒。参考表模式内部会额外生成 40 帧并裁掉开头的参考表过渡画面，成片时长与所选时长一致。
+- 时长：4 / 5 / 6 / 8 秒。8 秒 = 193 帧，显存和耗时大约是 5 秒的 1.6 倍；16GB 显卡建议用 1024×576，或先跑 5 秒确认动作再上 8 秒。
 - 台词：模型自己生成人声，台词要用角色实际说的语言写（中文角色写中文）。
 - 首帧强度：只在首帧 / 首尾帧模式生效；需要大幅动作时降到 0.5~0.6。
-- **多帧锁定**：2~8 张图按时间顺序锁定在整段视频里，第 1 张是首帧（0 帧）、最后 1 张是尾帧（末帧），中间关键帧按数量自动均分到时间轴；首帧 0.7、中间 0.8、尾帧 0.85 强度。它和多参考图不同：参考表是拼成一张身份参考图，多帧锁定是真正的逐帧时间约束。2 张时效果等同首尾帧，3 张以上可以钉住中间姿势、转身或动作节点。参考图适配默认“自动裁剪填满”，输入图比例与输出画幅不一致时不会出现左右黑边；需要保留整张图时再选“等比缩放 + 补边”。
+- **多帧锁定**：2~8 张图按时间顺序锁定在整段视频里，第 1 张是首帧（0 帧）、最后 1 张是尾帧（末帧），中间关键帧按数量自动均分到时间轴；首帧 0.7、中间 0.8、尾帧 0.85 强度。多帧锁定是真正的逐帧时间约束。2 张时效果等同首尾帧，3 张以上可以钉住中间姿势、转身或动作节点。参考图适配默认“自动裁剪填满”，输入图比例与输出画幅不一致时不会出现左右黑边；需要保留整张图时再选“等比缩放 + 补边”。
 - CFG 默认 1；负面提示词只在 CFG > 1 时生效。别在正面写「不要字幕」这类否定，否则容易在画面底部画出字幕。
-- 适合：单人镜头、带对白的表演、动作幅度较大的镜头；参考表模式适合角色一致性要求高的镜头。
+- 适合：单人镜头、带对白的表演、动作幅度较大的镜头。多图参考统一使用下方「多图参考表（场景+人物）」模型。
 - **大幅度动作增强（Wan 预览 → 截尾帧 → LTX 收口）**：单图很难让 LTX 从首帧直接反转大动作。可以先用 Wan 2.2 图生视频（4 步 / 480p / 3 秒）按同一段动作提示词生成预览，在视频节点上「截取尾帧」，再用「首尾帧」模式把首帧和尾帧放进去。LTX 只负责在两端之间插值并生成人声与环境声，方向、幅度由尾帧钉死，比纯提示词稳定。尾帧分辨率偏低时 LTX 会放大，画面会略软；尾帧没转到位就先调 Wan 的提示词或时长。
 
 ### 2. LTX-2.3 音驱口型（外部配音 · 5 秒）
@@ -242,14 +242,18 @@ export default {
 - 正面提示词只写要出现的声音，不要写“没有人声、不要配乐”这类否定句——供应商会清洗，而且否定词对模型无效；需要排除的内容放到负面提示词（CFG > 1 时生效）。
 - 速度：冷启动约 70~100 秒（加载 22B + 音频 VAE），热态约 7 秒。
 
-### 5. LTX-2.3 MSR 多主体参考（场景 + 人物全身图 · Q3_K_M · 4/8 步 · 576P/720P）
+### 5. LTX-2.3 多图参考表（场景 + 人物 · MSR v2 / Ingredients IC-LoRA · 4/8 步 · 576P/720P）
 
-- 输入：使用「参考表」模式连接 2~5 张**独立图片**：**第 1 张 = 场景/背景图，第 2~5 张 = 人物全身图（1~4 个主体）**。不需要拼图，直接按顺序连接图片节点；提示词里用「图1 / 图2 / 图3 / 背景」分别描述。
-- 依赖：ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf、MSR V2 LoRA「LTX-2.3/LTX-2.3-Licon-MSR-V2.safetensors」、ComfyUI-Licon-MSR 插件；4 步加速还会加载「ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors」。
-- 采样步数：默认 **8 步**（质量优先）；可选 **4 步加速**（自动叠加蒸馏加速 LoRA，约快 33%~40%，但脸部/纹理更软，适合预览）。
+- 输入：使用「多图参考表（场景+人物）」模式连接 2~5 张图片：**第 1 张 = 场景/背景图，第 2~5 张 = 人物全身图（1~4 个人物）**。提示词里用「图1 / 图2 / 图3 / 背景」分别描述。
+- 「参考算法」二选一：
+  - **MSR v2（默认，推荐）**：多张图作为独立主体输入，不拼图；1~4 人物可用，3 人稳定性明显好于 Ingredients。采样步数默认 8 步，可选 4 步加速（约快 33%~40%，但脸部/纹理更软，适合预览）。
+  - **Ingredients IC-LoRA**：把第 1 张场景图 + 后续人物图自动按网格拼成一张参考表（不再需要手动裁切或拼图）；速度快，适合 1~2 人；3 人以上容易丢角色；固定 8 步，忽略「4 步」选项，也不使用脸部增强开关。
+- 依赖：
+  - MSR v2：ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf、MSR V2 LoRA「LTX-2.3/LTX-2.3-Licon-MSR-V2.safetensors」、ComfyUI-Licon-MSR 插件；4 步加速还会加载「ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors」。
+  - Ingredients：ltx-2.3-22b-dev-Q3_K_M.gguf、蒸馏 LoRA 与「ltx-2.3-22b-ic-lora-ingredients-0.9.safetensors」；Ingredients 参考表模式内部会多生成 40 帧并裁掉模型开头的参考表过渡画面，成片时长与所选时长一致。
 - 分辨率：默认 **576P（1024×576）**；可选 **720P（1280×720 请求，实际输出约 1280×704）**。
 - 时长：4 / 5 / 6 / 8 秒；当前输出为无音轨视频。
-- **人物脸部增强**：默认关闭；开启后工作流会自动从每张人物全身图检测人脸、裁出脸部/头肩特写，并把「左侧全身 + 右侧脸部特写」并排成一张主体参考图再送入 LiconMSR；同时自动在正面提示词前追加说明，告诉模型左侧是全身、右侧是脸部特写。该开关依赖本机的 FaceBoxMask 节点、face_yolov8m.pt、sam_vit_b_01ec64.pth、comfy-mtb 与 KJNodes；检测不到人脸时会报错，可关闭开关或更换清晰全身图。
+- **人物脸部增强**（仅 MSR 引擎）：默认关闭；开启后工作流会自动从每张人物全身图检测人脸、裁出脸部/头肩特写，并把「左侧全身 + 右侧脸部特写」并排成一张主体参考图再送入 LiconMSR；同时自动在正面提示词前追加说明，告诉模型左侧是全身、右侧是脸部特写。该开关依赖本机的 FaceBoxMask 节点、face_yolov8m.pt、sam_vit_b_01ec64.pth、comfy-mtb 与 KJNodes；检测不到人脸时会报错，可关闭开关或更换清晰全身图。
 - 提示词：默认中文；写清图1/图2/... 的服装、发型、道具和作用；建议中景/近景构图，3 人以上同框时避免过远全身景，否则最终画面中的脸部像素仍不足。
 `,
   rules: [
@@ -271,9 +275,9 @@ export default {
   models: [
     {
       id: "ltx23JointAV",
-      label: "LTX-2.3 音画同出 (首帧/首尾帧/参考表/多帧锁定·4~8秒)",
+      label: "LTX-2.3 音画同出 (首帧/首尾帧/多帧锁定·4~8秒)",
       type: "video",
-      mode: ["singleImage", "startEndRequired", "referenceSheet", "multiFrame"],
+      mode: ["singleImage", "startEndRequired", "multiFrame"],
       audio: "optional",
       durationResolutionMap: [{ duration: [4, 5, 6, 8], resolution: ["832x480", "1024x576", "1280x720"] }],
       rules: [
@@ -314,7 +318,7 @@ export default {
     },
     {
       id: "ltx23MSR",
-      label: "LTX-2.3 MSR 场景+多人物 (Q3_K_M·4/8步·576P/720P)",
+      label: "LTX-2.3 多图参考表 (场景+人物·MSR/Ingredients·576P/720P)",
       type: "video",
       mode: ["referenceSheet"],
       audio: false,
@@ -322,18 +326,28 @@ export default {
       rules: [
         {
           type: "select",
+          field: "referenceEngine",
+          title: "参考算法（MSR v2 更适合多人；Ingredients 拼参考表更快但多人易丢角色）",
+          value: "msr",
+          options: [
+            { label: "MSR v2（场景+人物独立图·1~4人·推荐）", value: "msr" },
+            { label: "Ingredients IC-LoRA（自动拼参考表·更快·适合1~2人）", value: "ingredients" },
+          ],
+        },
+        {
+          type: "select",
           field: "steps",
-          title: "采样步数（默认 8 步；4 步更快但脸部细节会变软）",
+          title: "采样步数（MSR 默认 8 步；4 步更快但脸部细节会变软；Ingredients 固定 8 步）",
           value: "8",
           options: [
             { label: "8 步（默认·质量优先）", value: "8" },
-            { label: "4 步加速（更快·细节较软）", value: "4" },
+            { label: "4 步加速（MSR 引擎·更快·细节较软）", value: "4" },
           ],
         },
         {
           type: "switch",
           field: "faceEnhance",
-          title: "人物脸部增强（自动从全身图裁出脸部特写并与全身图并排输入）",
+          title: "人物脸部增强（MSR 引擎：自动从全身图裁出脸部特写并与全身图并排输入；Ingredients 不使用）",
           value: false,
         },
       ],
@@ -447,17 +461,19 @@ export default {
     const isICLoRA = request.model === "ltx23ICLoRA";
     const isJointAV = request.model === "ltx23JointAV";
     const isMSR = request.model === "ltx23MSR";
+    const msrEngine = isMSR && request.other?.referenceEngine === "ingredients" ? "ingredients" : "msr";
+    // 多图参考表（场景+人物）：MSR v2 走独立主体槽位，Ingredients IC-LoRA 走自动拼参考表
+    const isSheet = isMSR && msrEngine === "ingredients";
     const msrSteps: 4 | 8 = Number(request.other?.steps) === 4 ? 4 : 8;
-    const msrFaceEnhance = isMSR && (
+    const msrFaceEnhance = isMSR && !isSheet && (
       request.other?.faceEnhance === true
       || request.other?.faceEnhance === "true"
       || request.other?.faceEnhance === 1
       || request.other?.faceEnhance === "1"
     );
     if (isMSR && msrFaceEnhance) prompt = `${MSR_FACE_ENHANCE_PROMPT}\n${prompt}`;
-    // 生成模式：singleImage=首帧、startEndRequired=首尾帧、referenceSheet=参考表（1~8 张参考图）、
+    // 生成模式：singleImage=首帧、startEndRequired=首尾帧、referenceSheet=多图参考表（场景+人物）、
     // multiFrame=多帧锁定（2~8 张图按时间轴锁定，不是参考表）
-    const isSheet = isJointAV && (request.mode === "referenceSheet" || request.other?.useReferenceSheet === true);
     const isMultiFrame = isJointAV && request.mode === "multiFrame";
     const multiFrameImages: MediaInput[] = isMultiFrame
       ? (request.images?.length ? request.images : [request.firstFrame, request.lastFrame].filter(Boolean) as MediaInput[])
@@ -486,7 +502,7 @@ export default {
         throw new Error("MSR 模型只支持参考表模式：第 1 张为场景/背景图，第 2~5 张为人物全身图");
       }
       if (msrImages.length < 2 || msrImages.length > 5) {
-        throw new Error("MSR 模型需要 2~5 张参考图：第 1 张场景图 + 1~4 张人物全身图");
+        throw new Error("多图参考表需要 2~5 张参考图：第 1 张场景图 + 1~4 张人物全身图");
       }
       if (request.videos?.length) throw new Error("MSR 模型只接收图片，不接收参考视频");
       if (request.audios?.length) throw new Error("MSR 模型当前不接收外部音频，输出为无音轨视频");
@@ -531,6 +547,9 @@ export default {
       if (request.duration !== undefined && (request.duration < 4 || request.duration > 8)) throw new Error("参考表模式支持 4~8 秒");
       if (request.resolution && !["832x480", "1024x576", "1280x720", "720p"].includes(request.resolution)) throw new Error("参考表模式支持 832×480 / 1024×576 / 1280×720");
     } else {
+      if (isJointAV && request.mode === "referenceSheet") {
+        throw new Error("音画同出的参考表模式已迁移到模型 LTX-2.3 多图参考表（场景+人物）(ltx23MSR)");
+      }
       if (isA2V && !request.audios?.length) {
         throw new Error("音驱口型需要提供配音音频");
       }
@@ -555,7 +574,7 @@ export default {
     const multiFrameNames: string[] = [];
     const msrNames: string[] = [];
 
-    if (isMSR) {
+    if (isMSR && !isSheet) {
       for (let i = 0; i < msrImages.length; i++) {
         msrNames.push(await uploadImage(msrImages[i]!, i === 0 ? "msr_bg" : `msr_sub${i}`));
       }
@@ -599,7 +618,7 @@ export default {
     }
 
     const workflow = JSON.parse(JSON.stringify(
-      isMSR ? buildMSRWorkflow(width, height, length, msrNames[0]!, msrNames.slice(1), msrSteps, msrFaceEnhance)
+      isMSR && !isSheet ? buildMSRWorkflow(width, height, length, msrNames[0]!, msrNames.slice(1), msrSteps, msrFaceEnhance)
         : isICLoRA ? buildICLoRAWorkflow()
         : isMultiFrame ? buildMultiFrameWorkflow(
           multiFrameNames,
@@ -619,7 +638,7 @@ export default {
     // 3) 注入参数
     const seed = Math.floor(Math.random() * 2 ** 31);
 
-    if (isMSR) {
+    if (isMSR && !isSheet) {
       workflow["2"].inputs.text = prompt;
       workflow["3"].inputs.text = MSR_NEGATIVE;
       workflow["15"].inputs.frame_rate = fps;
@@ -671,7 +690,7 @@ export default {
       workflow["15"].inputs.frame_rate = fps;
       workflow["16"].inputs.noise_seed = seed;
       workflow["24"].inputs.frame_rate = fps;
-      // 1 张直接当参考表；多张按网格拼成一张参考表
+      // Ingredients：第 1 张场景图 + 后续人物图按网格拼成一张参考表
       workflow["1002"] = buildSheetImageNode(workflow, sheetNames);
     } else if (isA2V) {
       // A2V：音频驱动，画面围绕给定音轨生成

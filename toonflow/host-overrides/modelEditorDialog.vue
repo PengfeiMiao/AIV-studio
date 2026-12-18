@@ -129,7 +129,7 @@ const videoModes = [
   { value: "startFrameOptional", label: "首帧可选" },
   { value: "text", label: "文生视频" },
   { value: "multiReference", label: "混合参考" },
-  { value: "referenceSheet", label: "参考表" },
+  { value: "referenceSheet", label: "多图参考表（场景+人物）" },
   { value: "multiFrame", label: "多帧锁定" },
 ];
 const referenceModes = [

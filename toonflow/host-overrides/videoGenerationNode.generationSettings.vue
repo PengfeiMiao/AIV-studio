@@ -61,7 +61,7 @@ const generateAudio = defineModel<boolean>("generateAudio", { required: true });
 const other = defineModel<Record<string, unknown>>("other", { required: true });
 const modeLabels: Record<string, string> = {
   text: "文生视频", singleImage: "首帧", startEndRequired: "首尾帧", endFrameOptional: "尾帧可选", startFrameOptional: "首帧可选",
-  referenceSheet: "参考表", multiFrame: "多帧锁定",
+  referenceSheet: "多图参考表（场景+人物）", multiFrame: "多帧锁定",
 };
 const modes = computed(() => (props.model?.mode ?? []).map(item => ({
   value: JSON.stringify(item),

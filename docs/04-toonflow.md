@@ -36,7 +36,7 @@ pwsh .\scripts\install-toonflow.ps1 -ToonflowDir "D:\AI\toonflow-app"
   - 均为纯文生图，不支持参考图/蒙版。**不要用文生图直接生成角色多视角参考图**；先用文生图生成一张人物正面图，再用 `comfyuiFluxI2I.ts` 的「FLUX 人物多视角」工作流做图生图，生成多视角人物参考图。
 - `comfyuiFluxI2I.ts`：图生图、Fill 扩图、Kontext、局部重绘、Flux2 换人、QWEN 编辑；提示词清洗；扩图暗边手动宽度；人物多视角（标准三视图/自定义单图）。
 - `comfyuiWan22.ts`：I2V、首尾帧、S2V；4 步；3/5 秒；首帧适配 auto/pad_edge/crop/stretch；LTX T2A 音频开关；提示词清洗。
-- `comfyuiLtx23.ts`：音画同出（首帧/首尾帧/参考表，参考表 1~8 图自动拼网格）、MSR v2 多主体参考（第 1 张场景图 + 第 2~5 张人物全身图，Q3_K_M，4/8 步，576P/720P，可选自动脸部增强）、A2V、IC-LoRA、独立 T2A 音频模型；4~8 秒；提示词清洗。
+- `comfyuiLtx23.ts`：音画同出（首帧/首尾帧/多帧锁定）、多图参考表（场景+人物，统一 `referenceSheet` 模式：`referenceEngine=msr` 走 MSR v2 独立图，第 1 张场景图 + 第 2~5 张人物全身图，4/8 步，576P/720P，可选自动脸部增强；`referenceEngine=ingredients` 走 Ingredients IC-LoRA，自动把场景+人物拼成一张参考表，固定 8 步，更快但多人易丢角色）、A2V、IC-LoRA、独立 T2A 音频模型；4~8 秒；提示词清洗。
 
 统一配置项：
 

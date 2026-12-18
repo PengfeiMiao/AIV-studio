@@ -23,12 +23,12 @@
 
 ## 2. packages/nodes/videoGenerationNode/src/components/generationSettings.vue
 
-- 模式中文标签：`singleImage=首帧`、`startEndRequired=首尾帧`、`referenceSheet=参考表`。
+- 模式中文标签：`singleImage=首帧`、`startEndRequired=首尾帧`、`referenceSheet=多图参考表（场景+人物）`。
 - 不再显示裸 `referenceSheet`。
 
 ## 3. packages/providerWeb/modelEditorDialog.vue
 
-- 视频模式选项增加 `{ value: "referenceSheet", label: "参考表" }`。
+- 视频模式选项增加 `{ value: "referenceSheet", label: "多图参考表（场景+人物）" }`。
 - 图片模型的 `multiReference` 保持不变。
 
 ## 4. data/providers/comfyuiFluxI2I.ts
@@ -58,12 +58,16 @@
 - 提示词清洗。
 - IC-LoRA 去掉无效字符串 `multiReference`。
 - 参考表模式开头裁剪修复（`1.3.1`）：内部多生成 40 帧，再裁掉模型开头的参考表过渡画面，成片时长与所选时长一致；实测「场景 + 2 人物」正常，3 人物可能丢角色，建议 2 人以内或改用 MSR v2。
-- 新增模型 `ltx23MSR`（provider `1.4.0`）：`LTX-2.3 MSR 场景+多人物 (Q3_K_M·4/8步·576P/720P)`：
-  - 输入为「参考表」模式下的 2~5 张独立图片：第 1 张场景/背景图，第 2~5 张人物全身图（1~4 个主体），不拼图。
-  - 固定 Q3_K_M 模型 `ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf` + MSR V2 LoRA `LTX-2.3/LTX-2.3-Licon-MSR-V2.safetensors` + `ComfyUI-Licon-MSR`。
-  - 默认 8 步；可选 4 步加速（叠加 `ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors` 与 4 步 sigma，速度约快 33%~40%，但脸部/纹理更软）。
+- 多图参考统一迁移到 `ltx23MSR`（provider `1.5.0`）：
+  - `ltx23JointAV` 音画同出移除 `referenceSheet` 模式，只保留首帧 / 首尾帧 / 多帧锁定；模型 label 同步去掉「参考表」。其 `referenceSheet` 请求会报错提示改用 `ltx23MSR`。
+  - 模型 `ltx23MSR` 改名为「LTX-2.3 多图参考表 (场景+人物·MSR/Ingredients·576P/720P)」，统一承接 Ingredients IC-LoRA 参考表与 MSR v2 多主体参考。
+  - 输入为「多图参考表（场景+人物）」模式下的 2~5 张图片：第 1 张场景/背景图，第 2~5 张人物全身图（1~4 个主体）。
+  - 新增规则 `referenceEngine`：
+    - `msr`（默认）：独立场景图 + 人物全身图，不拼图；用 `ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf` + MSR V2 LoRA `LTX-2.3/LTX-2.3-Licon-MSR-V2.safetensors` + `ComfyUI-Licon-MSR`；默认 8 步，可选 4 步加速（叠加 `ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors` 与 4 步 sigma，速度约快 33%~40%，但脸部/纹理更软）；适合 1~4 人。
+    - `ingredients`：第 1 张场景 + 后续人物自动按 `ImageGrid` 拼成一张 Ingredients 参考表，沿用 dev Q3 GGUF + 蒸馏 LoRA + `ltx-2.3-22b-ic-lora-ingredients-0.9.safetensors`；固定 8 步（忽略 4 步）、不使用脸部增强；速度快、适合 1~2 人，3 人以上容易丢角色。
   - 默认 576P（1024×576）；可选 720P（请求 1280×720，实际输出约 1280×704）；时长 4/5/6/8 秒，输出无音轨。
-  - 新增 `faceEnhance` 开关：开启后工作流自动用 `FaceBoxMask` + `Bbox From Mask (mtb)` + `BBox Force Dimensions (mtb)` + `Crop (mtb)` 从每张人物全身图裁出 512×512 脸部/头肩区域，再用 `ResizeImagesByLongerEdge` + `ImageConcatMulti` 拼成「左全身 + 右脸部特写」主体参考图送入 `LiconMSR`；同时自动在正面提示词前追加布局说明，要求结合全身造型与脸部特写保持身份/脸型/发型/服装一致。
+  - `steps` 默认 8、可选 4（4 步仅对 MSR 引擎生效）；`faceEnhance` 仅对 MSR 引擎生效：开启后工作流自动用 `FaceBoxMask` + `Bbox From Mask (mtb)` + `BBox Force Dimensions (mtb)` + `Crop (mtb)` 从每张人物全身图裁出 512×512 脸部/头肩区域，再用 `ResizeImagesByLongerEdge` + `ImageConcatMulti` 拼成「左全身 + 右脸部特写」主体参考图送入 `LiconMSR`；同时自动在正面提示词前追加布局说明，要求结合全身造型与脸部特写保持身份/脸型/发型/服装一致。
+  - 宿主节点模式标签：`referenceSheet` 从「参考表」改为「多图参考表（场景+人物）」；模型编辑对话框同步改名（`host-overrides/videoGenerationNode.generationSettings.vue`、`host-overrides/modelEditorDialog.vue`）。修改后已重建 `build/nodes/videoGenerationNode.umd.js` 到 `data/nodes/` 并重新构建 web。
 
 ## 7. 构建
 
