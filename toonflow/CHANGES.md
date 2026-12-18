@@ -74,6 +74,10 @@
   - 参考表通过 `RepeatImageBatch` 循环成与生成帧数等长的静态参考视频再送入 `LTXAddVideoICLoRAGuide`（`crop: center`），避免单帧参考占第 0 帧导致开头直接复制参考表；`buildIngredientsPrompt` 自动把提示词整理为官方 `### Reference Sheet Description` / `### Target Description` 两段并写明每格人物与脸部特写位置。
   - 重建 `build/nodes/videoGenerationNode.umd.js` 并复制到 `data/nodes/`，重新构建 web；Provider 1.6.0 已由 `/api/providers/media/list` 确认加载。
   - 实测 `provider-ingredients-face-v3-576p.mp4`（场景+3 人，576P，约 131 秒）：开头无参考表残留，三人脸型/五官/年龄与参考图明显更接近，场景与服装保持准确。
+- provider `1.6.1`（模型改名与简介排序）：
+  - `ltx23ICLoRA` 模型名改为「LTX 动作迁移（姿态+参考表 · IC-LoRA · 5秒）」。
+  - `ltx23MSR` 模型名改为「LTX-2.3 多图参考表（场景+人物 · MSR v2 / Ingredients IC-LoRA）」。
+  - readme 简介「模型」小节顺序调整为与模型列表一致：1 音画同出、2 多图参考表、3 音驱口型、4 动作迁移、5 音频生成。
 
 ## 7. 构建
 
