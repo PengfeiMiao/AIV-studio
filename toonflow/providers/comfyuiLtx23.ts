@@ -175,7 +175,7 @@ const MSR_FACE_ENHANCE_PROMPT = "参考图说明：以下每张人物参考图�
 export default {
   id: "comfyuiLtx23",
   label: "ComfyUI 音画同出 (LTX-2.3)",
-  version: "1.5.0",
+  version: "1.6.0",
   readme: `# ComfyUI 音画同出（LTX-2.3）
 
 连接本机或局域网 ComfyUI 0.45+，使用 LTX-2.3 原生音画同出（Joint AV）生成带人声与口型的视频。音频与视频在同一个噪声潜变量里同步去噪，动作幅度大时口型仍然对齐。
@@ -247,14 +247,15 @@ export default {
 - 输入：使用「多图参考表（场景+人物）」模式连接 2~5 张图片：**第 1 张 = 场景/背景图，第 2~5 张 = 人物全身图（1~4 个人物）**。提示词里用「图1 / 图2 / 图3 / 背景」分别描述。
 - 「参考算法」二选一：
   - **MSR v2（默认，推荐）**：多张图作为独立主体输入，不拼图；1~4 人物可用，3 人稳定性明显好于 Ingredients。采样步数默认 8 步，可选 4 步加速（约快 33%~40%，但脸部/纹理更软，适合预览）。
-  - **Ingredients IC-LoRA**：把第 1 张场景图 + 后续人物图自动按网格拼成一张参考表（不再需要手动裁切或拼图）；速度快，适合 1~2 人；3 人以上容易丢角色；固定 8 步，忽略「4 步」选项，也不使用脸部增强开关。
+  - **Ingredients IC-LoRA**：自动把第 1 张场景图 + 后续人物图拼成与输出画幅一致的参考表（不再需要手动裁切或拼图）；每个角色格左侧为全身造型与服装，右侧自动裁出该角色的正面脸部特写，并按官方两段式（Reference Sheet Description / Target Description）整理提示词，解决此前只靠全身小图导致人脸跑偏的问题；速度快，适合 1~2 人；3 人以上容易丢角色；固定 8 步，忽略「4 步」选项。
 - 依赖：
   - MSR v2：ltx-2.3-22b-distilled-1.1-Q3_K_M.gguf、MSR V2 LoRA「LTX-2.3/LTX-2.3-Licon-MSR-V2.safetensors」、ComfyUI-Licon-MSR 插件；4 步加速还会加载「ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors」。
-  - Ingredients：ltx-2.3-22b-dev-Q3_K_M.gguf、蒸馏 LoRA 与「ltx-2.3-22b-ic-lora-ingredients-0.9.safetensors」；Ingredients 参考表模式内部会多生成 40 帧并裁掉模型开头的参考表过渡画面，成片时长与所选时长一致。
+  - Ingredients：ltx-2.3-22b-dev-Q3_K_M.gguf、蒸馏 LoRA 与「ltx-2.3-22b-ic-lora-ingredients-0.9.safetensors」；参考表模式内部会多生成 40 帧并裁掉模型开头的参考表过渡画面，成片时长与所选时长一致。
+  - 脸部检测（MSR 脸部增强与 Ingredients 参考表）：FaceBoxMask 节点、face_yolov8m.pt、sam_vit_b_01ec64.pth、comfy-mtb；检测不到人脸时会报错，请更换清晰的正面人物全身图。
 - 分辨率：默认 **576P（1024×576）**；可选 **720P（1280×720 请求，实际输出约 1280×704）**。
 - 时长：4 / 5 / 6 / 8 秒；当前输出为无音轨视频。
-- **人物脸部增强**（仅 MSR 引擎）：默认关闭；开启后工作流会自动从每张人物全身图检测人脸、裁出脸部/头肩特写，并把「左侧全身 + 右侧脸部特写」并排成一张主体参考图再送入 LiconMSR；同时自动在正面提示词前追加说明，告诉模型左侧是全身、右侧是脸部特写。该开关依赖本机的 FaceBoxMask 节点、face_yolov8m.pt、sam_vit_b_01ec64.pth、comfy-mtb 与 KJNodes；检测不到人脸时会报错，可关闭开关或更换清晰全身图。
-- 提示词：默认中文；写清图1/图2/... 的服装、发型、道具和作用；建议中景/近景构图，3 人以上同框时避免过远全身景，否则最终画面中的脸部像素仍不足。
+- **人物脸部增强**（仅 MSR 引擎）：默认关闭；开启后工作流会自动从每张人物全身图检测人脸、裁出脸部/头肩特写，并把「左侧全身 + 右侧脸部特写」并排成一张主体参考图再送入 LiconMSR；同时自动在正面提示词前追加说明，告诉模型左侧是全身、右侧是脸部特写。Ingredients 参考表本身已内置每个角色的脸部特写，无需再开此开关。
+- 提示词：默认中文；写清图1/图2/... 的服装、发型、道具和作用；建议中景/近景构图，3 人以上同框时避免过远全身景，否则最终画面中的脸部像素仍不足。Ingredients 会自动把提示词整理为「### Reference Sheet Description（参考表说明）」与「### Target Description（目标视频）」两段，并说明每个格子的角色与脸部特写位置。
 `,
   rules: [
     {
@@ -279,7 +280,7 @@ export default {
       type: "video",
       mode: ["singleImage", "startEndRequired", "multiFrame"],
       audio: "optional",
-      durationResolutionMap: [{ duration: [4, 5, 6, 8], resolution: ["832x480", "1024x576", "1280x720"] }],
+      durationResolutionMap: [{ duration: [4, 5, 6, 8], resolution: ["1024x576", "832x480", "1280x720"] }],
       rules: [
         {
           type: "slider",
@@ -327,11 +328,11 @@ export default {
         {
           type: "select",
           field: "referenceEngine",
-          title: "参考算法（MSR v2 更适合多人；Ingredients 拼参考表更快但多人易丢角色）",
+          title: "参考算法（MSR v2 更适合多人；Ingredients 参考表内置每个角色的脸部特写，速度更快）",
           value: "msr",
           options: [
             { label: "MSR v2（场景+人物独立图·1~4人·推荐）", value: "msr" },
-            { label: "Ingredients IC-LoRA（自动拼参考表·更快·适合1~2人）", value: "ingredients" },
+            { label: "Ingredients IC-LoRA（自动拼参考表·含脸部特写·更快·适合1~2人）", value: "ingredients" },
           ],
         },
         {
@@ -347,7 +348,7 @@ export default {
         {
           type: "switch",
           field: "faceEnhance",
-          title: "人物脸部增强（MSR 引擎：自动从全身图裁出脸部特写并与全身图并排输入；Ingredients 不使用）",
+          title: "人物脸部增强（仅 MSR 引擎生效：自动从全身图裁脸部特写并与全身图并排输入；Ingredients 参考表默认自带每个角色的脸部特写）",
           value: false,
         },
       ],
@@ -482,6 +483,7 @@ export default {
       ? (request.images?.length ? request.images : [request.firstFrame, request.lastFrame].filter(Boolean) as MediaInput[])
       : [];
     const msrImages: MediaInput[] = isMSR ? (request.images ?? []) : [];
+    if (isSheet) prompt = buildIngredientsPrompt(prompt, sheetImages.length - 1);
     const identitySource = String(request.other?.identitySource ?? "composite");
     const cfg = clampCfg(request.other?.cfg);
     // CFG=1 时采样跳过无条件分支，负面提示词按空处理，避免“写了却没生效”的误解
@@ -690,8 +692,10 @@ export default {
       workflow["15"].inputs.frame_rate = fps;
       workflow["16"].inputs.noise_seed = seed;
       workflow["24"].inputs.frame_rate = fps;
-      // Ingredients：第 1 张场景图 + 后续人物图按网格拼成一张参考表
-      workflow["1002"] = buildSheetImageNode(workflow, sheetNames);
+      // Ingredients：按输出画幅排版 —— 第 1 格场景 + 每个角色「左全身、右脸部特写」
+      const sheetRef = buildIngredientsSheet(workflow, width, height, length + SHEET_PREROLL_FRAMES, sheetNames);
+      workflow["1004"].inputs.image = sheetRef;
+      delete workflow["1002"];
     } else if (isA2V) {
       // A2V：音频驱动，画面围绕给定音轨生成
       workflow["10"].inputs.audio = audioName!;              // LoadAudio
@@ -1067,31 +1071,159 @@ function resizeImageNode(
   } };
 }
 
-/** 参考表模式：1 张直接用；多张按网格拼成一张参考表（每格 512×512，边缘延展补边） */
-function buildSheetImageNode(workflow: Record<string, any>, names: string[]): Record<string, any> {
-  if (names.length === 1) {
-    return { class_type: "LoadImage", inputs: { image: names[0] } };
+/** 裁出人物脸部/头肩特写（YOLO/SAM 检测，512×512）；返回原图与脸部裁剪节点引用 */
+function addFaceCrop(
+  workflow: Record<string, any>,
+  name: string,
+  base: number,
+): { load: [string, number]; face: [string, number] } {
+  const loadId = String(base);
+  const maskId = String(base + 1);
+  const bboxId = String(base + 2);
+  const forceId = String(base + 3);
+  const cropId = String(base + 4);
+  workflow[loadId] = { class_type: "LoadImage", inputs: { image: name } };
+  workflow[maskId] = { class_type: "FaceBoxMask", inputs: {
+    image: [loadId, 0],
+    face_index: 1,
+    expand: 12,
+    bbox_model: "bbox/face_yolov8m.pt",
+    sam_model: "sam_vit_b_01ec64.pth",
+  } };
+  workflow[bboxId] = { class_type: "Bbox From Mask (mtb)", inputs: { mask: [maskId, 0], invert: false } };
+  workflow[forceId] = { class_type: "BBox Force Dimensions (mtb)", inputs: {
+    bbox: [bboxId, 0],
+    width: 512,
+    height: 512,
+    constrain_to_image: true,
+    image: [loadId, 0],
+  } };
+  workflow[cropId] = { class_type: "Crop (mtb)", inputs: { image: [loadId, 0], bbox: [forceId, 0] } };
+  return { load: [loadId, 0], face: [cropId, 0] };
+}
+
+function ingredientsLayout(charCount: number): { cols: number; rows: number } {
+  return charCount === 1
+    ? { cols: 2, rows: 1 }
+    : charCount <= 3
+      ? { cols: 2, rows: 2 }
+      : { cols: 3, rows: 2 };
+}
+
+/** Ingredients 参考表：按输出画幅（无拉伸）排版，第 1 格场景 + 每个角色「左全身、右脸部特写」 */
+function buildIngredientsSheet(
+  workflow: Record<string, any>,
+  width: number,
+  height: number,
+  totalFrames: number,
+  imageNames: string[],
+): [string, number] {
+  const charCount = imageNames.length - 1;
+  const { cols, rows } = ingredientsLayout(charCount);
+  const canvasW = Math.max(64, Math.floor(width / 32) * 32);
+  const canvasH = Math.max(64, Math.floor(height / 32) * 32);
+  const padding = 4;
+  const cellW = Math.floor((canvasW - padding * (cols - 1)) / cols);
+  const cellH = Math.floor((canvasH - padding * (rows - 1)) / rows);
+
+  workflow["2000"] = { class_type: "EmptyImage", inputs: {
+    width: canvasW, height: canvasH, batch_size: 1, color: 0,
+  } };
+  let dest: [string, number] = ["2000", 0];
+  let compositeIndex = 0;
+  const addPanel = (source: [string, number], x: number, y: number) => {
+    const id = String(3000 + compositeIndex++);
+    workflow[id] = { class_type: "ImageCompositeMasked", inputs: {
+      destination: dest, source, x, y, resize_source: false,
+    } };
+    dest = [id, 0];
+  };
+
+  // 第 1 格：场景/背景
+  workflow["2100"] = { class_type: "LoadImage", inputs: { image: imageNames[0] } };
+  workflow["2101"] = { class_type: "ResizeAndPadImage", inputs: {
+    image: ["2100", 0], target_width: cellW, target_height: cellH,
+    padding_color: "black", interpolation: "lanczos",
+  } };
+  addPanel(["2101", 0], 0, 0);
+
+  // 后续格子：每个角色左侧全身造型 + 右侧脸部特写，按先行后列排列
+  for (let i = 0; i < charCount; i++) {
+    const base = 2300 + i * 30;
+    const { load, face } = addFaceCrop(workflow, imageNames[i + 1]!, base);
+    const bodyW = Math.max(64, Math.round(Math.min(cellW * 0.44, cellH * 0.62)));
+    const gutter = Math.max(4, Math.round(cellW * 0.012));
+    const rightW = cellW - bodyW - gutter;
+    const faceSize = Math.max(64, Math.min(rightW, cellH - gutter * 2));
+    const bodyResizeId = String(base + 5);
+    const faceResizeId = String(base + 6);
+    workflow[bodyResizeId] = { class_type: "ResizeAndPadImage", inputs: {
+      image: load, target_width: bodyW, target_height: cellH,
+      padding_color: "black", interpolation: "lanczos",
+    } };
+    workflow[faceResizeId] = { class_type: "ResizeAndPadImage", inputs: {
+      image: face, target_width: faceSize, target_height: faceSize,
+      padding_color: "black", interpolation: "lanczos",
+    } };
+    const cellIndex = i + 1;
+    const cellX = (cellIndex % cols) * (cellW + padding);
+    const cellY = Math.floor(cellIndex / cols) * (cellH + padding);
+    addPanel([bodyResizeId, 0], cellX, cellY);
+    addPanel([faceResizeId, 0],
+      cellX + bodyW + gutter + Math.max(0, Math.floor((rightW - faceSize) / 2)),
+      cellY + Math.max(0, Math.floor((cellH - faceSize) / 2)));
   }
-  const cell = 512;
-  const columns = Math.ceil(Math.sqrt(names.length));
-  for (let i = 0; i < names.length; i++) {
-    const loadId = String(2001 + i);
-    const resizeId = String(2101 + i);
-    workflow[loadId] = { class_type: "LoadImage", inputs: { image: names[i] } };
-    workflow[resizeId] = { class_type: "ImageResizeKJv2", inputs: {
-      image: [loadId, 0], width: cell, height: cell, upscale_method: "lanczos",
-      keep_proportion: "pad_edge", pad_color: "0, 0, 0", crop_position: "center",
-      divisible_by: 16, device: "cpu" } };
+  // 官方 Ingredients 要求把单张参考表循环成与视频等长的静态参考视频，避免只占第 0 帧导致开头直接复制参考表
+  workflow["4000"] = { class_type: "RepeatImageBatch", inputs: {
+    image: dest, amount: totalFrames,
+  } };
+  return ["4000", 0];
+}
+
+function buildIngredientsSheetDescription(charCount: number): string {
+  const { cols, rows } = ingredientsLayout(charCount);
+  const totalCells = cols * rows;
+  const lines = [`多图参考表布局（${cols}列×${rows}行，按先行后列从左到右，黑色格子为空白）：`];
+  for (let cell = 0; cell < totalCells; cell++) {
+    const row = Math.floor(cell / cols) + 1;
+    const col = (cell % cols) + 1;
+    const pos = `第${row}行第${col}列（第${cell + 1}格）`;
+    if (cell === 0) {
+      lines.push(`- ${pos}：背景/场景图。`);
+    } else if (cell <= charCount) {
+      lines.push(`- ${pos}：图${cell}人物——左侧为人物全身造型与服装，右侧为同一个人的正面脸部特写；生成时请严格按右侧特写保持脸型、五官、发型与年龄一致。`);
+    } else {
+      lines.push(`- ${pos}：空白黑色格。`);
+    }
   }
-  let images: [string, number] = ["2101", 0];
-  for (let i = 1; i < names.length; i++) {
-    const batchId = String(2300 + i);
-    workflow[batchId] = { class_type: "ImageBatch", inputs: {
-      image1: images, image2: [String(2101 + i), 0] } };
-    images = [batchId, 0];
+  return lines.join("\n");
+}
+
+/** Ingredients 提示词按官方两段式整理：Reference Sheet Description + Target Description */
+function buildIngredientsPrompt(rawPrompt: string, charCount: number): string {
+  const layout = buildIngredientsSheetDescription(charCount);
+  const text = rawPrompt.trim();
+  const targetMatch = /(?:^|\n)\s*(?:#{1,3}\s*)?(?:视频内容|生成视频|目标视频|目标描述|Target Description)\s*[：:]?\s*\n?/i.exec(text);
+  let refText = "";
+  let targetText = text;
+  if (targetMatch) {
+    refText = text.slice(0, targetMatch.index).trim();
+    targetText = text.slice(targetMatch.index + targetMatch[0].length).trim() || text;
+  } else if (/^(?:#{1,3}\s*)?(?:参考图说明|参考表说明|Reference Sheet Description)/i.test(text)) {
+    const split = text.search(/\n\s*\n/);
+    if (split >= 0) {
+      refText = text.slice(0, split).trim();
+      targetText = text.slice(split).trim();
+    } else {
+      refText = text;
+      targetText = text;
+    }
   }
-  return { class_type: "ImageGrid", inputs: {
-    images, columns, cell_width: cell, cell_height: cell, padding: 8 } };
+  refText = refText.replace(/^(?:#{1,3}\s*)?(?:参考图说明|参考表说明|Reference Sheet Description)\s*[：:]?\s*/i, "").trim();
+  const parts = ["### Reference Sheet Description", layout];
+  if (refText) parts.push(refText);
+  parts.push("", "### Target Description", targetText);
+  return parts.join("\n").trim();
 }
 
 /** 分辨率 + 时长 -> 宽高帧数（LTX-2.3 需要 32 的倍数，帧数 8n+1） */
@@ -1207,41 +1339,21 @@ function buildMSRWorkflow(
   };
   for (let i = 0; i < subjectNames.length; i++) {
     const base = 300 + i * 20;
-    const loadId = String(base);
-    workflow[loadId] = { class_type: "LoadImage", inputs: { image: subjectNames[i] } };
     if (!faceEnhance) {
-      liconInputs[String(i + 1)] = [loadId, 0];
+      workflow[String(base)] = { class_type: "LoadImage", inputs: { image: subjectNames[i] } };
+      liconInputs[String(i + 1)] = [String(base), 0];
       continue;
     }
     // 自动检测人脸 → 裁出脸部/头肩特写 → 与全身图左右并排成一张主体参考图
-    const maskId = String(base + 1);
-    const bboxId = String(base + 2);
-    const forceId = String(base + 3);
-    const cropId = String(base + 4);
+    const { load, face } = addFaceCrop(workflow, subjectNames[i]!, base);
     const fullResizeId = String(base + 5);
     const faceResizeId = String(base + 6);
     const concatId = String(base + 7);
-    workflow[maskId] = { class_type: "FaceBoxMask", inputs: {
-      image: [loadId, 0],
-      face_index: 1,
-      expand: 12,
-      bbox_model: "bbox/face_yolov8m.pt",
-      sam_model: "sam_vit_b_01ec64.pth",
-    } };
-    workflow[bboxId] = { class_type: "Bbox From Mask (mtb)", inputs: { mask: [maskId, 0], invert: false } };
-    workflow[forceId] = { class_type: "BBox Force Dimensions (mtb)", inputs: {
-      bbox: [bboxId, 0],
-      width: 512,
-      height: 512,
-      constrain_to_image: true,
-      image: [loadId, 0],
-    } };
-    workflow[cropId] = { class_type: "Crop (mtb)", inputs: { image: [loadId, 0], bbox: [forceId, 0] } };
     workflow[fullResizeId] = { class_type: "ResizeImagesByLongerEdge", inputs: {
-      images: [loadId, 0], longer_edge: 960,
+      images: load, longer_edge: 960,
     } };
     workflow[faceResizeId] = { class_type: "ResizeImagesByLongerEdge", inputs: {
-      images: [cropId, 0], longer_edge: 960,
+      images: face, longer_edge: 960,
     } };
     workflow[concatId] = { class_type: "ImageConcatMulti", inputs: {
       inputcount: 2,
@@ -1495,7 +1607,7 @@ function buildJointAVSheetWorkflow(width = 1024, height = 576, totalFrames = 121
       frame_idx: 0,
       strength: 1.0,
       latent_downscale_factor: 1.0,
-      crop: "disabled",
+      crop: "center",
       use_tiled_encode: false,
       tile_size: 256,
       tile_overlap: 64,

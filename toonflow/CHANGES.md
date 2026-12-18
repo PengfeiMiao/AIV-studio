@@ -68,6 +68,12 @@
   - 默认 576P（1024×576）；可选 720P（请求 1280×720，实际输出约 1280×704）；时长 4/5/6/8 秒，输出无音轨。
   - `steps` 默认 8、可选 4（4 步仅对 MSR 引擎生效）；`faceEnhance` 仅对 MSR 引擎生效：开启后工作流自动用 `FaceBoxMask` + `Bbox From Mask (mtb)` + `BBox Force Dimensions (mtb)` + `Crop (mtb)` 从每张人物全身图裁出 512×512 脸部/头肩区域，再用 `ResizeImagesByLongerEdge` + `ImageConcatMulti` 拼成「左全身 + 右脸部特写」主体参考图送入 `LiconMSR`；同时自动在正面提示词前追加布局说明，要求结合全身造型与脸部特写保持身份/脸型/发型/服装一致。
   - 宿主节点模式标签：`referenceSheet` 从「参考表」改为「多图参考表（场景+人物）」；模型编辑对话框同步改名（`host-overrides/videoGenerationNode.generationSettings.vue`、`host-overrides/modelEditorDialog.vue`）。修改后已重建 `build/nodes/videoGenerationNode.umd.js` 到 `data/nodes/` 并重新构建 web。
+- provider `1.6.0`（Ingredients 人脸修复 + 音画同出默认分辨率）：
+  - `ltx23JointAV` 分辨率列表改为 `["1024x576", "832x480", "1280x720"]`，并把 `host-overrides/videoGenerationNode.index.vue` 的 `getResolutions` 改为保持供应商声明顺序；新建节点或切换模型时默认选中 1024x576（原逻辑按数值升序会落到 832x480）。
+  - Ingredients 参考表不再用正方形 `ImageGrid` 拉伸，改为按输出画幅（1024×576 / 1280×704）用 `EmptyImage` + `ResizeAndPadImage` + `ImageCompositeMasked` 精确排版：第 1 格场景，其余每格左侧人物全身造型、右侧 `FaceBoxMask` 裁出的 512×512 脸部特写（1 人为 2×1，2~3 人为 2×2，4 人为 3×2，空白格为黑）。
+  - 参考表通过 `RepeatImageBatch` 循环成与生成帧数等长的静态参考视频再送入 `LTXAddVideoICLoRAGuide`（`crop: center`），避免单帧参考占第 0 帧导致开头直接复制参考表；`buildIngredientsPrompt` 自动把提示词整理为官方 `### Reference Sheet Description` / `### Target Description` 两段并写明每格人物与脸部特写位置。
+  - 重建 `build/nodes/videoGenerationNode.umd.js` 并复制到 `data/nodes/`，重新构建 web；Provider 1.6.0 已由 `/api/providers/media/list` 确认加载。
+  - 实测 `provider-ingredients-face-v3-576p.mp4`（场景+3 人，576P，约 131 秒）：开头无参考表残留，三人脸型/五官/年龄与参考图明显更接近，场景与服装保持准确。
 
 ## 7. 构建
 
