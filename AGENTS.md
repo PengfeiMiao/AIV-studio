@@ -94,7 +94,7 @@ pwsh .\scripts\verify.ps1 -Selection .\setup-selection.json
 
 再做一个最小生成测试（不必等全部跑完，至少提交成功）：
 
-- 文生图：用 `workflows/comfyui/FLUX文生图(中文翻译·720p-1080p).json` 生成 1 张；
+- 文生图：用 `workflows/comfyui/FLUX 文生图 (720p／1080p·步数可调).json`（或 `QWEN 文生图 (中文·约 1MP·步数可调).json`）生成 1 张；
 - 图生视频：用 LTX 5 秒或 Wan 3/5 秒生成 1 条；
 - Toonflow：刷新供应商，确认节点模型列表出现 `<comfyui>` 的模型。
 

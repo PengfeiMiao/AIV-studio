@@ -1,53 +1,96 @@
 {
   "notes": [
-    "comfyui 里是从 ComfyUI 界面导出的工作流，直接拖进界面即可。",
+    "comfyui 里是可直接拖进 ComfyUI 的 UI 工作流，文件名与 Toonflow 端集成的模型名一一对应（Windows 文件名中的全角 ／ 对应模型名里的 /）。",
     "api 里是已验证可提交的 API 模板，主要给 Toonflow provider 和脚本参考。",
     "install-workflows.ps1 会按 setup-selection.json 只复制选中能力对应的工作流。"
   ],
   "capabilities": {
     "text2image": {
       "label": "文生图",
-      "workflows": ["FLUX文生图(中文翻译·720p-1080p).json"],
-      "api": ["flux-t2i-api.json"],
-      "models": ["flux-dev-fp8", "flux-t5xxl", "flux-clip-l", "flux-ae"]
+      "workflows": [
+        "FLUX 文生图 (720p／1080p·步数可调).json",
+        "QWEN 文生图 (中文·约 1MP·步数可调).json"
+      ],
+      "api": [
+        "flux-t2i-api.json"
+      ],
+      "models": [
+        "flux-dev-fp8",
+        "flux-t5xxl",
+        "flux-clip-l",
+        "flux-ae"
+      ]
     },
     "image2image": {
       "label": "图生图 / 编辑 / 扩图",
       "workflows": [
-        "FLUX图生图基线(底图+中文改画描述).json",
-        "FLUX图生图·扩图(Fill定向扩边).json",
-        "FLUX图生图·Kontext编辑(1~4张参考).json",
-        "FLUX图生图·局部编辑(笔刷蒙版).json",
-        "FLUX图生图-人物替换(Klein4B·底图+参考图).json",
-        "FLUX图生图-角色三视图(正面转侧面背面).json",
-        "QWEN图生图·编辑(4步·LoRA可关).json"
+        "FLUX.2 人物替换 (Klein 4B·蒙版锁定).json",
+        "FLUX 人物多视角 (标准三视图／自定义单图).json",
+        "FLUX Kontext 编辑 (1~4 张参考·改构图).json",
+        "FLUX 局部编辑 (笔刷蒙版·只改涂抹区).json",
+        "FLUX 扩图 (Fill·定向扩边).json",
+        "QWEN 图像编辑 (1~3 张参考).json"
       ],
-      "api": ["flux-i2i-api.json", "flux-i2i-crop-api.json"],
+      "api": [
+        "flux-i2i-api.json",
+        "flux-i2i-crop-api.json"
+      ],
       "models": [
-        "flux-dev-fp8", "flux-t5xxl", "flux-clip-l", "flux-ae",
-        "flux-fill-fp8", "flux-kontext-fp8",
-        "qwen-edit-gguf", "qwen-edit-text", "qwen-edit-vae", "qwen-edit-lightning",
-        "flux2-klein", "flux2-text", "flux2-vae", "face-yolo", "sam-vit-b"
+        "flux-dev-fp8",
+        "flux-t5xxl",
+        "flux-clip-l",
+        "flux-ae",
+        "flux-fill-fp8",
+        "flux-kontext-fp8",
+        "qwen-edit-gguf",
+        "qwen-edit-text",
+        "qwen-edit-vae",
+        "qwen-edit-lightning",
+        "flux2-klein",
+        "flux2-text",
+        "flux2-vae",
+        "face-yolo",
+        "sam-vit-b"
       ]
     },
     "image2video": {
       "label": "图生视频 / 音画同出",
       "workflows": [
-        "Wan22-FP8图生视频·I2V基线(5秒·14步·32fps).json",
-        "Wan22-FP8首尾帧·LoRA版(3秒·14步·32fps).json",
-        "Wan22-S2V声驱口型(4步LoRA·5秒·32fps).json",
-        "LTX23-原生音画同出(5秒·9步·24fps).json",
-        "LTX23-A2V音驱口型(5秒·9步·24fps).json",
-        "LTX23-ICLoRA姿态控制(参考视频+参考表·5秒).json"
+        "Wan2.2 图生视频 (LoRA·4步).json",
+        "Wan2.2 首尾帧 (LoRA·4步).json",
+        "Wan2.2 声驱口型 (S2V·LoRA·5秒).json",
+        "LTX 音画同出 (首帧／首尾帧／多帧锁定·4~8秒).json",
+        "LTX 多图参考表（场景+人物 · MSR v2 ／ Ingredients IC-LoRA）.json",
+        "LTX 音驱口型 (外部配音·5秒).json",
+        "LTX 动作迁移（姿态+参考表 · IC-LoRA · 5秒）.json",
+        "LTX 音频生成 (T2A·人声+环境声·3~30秒).json"
       ],
-      "api": ["wan22-fp8-i2v-api.json", "wan22-fp8-flf2v-api.json", "wan22-s2v-api.json", "ltx23-single-api.json", "ltx23-a2v-api.json", "iclora-api.json"],
+      "api": [
+        "wan22-fp8-i2v-api.json",
+        "wan22-fp8-flf2v-api.json",
+        "wan22-s2v-api.json",
+        "ltx23-single-api.json",
+        "ltx23-a2v-api.json",
+        "iclora-api.json"
+      ],
       "models": [
-        "wan22-i2v-high", "wan22-i2v-low", "wan-umt5", "wan-vae",
-        "wan-lightx2v-high", "wan-lightx2v-low",
-        "wan22-s2v-gguf", "wan-clip-vision",
-        "ltx-dev-gguf", "ltx-gemma", "ltx-connectors",
-        "ltx-video-vae", "ltx-audio-vae", "ltx-distilled-lora",
-        "ltx-iclora-ingredients", "ltx-iclora-union", "rife49"
+        "wan22-i2v-high",
+        "wan22-i2v-low",
+        "wan-umt5",
+        "wan-vae",
+        "wan-lightx2v-high",
+        "wan-lightx2v-low",
+        "wan22-s2v-gguf",
+        "wan-clip-vision",
+        "ltx-dev-gguf",
+        "ltx-gemma",
+        "ltx-connectors",
+        "ltx-video-vae",
+        "ltx-audio-vae",
+        "ltx-distilled-lora",
+        "ltx-iclora-ingredients",
+        "ltx-iclora-union",
+        "rife49"
       ]
     }
   }
