@@ -30,6 +30,10 @@ loop-toonflow/
 - 所有业务工具参数为 `{ target, args }`，`target` 至少带 `connectionId`、`directory`，画布操作再带 `canvasId`；
 - 只通过工具操作，不直接改画布 JSON / `.agent/sessions`。
 
+## 2.5 提示词 Skill
+
+给内置 Agent 下发生成/返工指令前，先按 `prompt-director` Skill 写提示词：按 FLUX / QWEN / LTX-2.3 / Wan 2.2 路由，负面提示词只填单独输入，没有负面输入就忽略。详见 `skills/prompt-director/`。
+
 ## 3. 启动流程
 
 1. `getAppState` 读连接、目录、当前画布；

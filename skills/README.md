@@ -1,11 +1,11 @@
 # Skills
 
-## aiv-prompt-director
+## prompt-director
 
 AIV Studio 提示词路由 Skill：按 FLUX / QWEN / LTX-2.3 / Wan 2.2 选择规则，输出可直接粘贴到 Toonflow 节点的提示词和建议参数。
 
 ```text
-skills/aiv-prompt-director/
+skills/prompt-director/
 ├─ SKILL.md
 └─ references/
    ├─ flux.md
@@ -18,10 +18,10 @@ skills/aiv-prompt-director/
 复制到 Agent 技能目录即可，例如：
 
 ```text
-D:\AI\.opencode\skills\aiv-prompt-director\
+D:\AI\.opencode\skills\prompt-director\
 ```
 
-不需要额外脚本或依赖；使用方式：让 Agent “按 aiv-prompt-director 写提示词”。
+不需要额外脚本或依赖；使用方式：让 Agent “按 prompt-director 写提示词”。`loop-toonflow` 在给 Toonflow 内置 Agent 下发生成指令时会引用它。
 
 ## loop-toonflow
 

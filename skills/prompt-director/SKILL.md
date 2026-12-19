@@ -1,5 +1,5 @@
 ---
-name: aiv-prompt-director
+name: prompt-director
 description: 为 AIV Studio / ComfyUI / Toonflow 的 FLUX、QWEN、LTX-2.3、Wan 2.2 模型编写和优化提示词。用户要写/改文生图、图生图、扩图、人物多视角、图像编辑、音画同出、图生视频、首尾帧、声驱口型或音频提示词时使用。按模型路由到对应规则，输出可直接粘贴到 Toonflow 节点的中文提示词与建议参数。
 ---
 

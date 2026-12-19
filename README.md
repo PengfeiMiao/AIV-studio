@@ -112,7 +112,7 @@ AIV-studio/
 │  ├─ host-overrides/         # 改过的宿主文件（参考/可选覆盖）
 │  └─ CHANGES.md
 └─ skills/
-   ├─ aiv-prompt-director/  # FLUX/QWEN/LTX/Wan 提示词路由 Skill
+   ├─ prompt-director/      # FLUX/QWEN/LTX/Wan 提示词路由 Skill
    └─ loop-toonflow/        # 外部监工 Skill
 ```
 
@@ -122,7 +122,7 @@ AIV-studio/
 - **Wan 2.2**：I2V、首尾帧、S2V 声驱口型；4 步 LoRA；可选 LTX T2A 自动配音。
 - **LTX-2.3**：音画同出（首帧/首尾帧/参考表）、A2V、IC-LoRA、独立 T2A 音频；4~8 秒；提示词清洗。
 - **Toonflow**：把以上能力注册成节点模型，统一提示词、时长、分辨率、首帧适配、音频开关。
-- **AIV Prompt Director**：统一提示词路由 Skill，按 FLUX / QWEN / LTX-2.3 / Wan 2.2 输出提示词和建议参数，含角色多视角规则与 Toonflow 清洗避坑。
+- **Prompt Director**：统一提示词路由 Skill，按 FLUX / QWEN / LTX-2.3 / Wan 2.2 输出提示词和建议参数，含角色多视角规则与 Toonflow 清洗避坑。
 - **Loop-Toonflow**：外部 Agent 通过 MCP 驱动 Toonflow 内置 Agent，逐镜验收/返工，最多 3 次收敛。
 
 ## 重要限制
