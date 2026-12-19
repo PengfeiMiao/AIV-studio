@@ -51,6 +51,8 @@ description: 以外部监工身份循环驱动 Toonflow 内置 Agent 制作短�
 
 ## 提示词生成（引用 prompt-director）
 
+- **默认模型路由：本地 ComfyUI 模型。** 视频/图片生成提示词默认按当前 Toonflow 已配置的本地 ComfyUI 模型（FLUX / QWEN / LTX-2.3 / Wan 2.2）路由；不因 Toonflow 内置 `workflow` 技能的 Seedance 路由锁存自动改用 Seedance 或其他云端模型。只有用户明确指定使用 Seedance / 其他非本地模型时，才切换到用户指定的模型。
+
 给内置 Agent 下发生成或返工指令前，先按 `prompt-director` Skill 写提示词：
 
 - 读取 `prompt-director` 的 `SKILL.md` 和对应 reference（FLUX / QWEN / LTX-2.3 / Wan 2.2），按模型路由生成正向提示词、建议参数和负面提示词。
