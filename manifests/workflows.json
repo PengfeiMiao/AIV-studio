@@ -8,8 +8,8 @@
     "text2image": {
       "label": "文生图",
       "workflows": [
-        "FLUX 文生图 (720p／1080p·步数可调).json",
-        "QWEN 文生图 (中文·约 1MP·步数可调).json"
+        "文生图-FLUX 文生图 (720p／1080p·步数可调).json",
+        "文生图-QWEN 文生图 (中文·约 1MP·步数可调).json"
       ],
       "api": [
         "flux-t2i-api.json"
@@ -24,12 +24,12 @@
     "image2image": {
       "label": "图生图 / 编辑 / 扩图",
       "workflows": [
-        "FLUX.2 人物替换 (Klein 4B·蒙版锁定).json",
-        "FLUX 人物多视角 (标准三视图／自定义单图).json",
-        "FLUX Kontext 编辑 (1~4 张参考·改构图).json",
-        "FLUX 局部编辑 (笔刷蒙版·只改涂抹区).json",
-        "FLUX 扩图 (Fill·定向扩边).json",
-        "QWEN 图像编辑 (1~3 张参考).json"
+        "图生图-FLUX.2 人物替换 (Klein 4B·蒙版锁定).json",
+        "图生图-FLUX 人物多视角 (标准三视图／自定义单图).json",
+        "图生图-FLUX Kontext 编辑 (1~4 张参考·改构图).json",
+        "图生图-FLUX 局部编辑 (笔刷蒙版·只改涂抹区).json",
+        "图生图-FLUX 扩图 (Fill·定向扩边).json",
+        "图生图-QWEN 图像编辑 (1~3 张参考).json"
       ],
       "api": [
         "flux-i2i-api.json",
@@ -56,14 +56,14 @@
     "image2video": {
       "label": "图生视频 / 音画同出",
       "workflows": [
-        "Wan2.2 图生视频 (LoRA·4步).json",
-        "Wan2.2 首尾帧 (LoRA·4步).json",
-        "Wan2.2 声驱口型 (S2V·LoRA·5秒).json",
-        "LTX 音画同出 (首帧／首尾帧／多帧锁定·4~8秒).json",
-        "LTX 多图参考表（场景+人物 · MSR v2 ／ Ingredients IC-LoRA）.json",
-        "LTX 音驱口型 (外部配音·5秒).json",
-        "LTX 动作迁移（姿态+参考表 · IC-LoRA · 5秒）.json",
-        "LTX 音频生成 (T2A·人声+环境声·3~30秒).json"
+        "图生视频-Wan2.2 图生视频 (LoRA·4步).json",
+        "图生视频-Wan2.2 首尾帧 (LoRA·4步).json",
+        "图生视频-Wan2.2 声驱口型 (S2V·LoRA·5秒).json",
+        "图生视频-LTX 音画同出 (首帧／首尾帧／多帧锁定·4~8秒).json",
+        "图生视频-LTX 多图参考表（场景+人物 · MSR v2 ／ Ingredients IC-LoRA）.json",
+        "图生视频-LTX 音驱口型 (外部配音·5秒).json",
+        "图生视频-LTX 动作迁移（姿态+参考表 · IC-LoRA · 5秒）.json",
+        "图生视频-LTX 音频生成 (T2A·人声+环境声·3~30秒).json"
       ],
       "api": [
         "wan22-fp8-i2v-api.json",
