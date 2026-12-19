@@ -68,53 +68,90 @@ export default {
   ] as const,
   models: [
     {
-      id: "fluxT2I",
-      label: "FLUX.1 文生图 (720p/1080p·步数可调)",
-      type: "image",
-      mode: ["text"],
-      imageRatios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
-      imageSizes: ["720p", "1080p"],
-      rules: [
+      "id": "fluxT2I",
+      "label": "FLUX 文生图 (720p/1080p·步数可调)",
+      "type": "image",
+      "rules": [
         {
-          type: "slider",
-          field: "steps",
-          title: "采样步数（默认 20；调高更细，但更慢）",
-          value: 20,
-          props: { min: 4, max: 50, step: 1 },
-        },
+          "type": "slider",
+          "field": "steps",
+          "title": "采样步数（默认 20；调高更细，但更慢）",
+          "value": 20,
+          "props": {
+            "min": 4,
+            "max": 50,
+            "step": 1
+          }
+        }
       ],
+      "imageSizes": [
+        "720p",
+        "1080p"
+      ],
+      "imageRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "mode": [
+        "text"
+      ]
     },
     {
-      id: "qwenImage21T2I",
-      label: "QWEN 2.1 Turbo 文生图 (中文·约 1MP·步数可调)",
-      type: "image",
-      mode: ["text"],
-      imageRatios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
-      imageSizes: ["1024", "1280"],
-      rules: [
+      "id": "qwenImage21T2I",
+      "label": "QWEN 文生图 (中文·约 1MP·步数可调)",
+      "type": "image",
+      "rules": [
         {
-          type: "slider",
-          field: "steps",
-          title: "采样步数（默认 8；Turbo 4~8 步即可，调高更慢）",
-          value: 8,
-          props: { min: 4, max: 30, step: 1 },
+          "type": "slider",
+          "field": "steps",
+          "title": "采样步数（默认 8；Turbo 4~8 步即可，调高更慢）",
+          "value": 8,
+          "props": {
+            "min": 4,
+            "max": 30,
+            "step": 1
+          }
         },
         {
-          type: "slider",
-          field: "cfg",
-          title: "CFG（默认 1；>1 时负面提示词才生效，耗时约翻倍）",
-          value: 1,
-          props: { min: 1, max: 4, step: 0.1 },
+          "type": "slider",
+          "field": "cfg",
+          "title": "CFG（默认 1；>1 时负面提示词才生效，耗时约翻倍）",
+          "value": 1,
+          "props": {
+            "min": 1,
+            "max": 4,
+            "step": 0.1
+          }
         },
         {
-          type: "input",
-          field: "negativePrompt",
-          title: "负面提示词（可选，仅 CFG > 1 时生效）",
-          value: "",
-          props: { type: "textarea", rows: 2 },
-        },
+          "type": "input",
+          "field": "negativePrompt",
+          "title": "负面提示词（可选，仅 CFG > 1 时生效）",
+          "value": "",
+          "props": {
+            "type": "textarea",
+            "rows": 2
+          }
+        }
       ],
-    },
+      "imageSizes": [
+        "1024",
+        "1280"
+      ],
+      "imageRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "mode": [
+        "text"
+      ]
+    }
   ],
   async generateImage(this: Context, request: ImageRequest): Promise<MediaAsset[]> {
     this.signal?.throwIfAborted();

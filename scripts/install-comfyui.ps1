@@ -1,6 +1,6 @@
 ﻿param(
   [string]$InstallDir = "D:\AI\ComfyUI",
-  [string]$ComfyCommit = "4d64a8bc072b81c9b47321789b4d83fb7348ae2a",
+  [string]$ComfyCommit = "a75193d3fb7218b5bc53d8be6f2542a6cbcc5def",
   [string]$Python = "py",
   [string[]]$PythonArgs = @("-3.12"),
   [string]$TorchIndex = "https://download.pytorch.org/whl/cu130"

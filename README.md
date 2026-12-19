@@ -14,9 +14,9 @@ ComfyUI + FLUX / Wan 2.2 / LTX-2.3 + Toonflow 供应商适配 + Loop-Toonflow �
 | OS | Windows 11 |
 | Python | 3.12.16（ComfyUI venv） |
 | PyTorch | 2.11.0+cu130 |
-| ComfyUI | 0.45.0，commit `4d64a8b`（2026-11-10） |
-| Toonflow | HBAI-Ltd/Toonflow-app + 本仓库 providers |
-| Bun | 1.4.3 |
+| ComfyUI | 0.49.3，commit `a75193d`（2026-12-18） |
+| Toonflow | v2.1.0（HBAI-Ltd/Toonflow-app）+ 本仓库 providers |
+| Bun | 1.4.5 |
 
 同配置可直接复现；显存更大（24GB+）可以开 720p 或更高分辨率，显存更小需要降档或换更小的量化。
 

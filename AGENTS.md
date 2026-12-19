@@ -74,7 +74,7 @@ pwsh .\scripts\install-toonflow.ps1 -ToonflowDir "<toonflow>" -ApplyHostOverride
 
 说明：
 
-- `install-toonflow.ps1 -ApplyHostOverrides` 会覆盖 3 个宿主文件并自动备份 `*.bak-时间戳`。如果用户的 Toonflow 版本与仓库不同，先只复制 providers，提示用户按 `toonflow/CHANGES.md` 手动合并。
+- `install-toonflow.ps1 -ApplyHostOverrides` 会覆盖 4 个宿主文件并自动备份 `*.bak-时间戳`。如果用户的 Toonflow 版本与仓库不同，先只复制 providers，提示用户按 `toonflow/CHANGES.md` 手动合并。
 - 图生视频会下载 Wan + LTX，体积大；先确认磁盘余量（至少 80GB，建议 150GB）。
 - 模型下载失败时，按 `manifests/models.json` 的 `fallback` 重试；gated 模型（LTX IC-LoRA）需要 `HF_TOKEN` 或 ModelScope。
 - 不要把模型权重提交进 git。

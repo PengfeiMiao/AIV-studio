@@ -19,11 +19,12 @@
 
 ## host-overrides/
 
-仅用于**同版本**快速复现：
+仅用于**v2.1.0**快速复现：
 
 - `videoGenerationNode.index.vue` → `packages/nodes/videoGenerationNode/src/index.vue`
 - `videoGenerationNode.generationSettings.vue` → `packages/nodes/videoGenerationNode/src/components/generationSettings.vue`
-- `modelEditorDialog.vue` → `packages/providerWeb/modelEditorDialog.vue`
+- `modelEditorDialog.vue` → `packages/providers/ui/modelEditorDialog.vue`
+- `agent-runtime-prompt.ts` → `apps/server/src/agent/runtime/prompt.ts`
 
 覆盖前先备份：
 

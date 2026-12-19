@@ -1,7 +1,7 @@
 # Toonflow 改动说明
 
-基线：HBAI-Ltd/Toonflow-app（实测 2026-12，Bun 1.4.3）。
-`host-overrides/` 是完整替换文件，只适合同版本复现；其他版本请按本文件手动合并。
+基线：HBAI-Ltd/Toonflow-app v2.1.0（2026-12，Bun 1.4.5）。
+`host-overrides/` 是完整替换文件，只适合 v2.1.0 直接复现；其他版本请按本文件手动合并。
 
 ## 0. data/providers/comfyuiFlux.ts（文生图 QWEN+FLUX）
 
@@ -26,7 +26,7 @@
 - 模式中文标签：`singleImage=首帧`、`startEndRequired=首尾帧`、`referenceSheet=多图参考表（场景+人物）`。
 - 不再显示裸 `referenceSheet`。
 
-## 3. packages/providerWeb/modelEditorDialog.vue
+## 3. packages/providers/ui/modelEditorDialog.vue（v2.1.0 路径；旧版为 packages/providerWeb/modelEditorDialog.vue）
 
 - 视频模式选项增加 `{ value: "referenceSheet", label: "多图参考表（场景+人物）" }`。
 - 图片模型的 `multiReference` 保持不变。

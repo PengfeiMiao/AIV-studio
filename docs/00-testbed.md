@@ -11,8 +11,9 @@
 | 磁盘 | 建议 SSD，模型盘至少 150GB 空闲 |
 | Python | 3.12.16（ComfyUI `.venv`） |
 | PyTorch | 2.11.0+cu130 |
-| ComfyUI | 0.45.0，commit `4d64a8b` |
-| Bun | 1.4.3 |
+| ComfyUI | 0.49.3，commit `a75193d` |
+| Toonflow | v2.1.0 |
+| Bun | 1.4.5 |
 
 ## 实测耗时
 

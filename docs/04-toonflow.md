@@ -8,13 +8,13 @@ pwsh .\scripts\install-toonflow.ps1 -ToonflowDir "D:\AI\toonflow-app"
 
 脚本会：
 
-1. clone `https://github.com/HBAI-Ltd/Toonflow-app.git`（已有则跳过）；
+1. clone `https://github.com/HBAI-Ltd/Toonflow-app.git` 的 `v2.1.0`（已有则跳过）；
 2. `bun install`；
 3. 把 `toonflow/providers/*.ts` 复制到 `data/providers/`；
-4. 可选 `-ApplyHostOverrides`：覆盖 3 个宿主文件并备份；
-5. `bun run build:nodes` 和 web 构建。
+4. 可选 `-ApplyHostOverrides`：覆盖 4 个宿主文件并备份；
+5. `bun run build`（构建 nodes / tools / ext / web / server）。
 
-要求 Bun 1.4.3；Node 不参与运行。
+要求 Bun 1.4.5；Node 不参与运行。
 
 ## 2. Providers
 
@@ -48,13 +48,12 @@ pwsh .\scripts\install-toonflow.ps1 -ToonflowDir "D:\AI\toonflow-app"
 ## 3. 刷新与构建
 
 - **只改 provider 数据**：Toonflow 里刷新供应商/模型列表即可，不需要重打包。
-- **改了宿主节点**（`videoGenerationNode`、`generationSettings`、`modelEditorDialog`）：需要 `bun run build:nodes` + web 构建，并重启服务。
+- **改了宿主节点**（`videoGenerationNode`、`generationSettings`、`modelEditorDialog`、`agent/runtime/prompt`）：需要 `bun run build`，并重启服务。
 - 当前运行方式若是 `bun build/server/index.js`，改完要重启该进程；开发模式 `bun run dev` 会自动热更新。
 
 ```powershell
 cd D:\AI\toonflow-app
-bun run build:nodes
-bun run --filter '@toonflow/web' build
+bun run build
 # 重启当前服务（按你的启动方式）
 ```
 

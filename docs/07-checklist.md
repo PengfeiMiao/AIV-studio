@@ -9,8 +9,8 @@
 
 ## B. 系统
 
-- [ ] git / Python 3.12 / Bun 1.4.3
-- [ ] ComfyUI 0.45.0（或兼容版本）+ `.venv`
+- [ ] git / Python 3.12 / Bun 1.4.5
+- [ ] ComfyUI 0.49.3（或兼容版本）+ `.venv`
 - [ ] torch 2.11.0+cu130（或匹配 CUDA）
 - [ ] 自定义节点（基础必装；可选按需）
 - [ ] 启动参数 `--cache-ram 2 --disable-pinned-memory --use-ck-attention`

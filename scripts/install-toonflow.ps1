@@ -1,6 +1,7 @@
 ﻿param(
   [string]$ToonflowDir = "D:\AI\toonflow-app",
   [string]$Repo = "https://github.com/HBAI-Ltd/Toonflow-app.git",
+  [string]$Ref = "v2.1.0",
   [switch]$ApplyHostOverrides,
   [switch]$SkipBuild
 )
@@ -8,9 +9,9 @@
 $ErrorActionPreference = "Stop"
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 
-if (-not (Get-Command bun -ErrorAction SilentlyContinue)) { throw "需要 Bun（推荐 1.4.3）：https://bun.sh" }
+if (-not (Get-Command bun -ErrorAction SilentlyContinue)) { throw "需要 Bun（推荐 1.4.5）：https://bun.sh" }
 if (-not (Test-Path $ToonflowDir)) {
-  git clone $Repo $ToonflowDir
+  git clone --branch $Ref $Repo $ToonflowDir
 }
 Push-Location $ToonflowDir
 try {
@@ -26,7 +27,7 @@ try {
     $pair = @(
       @{ src = "toonflow\host-overrides\videoGenerationNode.index.vue"; dst = "packages\nodes\videoGenerationNode\src\index.vue" },
       @{ src = "toonflow\host-overrides\videoGenerationNode.generationSettings.vue"; dst = "packages\nodes\videoGenerationNode\src\components\generationSettings.vue" },
-      @{ src = "toonflow\host-overrides\modelEditorDialog.vue"; dst = "packages\providerWeb\modelEditorDialog.vue" },
+      @{ src = "toonflow\host-overrides\modelEditorDialog.vue"; dst = "packages\providers\ui\modelEditorDialog.vue" },
       @{ src = "toonflow\host-overrides\agent-runtime-prompt.ts"; dst = "apps\server\src\agent\runtime\prompt.ts" }
     )
     foreach ($p in $pair) {
@@ -39,11 +40,7 @@ try {
   }
 
   if (-not $SkipBuild) {
-    bun run build:nodes
-    bun run --filter '@toonflow/web' build
-    if ($ApplyHostOverrides) {
-      bun run build:server
-    }
+    bun run build
   }
   Write-Host "Toonflow 安装完成：$ToonflowDir"
 } finally {

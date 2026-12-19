@@ -9,7 +9,7 @@ pwsh .\scripts\install-comfyui.ps1 -InstallDir "D:\AI\ComfyUI"
 脚本做四件事：
 
 1. `git clone https://github.com/comfyanonymous/ComfyUI.git`；
-2. checkout 实测 commit（默认 `4d64a8b`，可在参数里改）；
+2. checkout 实测 commit（默认 `a75193d`，可在参数里改）；
 3. 创建 `.venv`；
 4. 安装 `torch==2.11.0+cu130` 和 `requirements.txt`。
 
