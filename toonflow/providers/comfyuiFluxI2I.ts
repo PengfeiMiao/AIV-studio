@@ -1777,7 +1777,8 @@ function buildLocalEditWorkflow(options: LocalEditOptions): Record<string, any> 
     "9": { class_type: "PromptTranslatorZH", inputs: { text: prompt } },
     "10": { class_type: "CLIPTextEncode", inputs: { text: ["9", 0], clip: ["4", 0] } },
     "11": { class_type: "FluxGuidance", inputs: { guidance, conditioning: ["10", 0] } },
-    "12": { class_type: "ReferenceLatent", inputs: { conditioning: ["11", 0], latent: ["6", 0] } },
+    // 局部位图重绘不能再把整张原图作为 ReferenceLatent 条件：Flux Kontext 会直接参考原图（包括蒙版区域），
+    // 导致 SetLatentNoiseMask 的蒙版重绘被原图参考抵消，实测蒙版内几乎无变化。去掉后蒙版区才会真正重绘。
     "13": { class_type: "SetLatentNoiseMask", inputs: { samples: ["6", 0], mask: ["8", 0] } },
     "14": { class_type: "ModelSamplingFlux", inputs: {
       model: ["3", 0], max_shift: 1.15, base_shift: 0.5, width: ["2", 0], height: ["2", 1],
@@ -1791,7 +1792,7 @@ function buildLocalEditWorkflow(options: LocalEditOptions): Record<string, any> 
       scheduler: "simple",
       denoise,
       model: ["14", 0],
-      positive: ["12", 0],
+      positive: ["11", 0],
       negative: ["15", 0],
       latent_image: ["13", 0],
     } },
